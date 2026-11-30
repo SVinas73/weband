@@ -30,16 +30,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
     <>
       <PageHero
         eyebrow={s.category}
-        title={
-          <Lines
-            lines={[
-              first,
-              <em key="e" className="font-[300] italic">
-                {rest.join(' ')}
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={[first, <span key="e">{rest.join(' ')}</span>]} />}
         description={s.summary}
         image={s.image}
         crumbs={[{ label: 'Servicios', href: '/servicios' }, { label: s.name }]}
@@ -149,13 +140,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
       <section className="bg-cream py-[clamp(56px,6vw,110px)]" aria-labelledby="related-title">
         <div className="container-x">
           <h2 id="related-title" className="h-section text-ink" data-reveal="lines">
-            <Lines
-              lines={[
-                <>
-                  También te puede <em className="font-[300] italic">interesar</em>
-                </>,
-              ]}
-            />
+            <Lines lines={[<>También te puede interesar</>]} />
           </h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
             {related.map((r) => (

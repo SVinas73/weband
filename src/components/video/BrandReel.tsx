@@ -57,7 +57,7 @@ function Intro() {
           Tu belleza,
         </RiseText>
         <RiseText delay={24} style={{ fontFamily: serif, fontWeight: 320, fontSize: 168, lineHeight: 0.95, color: C.ink, letterSpacing: '-0.03em' }}>
-          nuestro <em style={{ fontWeight: 300 }}>arte</em>
+          nuestro arte
         </RiseText>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -90,13 +90,12 @@ function ServiceScene({ index }: { index: number }) {
 
 function EndCard() {
   const frame = useCurrentFrame()
-  const { fps } = useVideoConfig()
-  const pop = spring({ frame, fps, config: { damping: 18, stiffness: 90 }, durationInFrames: 40 })
+  const pop = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' })
   const appear = interpolate(frame, [14, 44], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease })
   return (
     <AbsoluteFill style={{ background: C.cream, alignItems: 'center', justifyContent: 'center' }}>
-      <Img src={brand.logo} style={{ width: 300, height: 300, transform: `scale(${0.8 + pop * 0.2}) rotate(${(1 - pop) * -8}deg)`, opacity: pop }} />
-      <div style={{ opacity: appear, textAlign: 'center', marginTop: 36, transform: `translateY(${(1 - appear) * 20}px)` }}>
+      <Img src={brand.logo} style={{ width: 340, height: 340, opacity: pop }} />
+      <div style={{ opacity: appear, textAlign: 'center', marginTop: 36 }}>
         <div style={{ fontFamily: serif, fontSize: 64, fontWeight: 400, color: C.ink, lineHeight: 1.1 }}>{brand.name}</div>
         <div
           style={{ fontFamily: sans, fontSize: 64, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#6f4f36', lineHeight: 1.1 }}

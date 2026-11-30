@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
-import { CalendarSolid, Facebook, Instagram, WhatsApp, TikTok } from '@/components/ui/Icons'
+import { ArrowRight, Calendar, Facebook, Instagram, TikTok, WhatsApp } from '@/components/ui/Icons'
 import { legalNav, mainNav, site, whatsappLink } from '@/content/site'
+
+const MARQUEE = ['Novias', 'Eventos', 'Maquillaje', 'Peinados', 'Quinceañeras', 'Sesiones de fotos']
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -10,56 +12,120 @@ export function Footer() {
     { label: 'Facebook', href: site.social.facebook, icon: Facebook, external: true },
     { label: 'WhatsApp', href: whatsappLink('¡Hola Andrea! Quisiera hacer una consulta.'), icon: WhatsApp, external: true },
     ...(site.social.tiktok ? [{ label: 'TikTok', href: site.social.tiktok, icon: TikTok, external: true }] : []),
-    { label: 'Reservar online', href: '/reservar', icon: CalendarSolid, external: false },
+    { label: 'Reservar online', href: '/reservar', icon: Calendar, external: false },
   ]
 
   return (
-    <footer className="relative mt-[clamp(28px,2.2vw,40px)] bg-cream" aria-labelledby="footer-heading">
+    <footer className="relative mt-[clamp(48px,5vw,96px)] overflow-hidden bg-ivory" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Pie de página
       </h2>
-      <div className="container-x">
-        <div className="flex flex-col items-center gap-8 py-8 xl:flex-row xl:gap-6 xl:py-[clamp(18px,1.6vw,26px)]">
-          <Logo className="shrink-0" />
-          <span className="hidden h-px flex-1 bg-line xl:block" aria-hidden />
-          <nav aria-label="Pie de página">
-            <ul className="flex flex-wrap items-center justify-center gap-y-3 text-[clamp(12px,0.88vw,14px)] text-cocoa">
-              {mainNav.map((item, i) => (
-                <li key={item.href} className="flex items-center whitespace-nowrap">
-                  {i > 0 && <span className="mx-[clamp(8px,1.1vw,18px)] h-3.5 w-px bg-line" aria-hidden />}
-                  <Link href={item.href} className="link-underline transition-colors hover:text-ink">
-                    {item.label}
-                  </Link>
+
+      {/* Cinta de servicios */}
+      <div className="border-y border-line-soft py-[clamp(18px,2vw,30px)]" aria-hidden>
+        <div className="marquee flex w-max">
+          {[0, 1].map((k) => (
+            <ul key={k} className="flex shrink-0 items-center">
+              {MARQUEE.map((w) => (
+                <li
+                  key={w}
+                  className="flex items-center whitespace-nowrap font-serif text-[clamp(34px,4.6vw,76px)] font-[300] leading-none tracking-[-0.02em] text-ink/85"
+                >
+                  <span className="px-[clamp(18px,2.2vw,40px)]">{w}</span>
+                  <span className="size-[clamp(6px,0.55vw,9px)] rotate-45 bg-bronze-300" />
                 </li>
               ))}
             </ul>
-          </nav>
-          <span className="hidden h-px flex-1 bg-line xl:block" aria-hidden />
-          <ul className="flex items-center gap-[clamp(18px,1.9vw,30px)] text-ink">
-            {socials.map(({ label, href, icon: Icon, external }) => (
-              <li key={label}>
-                {external ? (
-                  <a
-                    href={href}
-                    aria-label={label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block transition-[color,transform] duration-500 hover:-translate-y-0.5 hover:text-bronze"
-                  >
-                    <Icon size={21} />
-                  </a>
-                ) : (
-                  <Link href={href} aria-label={label} className="block transition-[color,transform] duration-500 hover:-translate-y-0.5 hover:text-bronze">
-                    <Icon size={21} />
-                  </Link>
-                )}
+          ))}
+        </div>
+      </div>
+
+      <div className="container-x grid gap-12 py-[clamp(48px,5.5vw,96px)] md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.1fr] lg:gap-[clamp(28px,3vw,56px)]">
+        <div className="flex flex-col items-center text-center md:col-span-2 lg:col-span-1">
+          <Logo size="footer" layout="stacked" />
+          <p className="mt-6 max-w-[30ch] text-[15px] leading-relaxed text-cocoa">Maquillaje y peinados para los momentos más importantes de tu vida.</p>
+        </div>
+
+        <nav aria-label="Pie de página">
+          <p className="eyebrow text-taupe">Navegación</p>
+          <ul className="mt-6 space-y-3">
+            {[{ label: 'Inicio', href: '/' }, ...mainNav].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="link-underline font-serif text-[clamp(19px,1.45vw,22px)] font-[360] text-ink transition-colors hover:text-bronze-700"
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
+        </nav>
+
+        <div>
+          <p className="eyebrow text-taupe">Contacto</p>
+          <ul className="mt-6 space-y-4 text-[15px] text-cocoa">
+            <li>
+              <a href={whatsappLink('¡Hola Andrea!')} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
+                {site.contact.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.contact.email}`} className="link-underline break-all hover:text-ink">
+                {site.contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
+                {site.contact.address}
+                <br />
+                {site.contact.city}
+              </a>
+            </li>
+          </ul>
+          <p className="eyebrow mt-10 text-taupe">Horarios</p>
+          <dl className="mt-4 space-y-2 text-[14px]">
+            {site.hoursDisplay.map((h) => (
+              <div key={h.days} className="flex justify-between gap-4">
+                <dt className="text-cocoa">{h.days}</dt>
+                <dd className="text-right text-ink">{h.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <p className="eyebrow text-taupe">Reservá tu cita</p>
+          <p className="mt-6 font-serif text-[clamp(26px,2.2vw,34px)] font-[320] leading-[1.1] tracking-[-0.02em] text-ink">
+            Agendá tu próximo look en minutos
+          </p>
+          <Link href="/reservar" className="btn btn-primary mt-7">
+            Reservar ahora <ArrowRight size={15} className="btn-arrow" />
+          </Link>
+          <ul className="mt-10 flex items-center gap-3">
+            {socials.map(({ label, href, icon: Icon, external }) => {
+              const cls =
+                'grid size-11 place-items-center rounded-full border border-line text-ink transition-[background-color,color,border-color] duration-500 hover:border-bronze hover:bg-bronze hover:text-white'
+              return (
+                <li key={label}>
+                  {external ? (
+                    <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className={cls}>
+                      <Icon size={18} />
+                    </a>
+                  ) : (
+                    <Link href={href} aria-label={label} className={cls}>
+                      <Icon size={18} />
+                    </Link>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </div>
+
       <div className="border-t border-line-soft">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-[12px] text-taupe sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-[12.5px] text-taupe sm:flex-row">
           <p>
             © {year} {site.name}. Todos los derechos reservados.
           </p>

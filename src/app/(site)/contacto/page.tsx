@@ -21,16 +21,7 @@ export default function ContactoPage() {
     <>
       <PageHero
         eyebrow="Contacto"
-        title={
-          <Lines
-            lines={[
-              'Hablemos de',
-              <em key="e" className="font-[300] italic">
-                tu próximo evento
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Hablemos de', <span key="e">tu próximo evento</span>]} />}
         description="Escribinos con tu consulta, la fecha de tu evento o lo que necesites. Te respondemos dentro de las 24 horas hábiles."
         image={media.pageHero.contacto}
         crumbs={[{ label: 'Contacto' }]}

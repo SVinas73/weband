@@ -35,16 +35,7 @@ export default function SobrePage() {
     <>
       <PageHero
         eyebrow="Sobre Andrea García"
-        title={
-          <Lines
-            lines={[
-              'Experiencia, pasión',
-              <em key="e" className="font-[300] italic">
-                y dedicación
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Experiencia, pasión', <span key="e">y dedicación</span>]} />}
         description="Somos un estudio de belleza especializado en maquillaje y peinados para eventos. Combinamos técnicas de vanguardia con un trato cercano y personalizado."
         image={media.pageHero.sobre}
         crumbs={[{ label: 'Sobre nosotros' }]}
@@ -69,14 +60,7 @@ export default function SobrePage() {
               Nuestra historia
             </p>
             <h2 id="story-title" className="h-section mt-3 text-ink" data-reveal="lines">
-              <Lines
-                lines={[
-                  'Nacimos para',
-                  <em key="e" className="font-[300] italic">
-                    realzar lo que ya sos
-                  </em>,
-                ]}
-              />
+              <Lines lines={['Nacimos para', <span key="e">realzar lo que ya sos</span>]} />
             </h2>
             <div className="mt-6 space-y-5 text-[clamp(15.5px,1.1vw,17.5px)] leading-[1.8] text-cocoa" data-reveal="up">
               <p>
@@ -119,14 +103,7 @@ export default function SobrePage() {
             Lo que nos define
           </p>
           <h2 id="values-title" className="h-section mt-3 max-w-xl text-ink" data-reveal="lines">
-            <Lines
-              lines={[
-                'Nuestros',
-                <em key="e" className="font-[300] italic">
-                  valores
-                </em>,
-              ]}
-            />
+            <Lines lines={['Nuestros', <span key="e">valores</span>]} />
           </h2>
           <ul
             className="mt-12 grid gap-px overflow-hidden rounded-[24px] border border-line-soft bg-line-soft sm:grid-cols-2 lg:grid-cols-4"
@@ -151,14 +128,7 @@ export default function SobrePage() {
                 Equipo
               </p>
               <h2 id="team-title" className="h-section mt-3 text-ink" data-reveal="lines">
-                <Lines
-                  lines={[
-                    'Las manos detrás',
-                    <em key="e" className="font-[300] italic">
-                      de cada look
-                    </em>,
-                  ]}
-                />
+                <Lines lines={['Las manos detrás', <span key="e">de cada look</span>]} />
               </h2>
             </div>
             <Link href="/reservar" className="btn btn-outline btn-sm" data-reveal="fade">

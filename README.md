@@ -2,9 +2,9 @@
 
 Sitio web completo con **agenda de reservas online** y **panel de administración**, construido a partir del mockup de diseño.
 
-- **Frontend:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · GSAP + Lenis (animaciones y scroll suave) · React Three Fiber (capa WebGL del hero) · Remotion (video de marca)
+- **Frontend:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · GSAP + Lenis (animaciones, transiciones de página y scroll suave) · Remotion (video de marca)
 - **Backend:** Route Handlers de Next.js · libSQL/SQLite (archivo local o [Turso](https://turso.tech) en producción) · Zod · JWT (jose)
-- **Tipografías:** Newsreader (títulos) y DM Sans (textos), auto-alojadas
+- **Tipografías:** Newsreader (títulos, siempre en estilo regular) y DM Sans (textos), auto-alojadas
 
 ![Mockup vs implementación](docs/screenshots/mockup-vs-implementacion.jpg)
 
@@ -79,7 +79,7 @@ Mientras no cargues un video, se reproduce un **video de marca generado con Remo
 
 ### Logotipo
 
-El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a partir de `logotiponuevo.png`). El favicon está en `src/app/icon.png` y `src/app/apple-icon.png`.
+El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a partir de `logotiponuevo.png`). El favicon está en `src/app/icon.png` y `src/app/apple-icon.png`. Los tamaños del logo en cada ubicación (header, menú, panel, footer) se ajustan en `src/components/ui/Logo.tsx`; la altura del header acompaña al logo (`--header-h` en `src/app/globals.css`).
 
 ---
 
@@ -87,7 +87,8 @@ El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a p
 
 **Sitio público**
 
-- Home fiel al mockup: hero con polvo dorado WebGL, servicios, sobre nosotros, carrusel de resultados con lightbox, opiniones rotativas y CTA de reserva.
+- Home fiel al mockup: hero con entrada animada, servicios, sobre nosotros, carrusel de resultados con lightbox, opiniones rotativas, CTA de reserva y footer con el emblema en gran tamaño.
+- Detalles de autor: transición de página con cortina, cursor personalizado en desktop (se desactiva en pantallas táctiles y con `prefers-reduced-motion`), cinta infinita de servicios en el footer.
 - Páginas: Servicios (+ detalle por servicio), Sobre nosotros, Resultados (galería filtrable), Opiniones (con formulario), Preguntas frecuentes (buscador + categorías), Contacto (formulario), legales y 404.
 - **Agenda de reservas** (`/reservar`): servicio → calendario con disponibilidad real → horario → datos → confirmación. Al reservar se obtiene un código, archivo `.ics`, enlace a Google Calendar y un **link privado para gestionar o cancelar** la reserva.
 - Menú móvil animado, scroll suave, animaciones de entrada, accesibilidad (teclado, foco visible, ARIA, `prefers-reduced-motion`).

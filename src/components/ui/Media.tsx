@@ -31,7 +31,7 @@ export function Media({ slot, sizes, priority, preload, className, imgClassName,
         aria-label={slot.alt}
       >
         <div className="absolute inset-0 opacity-40 [background:radial-gradient(circle_at_30%_20%,#fff_0,transparent_55%)]" />
-        <BrandMark size={56} className="relative opacity-70" />
+        <BrandMark px={72} className="relative size-[64px] opacity-80" />
         <span className="relative max-w-[22ch] text-[11px] font-medium uppercase tracking-[0.2em] text-bronze-700/80">{slot.label ?? 'Agregá tu imagen'}</span>
       </div>
     )

@@ -27,6 +27,10 @@ export function ServiceCard({
         className="absolute inset-0 bg-[linear-gradient(180deg,rgb(40_26_18/0)_38%,rgb(40_26_18/0.32)_62%,rgb(40_26_18/0.72)_100%)] transition-opacity duration-700 group-hover:opacity-90"
         aria-hidden
       />
+      <span
+        className="pointer-events-none absolute inset-[10px] rounded-[clamp(8px,0.6vw,10px)] border border-white/0 transition-[border-color,inset] duration-700 ease-[var(--ease-luxe)] group-hover:inset-[12px] group-hover:border-white/45"
+        aria-hidden
+      />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-[clamp(14px,1.25vw,20px)] pb-[clamp(12px,1vw,18px)] text-white">
         <div className="min-w-0">
           <span className="mb-[clamp(10px,0.95vw,14px)] grid size-[clamp(34px,2.95vw,44px)] place-items-center rounded-full border border-white/80 text-white transition-[background-color,border-color] duration-700 group-hover:border-white group-hover:bg-white/15">

@@ -25,16 +25,7 @@ export default function ServiciosPage() {
     <>
       <PageHero
         eyebrow="Nuestros servicios"
-        title={
-          <Lines
-            lines={[
-              'Belleza para',
-              <em key="e" className="font-[300] italic">
-                cada ocasión
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Belleza para', <span key="e">cada ocasión</span>]} />}
         description="Diseñamos cada look a medida: tu piel, tu estilo y el momento que vas a vivir. Elegí el servicio ideal y reservá en minutos."
         image={media.pageHero.servicios}
         crumbs={[{ label: 'Servicios' }]}
@@ -107,20 +98,13 @@ export default function ServiciosPage() {
               Cómo trabajamos
             </p>
             <h2 id="process-title" className="h-section mt-3 text-ink" data-reveal="lines">
-              <Lines
-                lines={[
-                  'Una experiencia',
-                  <em key="e" className="font-[300] italic">
-                    pensada en vos
-                  </em>,
-                ]}
-              />
+              <Lines lines={['Una experiencia', <span key="e">pensada en vos</span>]} />
             </h2>
           </div>
           <ol className="mt-[clamp(32px,4vw,64px)] grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
             {steps.map((st) => (
               <li key={st.n} className="relative border-t border-line pt-6">
-                <span className="font-serif text-[clamp(40px,3.4vw,56px)] font-[300] italic leading-none text-bronze-300">{st.n}</span>
+                <span className="font-serif text-[clamp(40px,3.4vw,56px)] font-[300] leading-none text-bronze-300">{st.n}</span>
                 <h3 className="mt-4 font-serif text-2xl text-ink">{st.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-cocoa">{st.text}</p>
               </li>

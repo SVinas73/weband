@@ -279,7 +279,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           {step === 1 && (
             <section aria-labelledby="s1">
               <h2 id="s1" className="h-section text-ink">
-                ¿Qué servicio <em className="font-[300] italic">querés reservar?</em>
+                ¿Qué servicio querés reservar?
               </h2>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2" role="radiogroup" aria-labelledby="s1">
                 {services.map((s) => {
@@ -334,7 +334,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           {step === 2 && service && (
             <section aria-labelledby="s2">
               <h2 id="s2" className="h-section text-ink">
-                Elegí <em className="font-[300] italic">fecha y horario</em>
+                Elegí fecha y horario
               </h2>
               <div className="mt-8 grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
                 <div className="card-surface p-[clamp(18px,2vw,32px)]">
@@ -421,7 +421,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           {step === 3 && (
             <section aria-labelledby="s3">
               <h2 id="s3" className="h-section text-ink">
-                Contanos <em className="font-[300] italic">sobre vos</em>
+                Contanos sobre vos
               </h2>
               <form onSubmit={onDetails} className="card-surface mt-8 grid gap-5 p-[clamp(20px,2.4vw,40px)]" noValidate>
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -578,7 +578,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           {step === 4 && service && date && time && (
             <section aria-labelledby="s4">
               <h2 id="s4" className="h-section text-ink">
-                Revisá y <em className="font-[300] italic">confirmá</em>
+                Revisá y confirmá
               </h2>
               <form
                 className="card-surface relative mt-8 p-[clamp(20px,2.4vw,40px)]"
@@ -725,9 +725,7 @@ function Success({
           <path d="m25 41 10 10 20-22" pathLength={1} strokeDasharray="1" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <p className="eyebrow mt-8">{confirmed ? 'Reserva confirmada' : 'Solicitud recibida'}</p>
-        <h2 className="h-page mt-4 text-ink">
-          ¡Gracias, <em className="font-[300] italic">{b.name.split(' ')[0]}</em>!
-        </h2>
+        <h2 className="h-page mt-4 text-ink">¡Gracias, {b.name.split(' ')[0]}!</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-cocoa">
           {confirmed
             ? 'Tu cita está confirmada. Te enviamos los detalles por email.'

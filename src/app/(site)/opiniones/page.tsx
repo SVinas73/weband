@@ -20,16 +20,7 @@ export default async function OpinionesPage() {
     <>
       <PageHero
         eyebrow="Opiniones"
-        title={
-          <Lines
-            lines={[
-              'Lo que dicen',
-              <em key="e" className="font-[300] italic">
-                nuestras clientas
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Lo que dicen', <span key="e">nuestras clientas</span>]} />}
         description="La mejor forma de conocernos es a través de quienes ya vivieron la experiencia Andrea García."
         image={media.pageHero.opiniones}
         crumbs={[{ label: 'Opiniones' }]}
@@ -72,14 +63,7 @@ export default async function OpinionesPage() {
               Tu opinión
             </p>
             <h2 id="leave-review" className="h-section mt-3 text-ink" data-reveal="lines">
-              <Lines
-                lines={[
-                  'Contanos tu',
-                  <em key="e" className="font-[300] italic">
-                    experiencia
-                  </em>,
-                ]}
-              />
+              <Lines lines={['Contanos tu', <span key="e">experiencia</span>]} />
             </h2>
             <p className="mt-5 max-w-sm text-[15.5px] leading-relaxed text-cocoa" data-reveal="up">
               Tu opinión nos ayuda a crecer y ayuda a otras clientas a elegirnos. Todas las opiniones se revisan antes de publicarse.

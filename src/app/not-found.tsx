@@ -10,11 +10,9 @@ export default function NotFound() {
       <Header />
       <main id="contenido" className="grain relative grid min-h-[86vh] place-items-center overflow-hidden bg-blush px-6 pt-[var(--header-h)] text-center">
         <div>
-          <BrandMark size={120} priority className="mx-auto shadow-lift" />
+          <BrandMark px={360} priority className="mx-auto size-[200px] shadow-lift md:size-[260px]" />
           <p className="eyebrow mt-8">Error 404</p>
-          <h1 className="h-page mt-4 text-ink">
-            Esta página <em className="font-[300] italic">no existe</em>
-          </h1>
+          <h1 className="h-page mt-4 text-ink">Esta página no existe</h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-cocoa">Puede que el enlace haya cambiado. Te ayudamos a encontrar lo que buscás.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link href="/" className="btn btn-primary">

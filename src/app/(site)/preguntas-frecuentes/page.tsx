@@ -25,16 +25,7 @@ export default async function FaqPage() {
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <PageHero
         eyebrow="Preguntas frecuentes"
-        title={
-          <Lines
-            lines={[
-              'Resolvemos',
-              <em key="e" className="font-[300] italic">
-                tus dudas
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Resolvemos', <span key="e">tus dudas</span>]} />}
         description="Todo lo que necesitás saber antes de tu cita. Si no encontrás tu respuesta, escribinos."
         image={media.pageHero.faq}
         crumbs={[{ label: 'Preguntas frecuentes' }]}
