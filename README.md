@@ -1,3 +1,142 @@
-# Webagus — Beauty Studio
+# Andrea García · Maquillaje y Peinados
 
-Sitio web de Webagus Beauty Studio.
+Sitio web completo con **agenda de reservas online** y **panel de administración**, construido a partir del mockup de diseño.
+
+- **Frontend:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · GSAP + Lenis (animaciones y scroll suave) · React Three Fiber (capa WebGL del hero) · Remotion (video de marca)
+- **Backend:** Route Handlers de Next.js · libSQL/SQLite (archivo local o [Turso](https://turso.tech) en producción) · Zod · JWT (jose)
+- **Tipografías:** Newsreader (títulos) y DM Sans (textos), auto-alojadas
+
+![Mockup vs implementación](docs/screenshots/mockup-vs-implementacion.jpg)
+
+---
+
+## Puesta en marcha
+
+```bash
+npm install
+cp .env.example .env.local   # completá los valores
+npm run dev                  # http://localhost:3000
+```
+
+La base de datos se crea sola en `data/andrea-garcia.db` la primera vez.
+
+**Panel de administración:** <http://localhost:3000/admin>
+En desarrollo, si no configuraste credenciales, podés entrar con `admin@andreagarcia.com` / `andrea-dev-2026` (solo funciona con `npm run dev`).
+
+### Credenciales de producción
+
+```bash
+npm run admin:hash -- "una-contraseña-larga-y-segura"   # → ADMIN_PASSWORD_HASH='scrypt$...'
+npm run secret                                          # → SESSION_SECRET
+```
+
+Cargá en las variables de entorno: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` (entre comillas simples), `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`.
+
+### Scripts
+
+| Script                       | Qué hace                                  |
+| ---------------------------- | ----------------------------------------- |
+| `npm run dev`                | Servidor de desarrollo                    |
+| `npm run build` / `start`    | Build y servidor de producción            |
+| `npm run lint` / `typecheck` | ESLint y TypeScript                       |
+| `npm run format`             | Formatea con Prettier                     |
+| `npm run admin:hash`         | Genera el hash de la contraseña del panel |
+| `npm run secret`             | Genera un secreto aleatorio para sesiones |
+
+---
+
+## Cómo personalizar
+
+Todo el contenido editable está en **`src/content/`**:
+
+| Archivo           | Qué contiene                                                                   |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `site.ts`         | Nombre, logo, WhatsApp, email, dirección, horarios visibles, redes, moneda     |
+| `media.ts`        | **Todas las imágenes y el video** del sitio (ver abajo)                        |
+| `services.ts`     | Servicios: nombre, precio, duración (define los turnos), textos, qué incluye   |
+| `gallery.ts`      | Fotos de la galería de Resultados (con categoría)                              |
+| `testimonials.ts` | Opiniones destacadas fijas (las nuevas se moderan desde el panel)              |
+| `faqs.ts`         | Preguntas frecuentes                                                           |
+
+### Imágenes
+
+Las fotos incluidas son **provisorias** (recortadas del mockup). Para usar las tuyas:
+
+1. Copiá la foto en `public/media/<carpeta>/` (`hero`, `servicios`, `sobre`, `resultados`, `opiniones`, `reservar`, `equipo`).
+2. Si usás **el mismo nombre de archivo**, listo. Si no, cambiá el `src` en `src/content/media.ts` (o en `services.ts` / `gallery.ts`).
+3. Ajustá `position` (por ejemplo `'center 30%'`) para elegir el encuadre.
+
+Si un espacio tiene `src: null`, el sitio muestra un placeholder elegante con el nombre del espacio (por ejemplo, las fotos del equipo en _Sobre nosotros_). Next.js optimiza todas las imágenes automáticamente (AVIF/WebP). Recomendado: hero ≥ 2000 px de ancho, resto ≥ 1200 px.
+
+### Video ("Ver video" del hero)
+
+En `src/content/media.ts` → `heroVideo`:
+
+- `src: '/media/video/presentacion.mp4'` → archivo propio (copialo en `public/media/video/`), **o**
+- `embedUrl: 'https://www.youtube.com/watch?v=…'` (YouTube o Vimeo).
+
+Mientras no cargues un video, se reproduce un **video de marca generado con Remotion** a partir de tus propias fotos (`src/components/video/BrandReel.tsx`). Nota: Remotion requiere [licencia de empresa](https://www.remotion.dev/license) para compañías de más de 3 personas.
+
+### Logotipo
+
+El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a partir de `logotiponuevo.png`). El favicon está en `src/app/icon.png` y `src/app/apple-icon.png`.
+
+---
+
+## Funcionalidades
+
+**Sitio público**
+
+- Home fiel al mockup: hero con polvo dorado WebGL, servicios, sobre nosotros, carrusel de resultados con lightbox, opiniones rotativas y CTA de reserva.
+- Páginas: Servicios (+ detalle por servicio), Sobre nosotros, Resultados (galería filtrable), Opiniones (con formulario), Preguntas frecuentes (buscador + categorías), Contacto (formulario), legales y 404.
+- **Agenda de reservas** (`/reservar`): servicio → calendario con disponibilidad real → horario → datos → confirmación. Al reservar se obtiene un código, archivo `.ics`, enlace a Google Calendar y un **link privado para gestionar o cancelar** la reserva.
+- Menú móvil animado, scroll suave, animaciones de entrada, accesibilidad (teclado, foco visible, ARIA, `prefers-reduced-motion`).
+
+**Panel `/admin`**
+
+- **Agenda semanal** con todas las reservas, bloqueos y horarios de atención; detalle de cada reserva con cambio de estado, notas internas y contacto directo por WhatsApp.
+- **Reservas:** búsqueda, filtros, alta manual (reservas por teléfono) y exportación a CSV.
+- **Disponibilidad:** horario semanal (varias franjas por día), intervalo entre turnos, margen entre clientas, cantidad de profesionales simultáneas, anticipación mínima, ventana de cancelación, confirmación automática y **bloqueos** de días/horarios.
+- **Mensajes** del formulario de contacto y **moderación de opiniones**.
+
+**Emails (opcional):** con `RESEND_API_KEY` se envían confirmaciones a la clienta y avisos al estudio (`NOTIFY_EMAIL`). Sin la clave, los envíos se registran en consola.
+
+---
+
+## Seguridad
+
+- **CSP estricta con nonce por request** (`src/proxy.ts`), `strict-dynamic`, `frame-ancestors 'none'`, `object-src 'none'`.
+- Cabeceras: HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP; sin `X-Powered-By`.
+- **Panel:** contraseña con hash scrypt y comparación en tiempo constante, sesión JWT HS256 en cookie `__Host-` `HttpOnly; Secure; SameSite=Strict` (8 h), rate limit de login, doble verificación (proxy + servidor).
+- **APIs:** validación con Zod, límite de tamaño de body, `Content-Type` obligatorio, verificación de origen (CSRF), rate limiting por IP y por email, honeypot y tiempo mínimo anti-bots.
+- **Reservas:** transacción de escritura que re-verifica el horario (sin doble reserva); el link de gestión usa un token aleatorio de 256 bits del que solo se guarda el hash SHA-256.
+- SQL siempre parametrizado; exportación CSV protegida contra _formula injection_; sin datos personales en los logs.
+
+> El rate limiter es en memoria (ideal para un servidor). Si desplegás en varias instancias serverless, reemplazalo por Redis/Upstash en `src/lib/security/rate-limit.ts`.
+
+---
+
+## Despliegue
+
+**Vercel (recomendado):** importá el repo, cargá las variables de entorno y usá **Turso** como base (`DATABASE_URL=libsql://…` + `DATABASE_AUTH_TOKEN`), ya que el disco de Vercel no es persistente.
+
+**Servidor propio / VPS:** `npm run build && npm start` detrás de NGINX con HTTPS. Con `DATABASE_URL=file:./data/andrea-garcia.db` la base queda en disco (hacé backup de la carpeta `data/`).
+
+Configurá `BUSINESS_TIMEZONE` (por defecto `America/Montevideo`) para que la agenda use la hora del estudio.
+
+---
+
+## Estructura
+
+```
+src/
+  app/(site)/        páginas públicas
+  app/admin/         login y panel
+  app/api/           endpoints (públicos y /api/admin)
+  components/        UI, secciones, reservas, admin, animación, video
+  content/           ← contenido editable (textos, precios, imágenes)
+  lib/               base de datos, disponibilidad, seguridad, auth, emails
+  proxy.ts           CSP + protección del panel
+public/media/        ← tus fotos y videos
+public/brand/        logotipo
+```
