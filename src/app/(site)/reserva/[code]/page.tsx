@@ -73,9 +73,7 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
       <div className="container-x max-w-4xl">
         <p className="eyebrow">Mi reserva</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <h1 className="h-page text-ink">
-            Hola, <em className="font-[300] italic">{b.name.split(' ')[0]}</em>
-          </h1>
+          <h1 className="h-page text-ink">Hola, {b.name.split(' ')[0]}</h1>
           <span className={cn('rounded-full px-4 py-1.5 text-sm font-medium', tone[b.status])}>{STATUS_LABEL[b.status]}</span>
         </div>
 

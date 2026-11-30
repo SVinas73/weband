@@ -22,9 +22,7 @@ export default async function ReservarPage({ searchParams }: PageProps<'/reserva
             </p>
             <h1 className="h-page mt-3 text-ink" data-reveal="lines">
               <span className="line-mask">
-                <span>
-                  Tu próxima versión, <em className="font-[300] italic">empieza acá</em>
-                </span>
+                <span>Tu próxima versión, empieza acá</span>
               </span>
             </h1>
           </div>

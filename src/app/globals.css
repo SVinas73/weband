@@ -46,8 +46,19 @@
 :root {
   --gutter: clamp(20px, 4.7vw, 88px);
   --container: 1320px;
-  --header-h: clamp(68px, 6.9vw, 96px);
+  /* Altura del header acorde al emblema (54px / 62px / hasta 90px) */
+  --header-h: 78px;
   color-scheme: light;
+}
+@media (min-width: 640px) {
+  :root {
+    --header-h: 88px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --header-h: clamp(98px, 7.6vw, 124px);
+  }
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
@@ -274,10 +285,13 @@ html.lenis body {
     font-size: clamp(13px, 0.92vw, 14px);
   }
 
-  .header-clear .nav-link {
-    text-shadow:
-      0 0 14px rgb(250 245 239 / 0.95),
-      0 0 4px rgb(250 245 239 / 0.85);
+  .header-clear .nav-capsule {
+    background: rgb(250 245 239 / 0.62);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.5),
+      0 10px 30px -18px rgb(74 58 48 / 0.45);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
   }
 
   .link-underline {
@@ -415,4 +429,31 @@ html.lenis body {
   to {
     opacity: 1;
   }
+}
+
+/* Cinta infinita del footer */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Cursor personalizado (solo desktop con mouse) */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role='button'],
+html.has-cursor label {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: auto;
 }

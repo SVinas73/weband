@@ -12,7 +12,6 @@ import { gsap, useGSAP, prefersReducedMotion } from '@/components/motion/gsap'
 import { media } from '@/content/media'
 import { site } from '@/content/site'
 
-const HeroDust = dynamic(() => import('./HeroDust'), { ssr: false })
 const VideoModal = dynamic(() => import('@/components/video/VideoModal'), { ssr: false })
 
 export function Hero() {
@@ -43,6 +42,9 @@ export function Hero() {
         .fromTo(q('[data-hero="avatar"]'), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.07, ease: 'back.out(1.8)' }, 1.35)
         .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
         .fromTo(q('[data-hero="arc"] circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'power3.inOut' }, 0.9)
+
+      // Respiro muy lento de la foto (después de la entrada)
+      tl.to(q('[data-hero="image"] img'), { scale: 1.045, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>')
 
       // Parallax suave al hacer scroll
       gsap.to(q('[data-hero="image"] img'), {
@@ -103,9 +105,6 @@ export function Hero() {
         />
       </svg>
 
-      {/* Partículas WebGL */}
-      <HeroDust />
-
       {/* Contenido */}
       <div className="container-x relative max-md:-mt-[18%] md:pt-[calc(var(--header-h)+max(24px,3.4vw))] md:pb-[2vw]">
         <div data-hero="content" className="max-w-[min(640px,48vw)] max-md:max-w-none">
@@ -117,9 +116,7 @@ export function Hero() {
               <span>Tu belleza,</span>
             </span>
             <span className="line-mask">
-              <span>
-                nuestro <em className="font-[300] italic tracking-[-0.02em]">arte</em>
-              </span>
+              <span>nuestro arte</span>
             </span>
           </h1>
           <p data-hero="lead" className="text-lead invisible mt-[clamp(16px,2.2vw,34px)] max-w-[min(38rem,42vw)] text-cocoa max-md:max-w-none">

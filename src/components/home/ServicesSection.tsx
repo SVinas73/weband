@@ -14,9 +14,7 @@ export function ServicesSection() {
             </p>
             <h2 id="services-title" className="h-section mt-[clamp(8px,0.9vw,14px)] text-ink" data-reveal="lines">
               <span className="line-mask">
-                <span>
-                  Servicios de belleza para <em className="font-[300] italic">cada ocasión</em>
-                </span>
+                <span>Servicios de belleza para cada ocasión</span>
               </span>
             </h2>
           </div>

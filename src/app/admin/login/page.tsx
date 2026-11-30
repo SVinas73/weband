@@ -19,14 +19,14 @@ export default async function LoginPage() {
         <Media slot={media.hero} sizes="50vw" preload />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-cream/30" />
       </div>
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="flex items-center justify-center px-6 py-14">
         <div className="w-full max-w-sm">
-          <Logo />
-          <h1 className="mt-12 font-serif text-[40px] font-[320] leading-tight tracking-[-0.02em] text-ink">
-            Panel de <em className="font-[300] italic">gestión</em>
-          </h1>
-          <p className="mt-2 text-cocoa">Agenda, reservas, disponibilidad y mensajes.</p>
-          <div className="mt-10">
+          <div className="flex justify-center">
+            <Logo size="hero" layout="stacked" />
+          </div>
+          <h1 className="mt-10 text-center font-serif text-[34px] font-[320] leading-tight tracking-[-0.02em] text-ink">Panel de gestión</h1>
+          <p className="mt-2 text-center text-cocoa">Agenda, reservas, disponibilidad y mensajes.</p>
+          <div className="mt-8">
             {!configured && !devAdminEnabled() ? (
               <p className="rounded-xl bg-danger/10 p-4 text-sm text-danger">
                 El acceso no está configurado. Definí <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD_HASH</code> y <code>SESSION_SECRET</code> en las variables

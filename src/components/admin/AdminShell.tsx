@@ -29,8 +29,8 @@ export function AdminShell({ children, email, badges }: Props) {
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="px-5 pb-8 pt-7">
-        <Logo compact href="/admin" />
+      <div className="flex justify-center px-5 pb-8 pt-8">
+        <Logo size="sidebar" layout="stacked" href="/admin" />
       </div>
       <nav className="flex-1 px-3" aria-label="Panel">
         <ul className="space-y-1">
@@ -69,7 +69,7 @@ export function AdminShell({ children, email, badges }: Props) {
     <div className="min-h-dvh bg-cream lg:grid lg:grid-cols-[288px_1fr]">
       <aside className="sticky top-0 hidden h-dvh border-r border-line-soft bg-ivory lg:block">{sidebar}</aside>
       <div className="flex items-center justify-between border-b border-line-soft bg-ivory px-4 py-3 lg:hidden">
-        <Logo compact href="/admin" />
+        <Logo size="menu" href="/admin" />
         <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-full border border-line" aria-label="Abrir menú">
           <Menu />
         </button>

@@ -14,16 +14,7 @@ export default function ResultadosPage() {
     <>
       <PageHero
         eyebrow="Resultados"
-        title={
-          <Lines
-            lines={[
-              'Belleza real,',
-              <em key="e" className="font-[300] italic">
-                resultados reales
-              </em>,
-            ]}
-          />
-        }
+        title={<Lines lines={['Belleza real,', <span key="e">resultados reales</span>]} />}
         description="Descubrí algunos de nuestros trabajos y la satisfacción de nuestras clientas. Cada look, una historia."
         image={media.pageHero.resultados}
         crumbs={[{ label: 'Resultados' }]}

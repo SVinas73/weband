@@ -95,7 +95,10 @@ export function Header() {
         <div className="container-x grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-6 xl:grid-cols-[auto_1fr_auto]">
           <Logo className="-ml-1 justify-self-start" />
 
-          <nav aria-label="Principal" className="hidden justify-self-center xl:block">
+          <nav
+            aria-label="Principal"
+            className="nav-capsule hidden justify-self-center rounded-full px-[clamp(18px,1.8vw,30px)] py-2.5 transition-[background-color,box-shadow,backdrop-filter] duration-700 xl:block"
+          >
             <ul className="flex items-center gap-[clamp(14px,1.9vw,34px)]">
               {mainNav.map((item) =>
                 'hasMenu' in item && item.hasMenu ? (
@@ -206,7 +209,7 @@ export function Header() {
         )}
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between">
-          <Logo compact />
+          <Logo size="menu" />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-line text-ink"
@@ -224,7 +227,7 @@ export function Header() {
                   href={item.href}
                   data-menu-item
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="flex items-baseline gap-4 py-2 font-serif text-[clamp(34px,9vw,48px)] font-light leading-[1.05] tracking-[-0.02em] text-ink aria-[current=page]:italic"
+                  className="flex items-baseline gap-4 py-2 font-serif text-[clamp(34px,9vw,48px)] font-light leading-[1.05] tracking-[-0.02em] text-ink aria-[current=page]:text-bronze-700"
                 >
                   <span className="font-sans text-[11px] tracking-[0.2em] text-mist">0{i + 1}</span>
                   {item.label}
