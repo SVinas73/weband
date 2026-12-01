@@ -10,5 +10,7 @@ export const statusTone: Record<BookingStatus, { badge: string; block: string }>
 }
 
 export function StatusBadge({ status, className }: { status: BookingStatus; className?: string }) {
-  return <span className={cn('inline-flex rounded-full px-2.5 py-1 text-[12px] font-medium', statusTone[status].badge, className)}>{STATUS_LABEL[status]}</span>
+  return (
+    <span className={cn('inline-flex rounded-full px-2.5 py-1 text-[0.75rem] font-medium', statusTone[status].badge, className)}>{STATUS_LABEL[status]}</span>
+  )
 }

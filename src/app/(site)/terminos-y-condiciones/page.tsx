@@ -30,7 +30,7 @@ export default function TerminosPage() {
       <h2>Salud y alergias</h2>
       <p>Informanos cualquier alergia o sensibilidad antes del servicio. Podemos realizar una prueba previa de productos.</p>
       <h2>Imágenes</h2>
-      <p>Con tu consentimiento, podremos publicar fotografías de tu look en nuestro sitio y redes. Podés pedir que se retiren en cualquier momento.</p>
+      <p>Con tu consentimiento, podremos publicar fotografías de tu look en este sitio y en mis redes. Podés pedir que se retiren en cualquier momento.</p>
     </LegalPage>
   )
 }

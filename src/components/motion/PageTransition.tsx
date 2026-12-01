@@ -174,7 +174,7 @@ export function PageTransition() {
       </div>
       <div data-pt="mark" className="invisible absolute inset-0 grid place-items-center opacity-0">
         <div className="flex flex-col items-center">
-          <div className="relative size-[clamp(150px,15vw,210px)]">
+          <div className="relative size-[clamp(150px,15vw,min(max(210px,14.583vw),432px))]">
             <svg className="absolute -inset-[9%] size-[118%] text-bronze-400" viewBox="0 0 100 100" fill="none">
               <circle
                 data-pt="ring"
@@ -200,12 +200,12 @@ export function PageTransition() {
             />
           </div>
           <p data-pt="word" className="mt-8 overflow-hidden text-center">
-            <span className="block font-serif text-[clamp(22px,1.9vw,28px)] leading-tight text-ink" style={{ fontWeight: 400 }}>
+            <span className="block font-serif text-[clamp(22px,1.9vw,min(max(28px,1.944vw),56px))] leading-tight text-ink" style={{ fontWeight: 400 }}>
               {brand.name}
             </span>
           </p>
           <p data-pt="word" className="overflow-hidden text-center">
-            <span className="block text-[clamp(19.5px,1.7vw,25px)] font-medium uppercase leading-tight tracking-[0.06em] text-bronze-700">
+            <span className="block text-[clamp(19.5px,1.7vw,min(max(25px,1.736vw),50px))] font-medium uppercase leading-tight tracking-[0.06em] text-bronze-700">
               {brand.subtitle}
             </span>
           </p>

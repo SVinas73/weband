@@ -18,11 +18,11 @@ export function BookingList({ bookings, empty }: { bookings: Booking[]; empty: s
             <button type="button" onClick={() => setSelected(b)} className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-white/70">
               <span className="w-16 shrink-0 text-center">
                 <span className="block font-serif text-xl tabular-nums text-ink">{toHHMM(b.start_min)}</span>
-                <span className="block text-[11px] text-taupe">{formatShortDate(b.date)}</span>
+                <span className="block text-[0.6875rem] text-taupe">{formatShortDate(b.date)}</span>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] text-ink">{b.name}</span>
-                <span className="block truncate text-[13px] text-taupe">{b.service_name}</span>
+                <span className="block truncate text-[0.9375rem] text-ink">{b.name}</span>
+                <span className="block truncate text-[0.8125rem] text-taupe">{b.service_name}</span>
               </span>
               <StatusBadge status={b.status} />
             </button>

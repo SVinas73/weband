@@ -51,7 +51,7 @@ Todo el contenido editable está en **`src/content/`**:
 
 | Archivo           | Qué contiene                                                                   |
 | ----------------- | ------------------------------------------------------------------------------ |
-| `site.ts`         | Nombre, logo, WhatsApp, email, dirección, horarios visibles, redes, moneda     |
+| `site.ts`         | Nombre, logo, WhatsApp, email, dirección, horarios visibles, redes, moneda, menú |
 | `media.ts`        | **Todas las imágenes y el video** del sitio (ver abajo)                        |
 | `services.ts`     | Servicios: nombre, precio, duración (define los turnos), textos, qué incluye   |
 | `gallery.ts`      | Fotos de la galería de Resultados (con categoría)                              |
@@ -60,22 +60,18 @@ Todo el contenido editable está en **`src/content/`**:
 
 ### Imágenes
 
-Las fotos incluidas son **provisorias** (recortadas del mockup). Para usar las tuyas:
+- **Servicios y galería de resultados:** usan las fotos en alta definición de `/public` (`maqpro.jpeg`, `maqpro2.jpeg`, `maqnov.jpeg`, `pein.jpeg`, `pein2.jpeg`). Se asignan en `src/content/services.ts` (objeto `photos`) y `src/content/gallery.ts`. Para sumar fotos a "Belleza real, resultados reales", copiá la imagen a `/public` y agregá una línea en `gallery.ts`.
+- **Resto del sitio:** las fotos en `public/media/` (hero, sobre mí, opiniones…) son provisorias, recortadas del mockup. Reemplazalas con el mismo nombre de archivo o cambiá el `src` en `src/content/media.ts`.
+- `position` (por ejemplo `'center 30%'`) elige el encuadre. Si un espacio tiene `src: null`, se muestra un placeholder elegante.
 
-1. Copiá la foto en `public/media/<carpeta>/` (`hero`, `servicios`, `sobre`, `resultados`, `opiniones`, `reservar`, `equipo`).
-2. Si usás **el mismo nombre de archivo**, listo. Si no, cambiá el `src` en `src/content/media.ts` (o en `services.ts` / `gallery.ts`).
-3. Ajustá `position` (por ejemplo `'center 30%'`) para elegir el encuadre.
+### Videos
 
-Si un espacio tiene `src: null`, el sitio muestra un placeholder elegante con el nombre del espacio (por ejemplo, las fotos del equipo en _Sobre nosotros_). Next.js optimiza todas las imágenes automáticamente (AVIF/WebP). Recomendado: hero ≥ 2000 px de ancho, resto ≥ 1200 px.
+- **"Ver video" del hero:** video de marca hecho con Remotion (`src/components/video/BrandReel.tsx`): empieza con `/public/videoelegible.mp4` y sigue con los servicios usando `maqpro`, `maqnov` y `pein`. Si preferís un video propio completo, cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo). Remotion requiere [licencia de empresa](https://www.remotion.dev/license) para compañías de más de 3 personas.
+- **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` como fondo (`media.faqVideo`), con una imagen de respaldo.
 
-### Video ("Ver video" del hero)
+### Zoom y pantallas grandes
 
-En `src/content/media.ts` → `heroVideo`:
-
-- `src: '/media/video/presentacion.mp4'` → archivo propio (copialo en `public/media/video/`), **o**
-- `embedUrl: 'https://www.youtube.com/watch?v=…'` (YouTube o Vimeo).
-
-Mientras no cargues un video, se reproduce un **video de marca generado con Remotion** a partir de tus propias fotos (`src/components/video/BrandReel.tsx`). Nota: Remotion requiere [licencia de empresa](https://www.remotion.dev/license) para compañías de más de 3 personas.
+El diseño es fluido: hasta 1440 px se ve tal cual el mockup y, entre 1440 y 2880 px (pantallas grandes o zoom alejado), todo escala en proporción, sin dejar márgenes vacíos. Al acercar el zoom, la página pasa a los diseños de tablet y celular.
 
 ### Logotipo
 
@@ -89,7 +85,7 @@ El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a p
 
 - Home fiel al mockup: hero con entrada animada, servicios, sobre nosotros, carrusel de resultados con lightbox, opiniones rotativas, CTA de reserva y footer con el emblema en gran tamaño.
 - Detalles de autor: **transición entre páginas con el logotipo animado** (anillo dorado que se dibuja, emblema y nombre) que también funciona como indicador de carga, intro breve en la primera visita de la sesión, cinta infinita de servicios en el footer, barra flotante "Reservar cita + WhatsApp" en celulares y botón "Volver arriba". Todo respeta `prefers-reduced-motion`.
-- Páginas: Servicios (+ detalle por servicio), Sobre nosotros, Resultados (galería filtrable), Opiniones (con formulario), Preguntas frecuentes (buscador + categorías), Contacto (formulario), legales y 404.
+- Páginas: Servicios (+ detalle por servicio), Sobre mí, Resultados (galería filtrable), Opiniones (con formulario), Preguntas frecuentes (buscador + categorías), Contacto (formulario), legales y 404.
 - **Agenda de reservas** (`/reservar`): servicio → calendario con disponibilidad real → horario → datos → confirmación. Al reservar se obtiene un código, archivo `.ics`, enlace a Google Calendar y un **link privado para gestionar o cancelar** la reserva.
 - Menú móvil animado, scroll suave, animaciones de entrada, accesibilidad (teclado, foco visible, ARIA, `prefers-reduced-motion`).
 
@@ -97,7 +93,7 @@ El logotipo oficial está en `public/brand/logo-andrea-garcia.png` (generado a p
 
 - **Agenda semanal** con todas las reservas, bloqueos y horarios de atención; detalle de cada reserva con cambio de estado, notas internas y contacto directo por WhatsApp.
 - **Reservas:** búsqueda, filtros, alta manual (reservas por teléfono) y exportación a CSV.
-- **Disponibilidad:** horario semanal (varias franjas por día), intervalo entre turnos, margen entre clientas, cantidad de profesionales simultáneas, anticipación mínima, ventana de cancelación, confirmación automática y **bloqueos** de días/horarios.
+- **Disponibilidad:** horario semanal (varias franjas por día), intervalo entre turnos, margen entre clientas, turnos en simultáneo, anticipación mínima, ventana de cancelación, confirmación automática y **bloqueos** de días/horarios.
 - **Mensajes** del formulario de contacto y **moderación de opiniones**.
 
 **Emails (opcional):** con `RESEND_API_KEY` se envían confirmaciones a la clienta y avisos al estudio (`NOTIFY_EMAIL`). Sin la clave, los envíos se registran en consola.

@@ -1,9 +1,10 @@
 import type { MediaSlot } from './media'
 
 /**
- * GALERÍA DE RESULTADOS — agregá tantas fotos como quieras.
- * `ratio` = ancho / alto (ej. 0.8 vertical, 1.25 horizontal). Se usa
- * en el carrusel de la home y en la grilla de /resultados.
+ * GALERÍA DE RESULTADOS — "Belleza real, resultados reales".
+ * Fotos subidas a /public. Para sumar más, copiá la imagen a /public
+ * (o /public/media/resultados) y agregá una línea acá.
+ * `ratio` = ancho / alto (ej. 0.75 vertical, 1 cuadrada, 1.33 horizontal).
  */
 export type GalleryCategory = 'Novias' | 'Eventos' | 'Maquillaje' | 'Peinados'
 
@@ -17,76 +18,29 @@ export const galleryCategories: GalleryCategory[] = ['Novias', 'Eventos', 'Maqui
 
 export const gallery: GalleryItem[] = [
   {
-    src: '/media/resultados/resultado-01.jpg',
-    alt: 'Recogido romántico con ondas',
-    category: 'Peinados',
-    ratio: 1.29,
-    position: 'center 30%',
-    title: 'Recogido romántico',
+    src: '/maqpro.jpeg',
+    alt: 'Maquillaje profesional en tonos tierra y dorados',
+    category: 'Maquillaje',
+    ratio: 0.75,
+    position: 'center 38%',
+    title: 'Smokey dorado',
   },
   {
-    src: '/media/resultados/resultado-02.jpg',
-    alt: 'Ondas glam y maquillaje de noche',
+    src: '/pein.jpeg',
+    alt: 'Semirecogido con ondas y tocado de flores',
+    category: 'Peinados',
+    ratio: 0.5625,
+    position: 'center 30%',
+    title: 'Semirecogido con tocado',
+  },
+  { src: '/maqnov.jpeg', alt: 'Maquillaje para novia con labios rojos', category: 'Novias', ratio: 1, position: '58% 45%', title: 'Novia romántica' },
+  {
+    src: '/maqpro2.jpeg',
+    alt: 'Maquillaje de fiesta con sombras de colores',
     category: 'Eventos',
-    ratio: 1.22,
-    position: 'center 30%',
-    title: 'Glam de noche',
+    ratio: 0.75,
+    position: 'center 36%',
+    title: 'Color de fiesta',
   },
-  {
-    src: '/media/resultados/resultado-03.jpg',
-    alt: 'Detalle de ojos ahumados en tonos cálidos',
-    category: 'Maquillaje',
-    ratio: 0.92,
-    position: 'center',
-    title: 'Smokey cálido',
-  },
-  {
-    src: '/media/resultados/resultado-04.jpg',
-    alt: 'Novia sonriente con semirecogido',
-    category: 'Novias',
-    ratio: 0.91,
-    position: 'center 25%',
-    title: 'Novia natural',
-  },
-  { src: '/media/hero/hero.jpg', alt: 'Novia con recogido y aros de perlas', category: 'Novias', ratio: 1.27, position: '45% 25%', title: 'Novia clásica' },
-  {
-    src: '/media/servicios/maquillaje-de-novia.jpg',
-    alt: 'Piel luminosa y aros de cristal',
-    category: 'Maquillaje',
-    ratio: 1.15,
-    position: 'center 30%',
-    title: 'Glow luminoso',
-  },
-  {
-    src: '/media/servicios/peinados-elegantes.jpg',
-    alt: 'Moño bajo texturizado',
-    category: 'Peinados',
-    ratio: 1.15,
-    position: 'center 30%',
-    title: 'Moño texturizado',
-  },
-  {
-    src: '/media/servicios/eventos-especiales.jpg',
-    alt: 'Maquillaje de fiesta con delineado',
-    category: 'Eventos',
-    ratio: 1.15,
-    position: 'center 30%',
-    title: 'Fiesta',
-  },
-  {
-    src: '/media/opiniones/opiniones.jpg',
-    alt: 'Clienta feliz con recogido bajo',
-    category: 'Peinados',
-    ratio: 1.41,
-    position: '65% 30%',
-    title: 'Recogido bajo',
-  },
-  {
-    src: '/media/servicios/maquillaje-profesional.jpg',
-    alt: 'Aplicación de iluminador',
-    category: 'Maquillaje',
-    ratio: 1.15,
-    position: 'center 30%',
-    title: 'Iluminado',
-  },
+  { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', category: 'Peinados', ratio: 0.75, position: 'center 35%', title: 'Ondas suaves' },
 ]

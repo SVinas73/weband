@@ -6,6 +6,8 @@ import type { MediaSlot } from './media'
  *  `duration` (minutos) se usa en la agenda para calcular turnos.
  *  `slug` es la URL (/servicios/<slug>) y el ID en las reservas:
  *  no lo cambies si ya tenés reservas hechas con ese servicio.
+ *
+ *  Fotos: archivos en /public (maqpro.jpeg, maqnov.jpeg, pein.jpeg…).
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -28,6 +30,15 @@ export type Service = {
   gallery: MediaSlot[]
 }
 
+// Fotos en alta definición subidas a /public
+export const photos = {
+  maqpro: { src: '/maqpro.jpeg', alt: 'Maquillaje profesional en tonos tierra y dorados', position: 'center 38%' },
+  maqpro2: { src: '/maqpro2.jpeg', alt: 'Maquillaje de fiesta con sombras de colores', position: 'center 36%' },
+  maqnov: { src: '/maqnov.jpeg', alt: 'Maquillaje para novia con labios rojos', position: '58% 45%' },
+  pein: { src: '/pein.jpeg', alt: 'Semirecogido con ondas y tocado de flores', position: 'center 30%' },
+  pein2: { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', position: 'center 35%' },
+} satisfies Record<string, MediaSlot>
+
 export const services: Service[] = [
   {
     slug: 'maquillaje-profesional',
@@ -40,8 +51,8 @@ export const services: Service[] = [
     price: 3200,
     summary: 'Un maquillaje a medida que resalta tus rasgos naturales, pensado para durar impecable toda la noche y lucir perfecto en fotos.',
     description: [
-      'Comenzamos con un análisis de tu tipo de piel, tus facciones y el estilo del evento. A partir de ahí diseñamos un look que te represente: desde un acabado natural y luminoso hasta un maquillaje de noche más intenso.',
-      'Trabajamos con productos profesionales de alta gama, hipoalergénicos y de larga duración, con técnicas de preparación de piel que aseguran un resultado sin brillos indeseados ni cuarteado.',
+      'Empiezo con un análisis de tu tipo de piel, tus facciones y el estilo del evento. A partir de ahí diseño un look que te represente: desde un acabado natural y luminoso hasta un maquillaje de noche más intenso.',
+      'Trabajo con productos profesionales de alta gama, hipoalergénicos y de larga duración, con técnicas de preparación de piel que aseguran un resultado sin brillos indeseados ni cuarteado.',
     ],
     includes: [
       'Preparación e hidratación de la piel',
@@ -51,17 +62,8 @@ export const services: Service[] = [
       'Kit de retoque de labial',
     ],
     idealFor: ['Casamientos (invitadas)', 'Fiestas de 15', 'Graduaciones', 'Sesiones de fotos'],
-    image: {
-      src: '/media/servicios/maquillaje-profesional.jpg',
-      alt: 'Aplicación de maquillaje profesional con brocha',
-      position: 'center 30%',
-      label: 'Servicio — Maquillaje Profesional',
-    },
-    gallery: [
-      { src: '/media/resultados/resultado-03.jpg', alt: 'Detalle de ojos maquillados', position: 'center' },
-      { src: '/media/servicios/eventos-especiales.jpg', alt: 'Maquillaje de noche', position: 'center 30%' },
-      { src: '/media/resultados/resultado-02.jpg', alt: 'Maquillaje natural luminoso', position: 'center 30%' },
-    ],
+    image: { ...photos.maqpro, label: 'Servicio — Maquillaje Profesional' },
+    gallery: [photos.maqpro2, photos.maqnov, photos.pein2],
   },
   {
     slug: 'peinados-elegantes',
@@ -74,8 +76,8 @@ export const services: Service[] = [
     price: 2800,
     summary: 'Recogidos, semirecogidos, ondas y trenzas de diseño. Peinados que se mantienen firmes y naturales desde la ceremonia hasta el último baile.',
     description: [
-      'Elegimos juntas el peinado ideal según tu tipo de cabello, el vestido y el estilo del evento. Podés traer referencias: las adaptamos para que se vean auténticas en vos.',
-      'Utilizamos técnicas de fijación invisibles y productos texturizantes profesionales para lograr volumen, movimiento y una duración excepcional.',
+      'Elegimos juntas el peinado ideal según tu tipo de cabello, el vestido y el estilo del evento. Podés traer referencias: las adapto para que se vean auténticas en vos.',
+      'Uso técnicas de fijación invisibles y productos texturizantes profesionales para lograr volumen, movimiento y una duración excepcional.',
     ],
     includes: [
       'Asesoría de estilo según vestido y rostro',
@@ -85,21 +87,12 @@ export const services: Service[] = [
       'Fijación de larga duración',
     ],
     idealFor: ['Recogidos de fiesta', 'Ondas al agua', 'Semirecogidos románticos', 'Trenzas de diseño'],
-    image: {
-      src: '/media/servicios/peinados-elegantes.jpg',
-      alt: 'Peinado recogido elegante',
-      position: 'center 30%',
-      label: 'Servicio — Peinados Elegantes',
-    },
-    gallery: [
-      { src: '/media/resultados/resultado-01.jpg', alt: 'Recogido con ondas', position: 'center 30%' },
-      { src: '/media/opiniones/opiniones.jpg', alt: 'Recogido bajo', position: '65% 30%' },
-      { src: '/media/resultados/resultado-04.jpg', alt: 'Semirecogido', position: 'center 25%' },
-    ],
+    image: { ...photos.pein, label: 'Servicio — Peinados Elegantes' },
+    gallery: [photos.pein2, photos.maqnov, photos.maqpro],
   },
   {
     slug: 'maquillaje-de-novia',
-    name: 'Maquillaje de Novia',
+    name: 'Maquillaje para Novias',
     tagline: 'Un look inolvidable para tu gran día',
     category: 'Novias',
     icon: 'diamond',
@@ -108,8 +101,8 @@ export const services: Service[] = [
     price: 9500,
     summary: 'Una experiencia completa para que te sientas vos misma en tu mejor versión: prueba previa, diseño del look y acompañamiento el día de la boda.',
     description: [
-      'El servicio de novia incluye una prueba previa donde definimos juntas el maquillaje y el peinado, ajustando cada detalle hasta que sea exactamente lo que soñás.',
-      'El gran día llegamos con todo preparado para que vivas el momento con calma. Podemos trasladarnos a tu casa, hotel o salón de fiesta.',
+      'El servicio para novias incluye una prueba previa donde definimos juntas el maquillaje y el peinado, ajustando cada detalle hasta que sea exactamente lo que soñás.',
+      'El gran día llego con todo preparado para que vivas el momento con calma. Puedo trasladarme a tu casa, hotel o salón de fiesta.',
     ],
     includes: [
       'Prueba previa de maquillaje (y peinado si se contrata)',
@@ -119,17 +112,8 @@ export const services: Service[] = [
       'Opción de servicio a domicilio',
     ],
     idealFor: ['Boda civil', 'Boda religiosa', 'Boda de destino', 'Sesión pre-boda'],
-    image: {
-      src: '/media/servicios/maquillaje-de-novia.jpg',
-      alt: 'Novia con maquillaje luminoso y aros de cristal',
-      position: 'center 30%',
-      label: 'Servicio — Maquillaje de Novia',
-    },
-    gallery: [
-      { src: '/media/hero/hero.jpg', alt: 'Novia con recogido', position: '45% 25%' },
-      { src: '/media/resultados/resultado-04.jpg', alt: 'Novia sonriendo con ramo', position: 'center 25%' },
-      { src: '/media/resultados/resultado-01.jpg', alt: 'Novia de perfil', position: 'center 30%' },
-    ],
+    image: { ...photos.maqnov, label: 'Servicio — Maquillaje para Novias' },
+    gallery: [photos.pein, photos.maqpro, photos.pein2],
   },
   {
     slug: 'eventos-especiales',
@@ -142,22 +126,19 @@ export const services: Service[] = [
     price: 5600,
     summary: 'Maquillaje y peinado en un mismo servicio para fiestas, galas, aniversarios y celebraciones donde querés brillar de principio a fin.',
     description: [
-      'El combo ideal para tu evento: diseñamos un look integral donde maquillaje y peinado dialogan entre sí y con tu vestuario.',
-      'También armamos propuestas para grupos (madre de la novia, damas de honor, quinceañera y familia) coordinando horarios para que todas estén listas a tiempo.',
+      'El combo ideal para tu evento: diseño un look integral donde maquillaje y peinado dialogan entre sí y con tu vestuario.',
+      'Si se preparan varias personas (madre de la novia, damas de honor, quinceañera y familia), organizo los horarios con anticipación para que todas estén listas a tiempo.',
     ],
-    includes: ['Maquillaje profesional completo', 'Peinado a elección', 'Pestañas postizas', 'Asesoría integral de look', 'Coordinación para grupos'],
+    includes: [
+      'Maquillaje profesional completo',
+      'Peinado a elección',
+      'Pestañas postizas',
+      'Asesoría integral de look',
+      'Organización de horarios para grupos',
+    ],
     idealFor: ['Galas y fiestas', 'Madrinas y damas de honor', 'Quinceañeras', 'Aniversarios'],
-    image: {
-      src: '/media/servicios/eventos-especiales.jpg',
-      alt: 'Maquillaje de fiesta con aros brillantes',
-      position: 'center 30%',
-      label: 'Servicio — Eventos Especiales',
-    },
-    gallery: [
-      { src: '/media/resultados/resultado-02.jpg', alt: 'Look de fiesta con ondas', position: 'center 30%' },
-      { src: '/media/servicios/maquillaje-de-novia.jpg', alt: 'Maquillaje luminoso', position: 'center 30%' },
-      { src: '/media/resultados/resultado-01.jpg', alt: 'Recogido de fiesta', position: 'center 30%' },
-    ],
+    image: { ...photos.maqpro2, label: 'Servicio — Eventos Especiales' },
+    gallery: [photos.maqpro, photos.pein, photos.maqnov],
   },
   {
     slug: 'prueba-de-novia',
@@ -170,17 +151,12 @@ export const services: Service[] = [
     price: 3500,
     summary: 'Una sesión dedicada a probar y ajustar tu maquillaje y peinado de novia con tiempo, sin apuros y con todas tus referencias.',
     description: [
-      'Ideal para reservar entre 1 y 3 meses antes de la boda. Probamos texturas, tonos y estilos, y dejamos registrado todo para replicarlo exacto el gran día.',
-      'Si después contratás el servicio de novia completo, el valor de la prueba se descuenta.',
+      'Ideal para reservar entre 1 y 3 meses antes de la boda. Probamos texturas, tonos y estilos, y dejo registrado todo para replicarlo exacto el gran día.',
+      'Si después contratás el servicio para novias completo, el valor de la prueba se descuenta.',
     ],
     includes: ['Consulta de estilo y referencias', 'Prueba de maquillaje completa', 'Registro fotográfico del look', 'Ajustes ilimitados en la sesión'],
     idealFor: ['Novias', 'Sesión pre-boda'],
-    image: {
-      src: '/media/resultados/resultado-04.jpg',
-      alt: 'Novia sonriendo durante la prueba',
-      position: 'center 25%',
-      label: 'Servicio — Prueba de Novia',
-    },
+    image: { ...photos.pein2, label: 'Servicio — Prueba de Novia' },
     gallery: [],
   },
   {
@@ -196,12 +172,7 @@ export const services: Service[] = [
     description: ['Piel glow, mirada definida y labios naturales. Un look rápido pero cuidado al detalle, con productos que respetan tu piel.'],
     includes: ['Preparación de piel', 'Maquillaje natural', 'Pestañas en máscara o individuales'],
     idealFor: ['Eventos de día', 'Entrevistas', 'Fotos de perfil'],
-    image: {
-      src: '/media/resultados/resultado-03.jpg',
-      alt: 'Detalle de maquillaje de ojos natural',
-      position: 'center',
-      label: 'Servicio — Maquillaje Social',
-    },
+    image: { ...photos.maqpro, position: 'center 55%', label: 'Servicio — Maquillaje Social' },
     gallery: [],
   },
 ]

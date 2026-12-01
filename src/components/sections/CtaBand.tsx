@@ -13,10 +13,10 @@ export function CtaBand({
   text?: string
 }) {
   return (
-    <section className="bg-cream py-[clamp(48px,5vw,88px)]">
+    <section className="bg-cream py-[clamp(48px,5vw,min(max(88px,6.111vw),176px))]">
       <div className="container-x">
         <div
-          className="relative isolate overflow-hidden rounded-[clamp(16px,1.4vw,24px)] bg-[linear-gradient(115deg,#ede7d4_0%,#e8e0c8_55%,#ddd2b6_100%)] px-[clamp(24px,4vw,72px)] py-[clamp(40px,4.6vw,80px)]"
+          className="relative isolate overflow-hidden rounded-[clamp(16px,1.4vw,min(max(24px,1.667vw),48px))] bg-[linear-gradient(115deg,#ede7d4_0%,#e8e0c8_55%,#ddd2b6_100%)] px-[clamp(24px,4vw,min(max(72px,5vw),144px))] py-[clamp(40px,4.6vw,min(max(80px,5.556vw),160px))]"
           data-reveal="up"
         >
           <div className="absolute inset-y-0 right-0 -z-10 w-[44%] max-md:w-[70%] max-md:opacity-35">
@@ -27,7 +27,7 @@ export function CtaBand({
           </div>
           <p className="eyebrow">Reservá tu cita</p>
           <h2 className="h-section mt-3 max-w-[16ch] text-ink">{title}</h2>
-          <p className="mt-4 max-w-[42ch] text-[clamp(14px,1vw,16px)] text-cocoa">{text}</p>
+          <p className="mt-4 max-w-[42ch] text-[clamp(14px,1vw,min(max(16px,1.111vw),32px))] text-cocoa">{text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
               <Link href="/reservar" className="btn btn-primary">
@@ -35,7 +35,7 @@ export function CtaBand({
               </Link>
             </Magnetic>
             <a href={whatsappLink('¡Hola Andrea! Quisiera consultar por un turno.')} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <WhatsApp size={17} /> Escribinos
+              <WhatsApp size={17} /> Escribime
             </a>
           </div>
         </div>

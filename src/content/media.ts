@@ -52,13 +52,13 @@ export const media = {
     src: '/media/sobre/estudio.jpg',
     alt: 'Maquilladora aplicando maquillaje a una novia en el estudio',
     position: '40% 40%',
-    label: 'Sobre nosotros — foto del estudio trabajando',
+    label: 'Sobre mí — foto trabajando',
   },
   aboutSecondary: {
-    src: '/media/servicios/peinados-elegantes.jpg',
+    src: '/pein.jpeg',
     alt: 'Detalle de peinado recogido',
     position: 'center 30%',
-    label: 'Sobre nosotros — foto secundaria',
+    label: 'Sobre mí — foto secundaria',
   },
   testimonials: {
     src: '/media/opiniones/opiniones.jpg',
@@ -73,21 +73,23 @@ export const media = {
     label: 'Reservá tu cita — foto decorativa',
   },
   pageHero: {
-    servicios: { src: '/media/resultados/resultado-01.jpg', alt: 'Peinado y maquillaje profesional', position: 'center 30%' },
+    servicios: { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', position: 'center 30%' },
     sobre: { src: '/media/sobre/estudio.jpg', alt: 'Andrea García trabajando en el estudio', position: '35% 40%' },
-    resultados: { src: '/media/resultados/resultado-02.jpg', alt: 'Resultado de maquillaje y peinado', position: 'center 30%' },
-    opiniones: { src: '/media/opiniones/opiniones.jpg', alt: 'Clienta feliz', position: '65% 30%' },
+    resultados: { src: '/maqpro2.jpeg', alt: 'Maquillaje de fiesta con sombras de colores', position: 'center 35%' },
+    opiniones: { src: '/maqnov.jpeg', alt: 'Clienta con maquillaje para novia', position: '58% 45%' },
     faq: { src: '/media/reservar/flor.jpg', alt: 'Detalle floral', position: 'center' },
-    contacto: { src: '/media/resultados/resultado-04.jpg', alt: 'Clienta sonriente', position: 'center 25%' },
-    reservar: { src: '/media/hero/hero.jpg', alt: 'Novia', position: '45% 25%' },
+    contacto: { src: '/pein.jpeg', alt: 'Semirecogido con tocado de flores', position: 'center 30%' },
+    reservar: { src: '/maqpro.jpeg', alt: 'Maquillaje profesional', position: 'center 38%' },
   } satisfies Record<string, MediaSlot>,
 
-  /** Equipo (página Sobre nosotros) */
-  team: [
-    { src: null, alt: 'Fundadora y maquilladora principal', label: 'Foto equipo 1 (vertical)' },
-    { src: null, alt: 'Estilista de peinados', label: 'Foto equipo 2 (vertical)' },
-    { src: null, alt: 'Maquilladora', label: 'Foto equipo 3 (vertical)' },
-  ] as MediaSlot[],
+  /** Video de fondo del encabezado de "Preguntas frecuentes" */
+  faqVideo: {
+    src: '/preguntasfrecuentes.mp4',
+    poster: '/media/video/preguntasfrecuentes-poster.jpg',
+  },
+
+  /** Video del intro del "Ver video" (video de marca hecho con Remotion) */
+  reelIntroVideo: '/videoelegible.mp4',
 
   /** Video del botón "Ver video" del hero */
   heroVideo: {

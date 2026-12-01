@@ -7,7 +7,7 @@ import { site, whatsappLink } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Contacto',
-  description: 'Escribinos por WhatsApp, email o completá el formulario. Te respondemos a la brevedad.',
+  description: 'Escribime por WhatsApp, email o completá el formulario. Te respondo a la brevedad.',
 }
 
 export default function ContactoPage() {
@@ -22,11 +22,11 @@ export default function ContactoPage() {
       <PageHero
         eyebrow="Contacto"
         title={<Lines lines={['Hablemos de', <span key="e">tu próximo evento</span>]} />}
-        description="Escribinos con tu consulta, la fecha de tu evento o lo que necesites. Te respondemos dentro de las 24 horas hábiles."
+        description="Escribime con tu consulta, la fecha de tu evento o lo que necesites. Te respondo dentro de las 24 horas hábiles."
         image={media.pageHero.contacto}
         crumbs={[{ label: 'Contacto' }]}
       />
-      <section className="bg-cream py-[clamp(48px,5vw,96px)]">
+      <section className="bg-cream py-[clamp(48px,5vw,min(max(96px,6.667vw),192px))]">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="space-y-8">
             <ul className="grid gap-3 sm:grid-cols-2" data-reveal="stagger">
@@ -42,7 +42,7 @@ export default function ContactoPage() {
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-[0.16em] text-taupe">{label}</span>
-                      <span className="mt-1 block break-all text-[15px] text-ink">{value}</span>
+                      <span className="mt-1 block break-all text-[0.9375rem] text-ink">{value}</span>
                     </span>
                   </a>
                 </li>
@@ -56,7 +56,7 @@ export default function ContactoPage() {
               </div>
               <dl className="mt-5 divide-y divide-line-soft">
                 {site.hoursDisplay.map((h) => (
-                  <div key={h.days} className="flex justify-between gap-4 py-3 text-[15px]">
+                  <div key={h.days} className="flex justify-between gap-4 py-3 text-[0.9375rem]">
                     <dt className="text-cocoa">{h.days}</dt>
                     <dd className="text-right text-ink">{h.hours}</dd>
                   </div>
@@ -90,7 +90,7 @@ export default function ContactoPage() {
               </div>
               <div className="flex items-center justify-between gap-4 bg-cream-50 p-5">
                 <span>
-                  <span className="block text-[15px] text-ink">{site.contact.address}</span>
+                  <span className="block text-[0.9375rem] text-ink">{site.contact.address}</span>
                   <span className="block text-sm text-taupe">{site.contact.city}</span>
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm text-ink">
@@ -100,7 +100,7 @@ export default function ContactoPage() {
             </a>
           </div>
           <div>
-            <h2 className="mb-6 font-serif text-[clamp(28px,2.4vw,38px)] font-[330] text-ink">Envianos un mensaje</h2>
+            <h2 className="mb-6 font-serif text-[clamp(28px,2.4vw,min(max(38px,2.639vw),76px))] font-[330] text-ink">Envianos un mensaje</h2>
             <ContactForm />
           </div>
         </div>

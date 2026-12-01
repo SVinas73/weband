@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.fullName,
-  keywords: ['maquillaje', 'peinados', 'novias', 'maquillaje de novia', 'eventos', 'Andrea García', 'maquilladora', 'peinadora'],
+  keywords: ['maquillaje', 'peinados', 'novias', 'maquillaje para novias', 'eventos', 'Andrea García', 'maquilladora', 'peinadora'],
   openGraph: {
     type: 'website',
     locale: 'es_UY',

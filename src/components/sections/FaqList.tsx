@@ -23,7 +23,7 @@ export function FaqList({ items, defaultOpen = 0 }: { items: Faq[]; defaultOpen?
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className="font-serif text-[clamp(19px,1.45vw,23px)] font-[350] leading-snug text-ink transition-colors group-hover:text-bronze-700">
+                <span className="font-serif text-[clamp(19px,1.45vw,min(max(23px,1.597vw),46px))] font-[350] leading-snug text-ink transition-colors group-hover:text-bronze-700">
                   {f.q}
                 </span>
                 <span
@@ -47,7 +47,7 @@ export function FaqList({ items, defaultOpen = 0 }: { items: Faq[]; defaultOpen?
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[62ch] pb-7 pr-14 text-[15.5px] leading-[1.75] text-cocoa">{f.a}</p>
+                <p className="max-w-[62ch] pb-7 pr-14 text-[0.9688rem] leading-[1.75] text-cocoa">{f.a}</p>
               </div>
             </div>
           </li>

@@ -59,7 +59,8 @@ export const config = {
     '/admin/:path*',
     '/api/admin/:path*',
     {
-      source: '/((?!_next/static|_next/image|media/|brand/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)',
+      source:
+        '/((?!_next/static|_next/image|media/|brand/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml|.*\\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm)$).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

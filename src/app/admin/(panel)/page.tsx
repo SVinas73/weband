@@ -38,8 +38,8 @@ export default async function AdminDashboard({ searchParams }: PageProps<'/admin
         {cards.map((c) => {
           const inner = (
             <>
-              <p className="text-[12px] uppercase tracking-[0.16em] text-taupe">{c.label}</p>
-              <p className="mt-2 font-serif text-[44px] font-[300] leading-none text-ink">{c.value}</p>
+              <p className="text-[0.75rem] uppercase tracking-[0.16em] text-taupe">{c.label}</p>
+              <p className="mt-2 font-serif text-[2.75rem] font-[300] leading-none text-ink">{c.value}</p>
             </>
           )
           return (

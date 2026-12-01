@@ -58,7 +58,7 @@ export const whatsappLink = (text?: string) => `https://wa.me/${site.contact.wha
 
 export const mainNav = [
   { label: 'Servicios', href: '/servicios', hasMenu: true },
-  { label: 'Sobre nosotros', href: '/sobre-nosotros' },
+  { label: 'Sobre mí', href: '/sobre-mi' },
   { label: 'Resultados', href: '/resultados' },
   { label: 'Opiniones', href: '/opiniones' },
   { label: 'Preguntas frecuentes', href: '/preguntas-frecuentes' },

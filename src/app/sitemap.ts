@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     '',
     '/servicios',
-    '/sobre-nosotros',
+    '/sobre-mi',
     '/resultados',
     '/opiniones',
     '/preguntas-frecuentes',

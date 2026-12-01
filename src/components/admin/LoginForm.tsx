@@ -55,7 +55,7 @@ export function LoginForm({ devHint }: { devHint?: { email: string; password: st
         {loading ? 'Ingresando…' : 'Ingresar'} <ArrowRight size={15} className="btn-arrow" />
       </button>
       {devHint && (
-        <p className="rounded-xl border border-dashed border-bronze-300 bg-cream-50 px-4 py-3 text-[13px] leading-relaxed text-cocoa">
+        <p className="rounded-xl border border-dashed border-bronze-300 bg-cream-50 px-4 py-3 text-[0.8125rem] leading-relaxed text-cocoa">
           <strong className="font-medium text-ink">Modo desarrollo:</strong> {devHint.email} / {devHint.password}
           <br />
           Configurá <code>ADMIN_EMAIL</code> y <code>ADMIN_PASSWORD_HASH</code> para producción.

@@ -15,11 +15,11 @@ export default function ResultadosPage() {
       <PageHero
         eyebrow="Resultados"
         title={<Lines lines={['Belleza real,', <span key="e">resultados reales</span>]} />}
-        description="Descubrí algunos de nuestros trabajos y la satisfacción de nuestras clientas. Cada look, una historia."
+        description="Descubrí algunos de mis trabajos y la satisfacción de mis clientas. Cada look, una historia."
         image={media.pageHero.resultados}
         crumbs={[{ label: 'Resultados' }]}
       />
-      <section className="bg-cream py-[clamp(48px,5vw,96px)]" aria-label="Galería">
+      <section className="bg-cream py-[clamp(48px,5vw,min(max(96px,6.667vw),192px))]" aria-label="Galería">
         <div className="container-x">
           <GalleryGrid />
         </div>

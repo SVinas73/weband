@@ -41,13 +41,13 @@ export function AdminShell({ children, email, badges }: Props) {
                 onClick={() => setOpen(false)}
                 aria-current={active(href) ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-3 rounded-xl px-4 py-3 text-[14.5px] transition-colors',
+                  'flex items-center gap-3 rounded-xl px-4 py-3 text-[0.9062rem] transition-colors',
                   active(href) ? 'bg-white text-ink shadow-soft' : 'text-cocoa hover:bg-white/60 hover:text-ink',
                 )}
               >
                 <Icon size={18} className={active(href) ? 'text-bronze' : ''} />
                 {label}
-                {badge > 0 && <span className="ml-auto rounded-full bg-bronze px-2 py-0.5 text-[11px] font-medium text-white">{badge}</span>}
+                {badge > 0 && <span className="ml-auto rounded-full bg-bronze px-2 py-0.5 text-[0.6875rem] font-medium text-white">{badge}</span>}
               </Link>
             </li>
           ))}
@@ -99,7 +99,7 @@ export function AdminHeader({ title, subtitle, actions }: { title: ReactNode; su
   return (
     <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <h1 className="font-serif text-[clamp(32px,3vw,44px)] font-[320] leading-tight tracking-[-0.02em] text-ink">{title}</h1>
+        <h1 className="font-serif text-[clamp(32px,3vw,min(max(44px,3.056vw),88px))] font-[320] leading-tight tracking-[-0.02em] text-ink">{title}</h1>
         {subtitle && <p className="mt-1 text-cocoa">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

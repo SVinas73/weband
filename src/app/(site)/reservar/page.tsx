@@ -15,7 +15,7 @@ export default async function ReservarPage({ searchParams }: PageProps<'/reserva
     <>
       <section className="grain relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
-        <div className="container-x flex flex-col justify-between gap-6 py-[clamp(36px,4.4vw,72px)] md:flex-row md:items-end">
+        <div className="container-x flex flex-col justify-between gap-6 py-[clamp(36px,4.4vw,min(max(72px,5vw),144px))] md:flex-row md:items-end">
           <div>
             <p className="eyebrow" data-reveal="fade">
               Reservá tu cita
@@ -32,7 +32,7 @@ export default async function ReservarPage({ searchParams }: PageProps<'/reserva
           </div>
         </div>
       </section>
-      <section className="bg-cream pb-[clamp(56px,6vw,110px)] pt-[clamp(32px,3.4vw,56px)]">
+      <section className="bg-cream pb-[clamp(56px,6vw,min(max(110px,7.639vw),220px))] pt-[clamp(32px,3.4vw,min(max(56px,3.889vw),112px))]">
         <div className="container-x">
           <BookingWizard initialService={servicio} />
         </div>

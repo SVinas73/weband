@@ -75,8 +75,8 @@ export async function emailBookingReceived(b: Booking, token: string) {
   const confirmed = b.status === 'confirmed'
   const title = confirmed ? '¡Tu cita está confirmada!' : '¡Recibimos tu reserva!'
   const intro = confirmed
-    ? `Hola ${esc(b.name)}, te esperamos. Estos son los detalles de tu cita:`
-    : `Hola ${esc(b.name)}, gracias por elegirnos. Revisaremos tu solicitud y te confirmaremos a la brevedad.`
+    ? `Hola ${esc(b.name)}, te espero. Estos son los detalles de tu cita:`
+    : `Hola ${esc(b.name)}, gracias por elegirme. Reviso tu solicitud y te confirmo a la brevedad.`
   const url = manageUrl(b.code, token)
   await sendEmail({
     to: b.email,
@@ -104,7 +104,7 @@ export async function emailBookingReceived(b: Booking, token: string) {
 export async function emailBookingStatus(b: Booking) {
   if (b.email.endsWith('.local')) return
   const map: Partial<Record<Booking['status'], [string, string]>> = {
-    confirmed: ['¡Tu cita está confirmada!', 'Te esperamos. Si necesitás hacer algún cambio, escribinos.'],
+    confirmed: ['¡Tu cita está confirmada!', 'Te espero. Si necesitás hacer algún cambio, escribime.'],
     cancelled: ['Tu cita fue cancelada', 'Si querés reprogramar, podés reservar un nuevo horario cuando quieras.'],
   }
   const m = map[b.status]

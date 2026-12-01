@@ -58,7 +58,7 @@ export function AvailabilityEditor({ initial }: { initial: AvailabilitySettings 
                     <span className="h-6 w-11 rounded-full bg-line transition peer-checked:bg-bronze peer-focus-visible:ring-2 peer-focus-visible:ring-bronze" />
                     <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
                   </span>
-                  <span className={cn('text-[15px]', open ? 'text-ink' : 'text-mist')}>{WEEKDAYS[Number(d)]}</span>
+                  <span className={cn('text-[0.9375rem]', open ? 'text-ink' : 'text-mist')}>{WEEKDAYS[Number(d)]}</span>
                 </label>
                 <div className="flex flex-1 flex-col gap-2">
                   {!open && <p className="pt-2 text-sm text-mist">Cerrado</p>}
@@ -140,7 +140,7 @@ export function AvailabilityEditor({ initial }: { initial: AvailabilitySettings 
             <input type="number" min={0} max={120} className="field" value={s.bufferMin} onChange={(e) => num('bufferMin', e.target.value)} />
           </label>
           <label className="block">
-            <span className="field-label">Profesionales simultáneas</span>
+            <span className="field-label">Turnos en simultáneo</span>
             <input type="number" min={1} max={20} className="field" value={s.capacity} onChange={(e) => num('capacity', e.target.value)} />
           </label>
           <label className="block">
@@ -156,7 +156,7 @@ export function AvailabilityEditor({ initial }: { initial: AvailabilitySettings 
             <input type="number" min={0} max={336} className="field" value={s.cancelWindowHours} onChange={(e) => num('cancelWindowHours', e.target.value)} />
           </label>
         </div>
-        <label className="mt-6 flex items-center gap-3 text-[15px] text-ink">
+        <label className="mt-6 flex items-center gap-3 text-[0.9375rem] text-ink">
           <input
             type="checkbox"
             checked={s.autoConfirm}

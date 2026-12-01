@@ -37,7 +37,7 @@ export function CancelBooking({ code, token }: { code: string; token: string }) 
         </button>
       ) : (
         <div className="rounded-2xl border border-danger/20 bg-danger/[0.05] p-5" role="alertdialog" aria-label="Confirmar cancelación">
-          <p className="text-[15px] text-ink">¿Seguro que querés cancelar tu cita? Esta acción no se puede deshacer.</p>
+          <p className="text-[0.9375rem] text-ink">¿Seguro que querés cancelar tu cita? Esta acción no se puede deshacer.</p>
           <div className="mt-4 flex gap-2">
             <button type="button" onClick={cancel} disabled={loading} className="btn btn-sm bg-danger text-white hover:bg-danger/90">
               {loading ? 'Cancelando…' : 'Sí, cancelar'}

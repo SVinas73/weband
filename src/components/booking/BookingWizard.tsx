@@ -226,7 +226,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
   return (
     <div ref={top} className="scroll-mt-28">
       {/* Indicador de pasos */}
-      <ol className="mb-[clamp(28px,3vw,48px)] grid grid-cols-4 gap-2 sm:gap-4" aria-label="Pasos de la reserva">
+      <ol className="mb-[clamp(28px,3vw,min(max(48px,3.333vw),96px))] grid grid-cols-4 gap-2 sm:gap-4" aria-label="Pasos de la reserva">
         {STEPS.map((label, i) => {
           const n = (i + 1) as Step
           const done = step > n
@@ -252,13 +252,13 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                 <span className="mt-3 flex items-center gap-2">
                   <span
                     className={cn(
-                      'grid size-6 shrink-0 place-items-center rounded-full border text-[11px] transition-colors duration-500',
+                      'grid size-6 shrink-0 place-items-center rounded-full border text-[0.6875rem] transition-colors duration-500',
                       done ? 'border-bronze bg-bronze text-white' : current ? 'border-ink text-ink' : 'border-line text-mist',
                     )}
                   >
                     {done ? <Check size={11} /> : n}
                   </span>
-                  <span className={cn('hidden text-[13px] sm:inline', current ? 'text-ink' : done ? 'text-cocoa group-hover:text-ink' : 'text-mist')}>
+                  <span className={cn('hidden text-[0.8125rem] sm:inline', current ? 'text-ink' : done ? 'text-cocoa group-hover:text-ink' : 'text-mist')}>
                     {label}
                   </span>
                 </span>
@@ -267,17 +267,17 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           )
         })}
       </ol>
-      <p className="-mt-3 mb-8 text-[13px] text-taupe sm:hidden" aria-live="polite">
+      <p className="-mt-3 mb-8 text-[0.8125rem] text-taupe sm:hidden" aria-live="polite">
         Paso {step} de 4 · <span className="text-ink">{STEPS[step - 1]}</span>
       </p>
 
       {notice && (
-        <div className="mb-6 rounded-2xl border border-danger/20 bg-danger/[0.06] px-5 py-4 text-[15px] text-danger" role="alert">
+        <div className="mb-6 rounded-2xl border border-danger/20 bg-danger/[0.06] px-5 py-4 text-[0.9375rem] text-danger" role="alert">
           {notice}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-[clamp(24px,3vw,56px)] lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)]">
+      <div className="grid grid-cols-1 gap-[clamp(24px,3vw,min(max(56px,3.889vw),112px))] lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)]">
         <div ref={panel}>
           {/* Paso 1 — Servicio */}
           {step === 1 && (
@@ -306,7 +306,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col py-2 pr-2">
                           <span className="flex items-start justify-between gap-2">
-                            <span className="font-serif text-[21px] leading-tight text-ink">{s.name}</span>
+                            <span className="font-serif text-[1.3125rem] leading-tight text-ink">{s.name}</span>
                             <span
                               className={cn(
                                 'grid size-6 shrink-0 place-items-center rounded-full border transition-colors',
@@ -316,8 +316,8 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                               <Check size={11} />
                             </span>
                           </span>
-                          <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-taupe">{s.tagline}</span>
-                          <span className="mt-auto flex items-center gap-4 pt-4 text-[13px] text-cocoa">
+                          <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-taupe">{s.tagline}</span>
+                          <span className="mt-auto flex items-center gap-4 pt-4 text-[0.8125rem] text-cocoa">
                             <span className="inline-flex items-center gap-1.5">
                               <Clock size={14} className="text-bronze" /> {formatDuration(s.duration)}
                             </span>
@@ -341,7 +341,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                 Elegí fecha y horario
               </h2>
               <div className="mt-8 grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
-                <div className="card-surface p-[clamp(18px,2vw,32px)]">
+                <div className="card-surface p-[clamp(18px,2vw,min(max(32px,2.222vw),64px))]">
                   <Calendar
                     year={ym.y}
                     month={ym.m}
@@ -381,7 +381,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                           {(Object.keys(groupedSlots) as (keyof typeof groupedSlots)[]).map((k) =>
                             groupedSlots[k].length ? (
                               <div key={k}>
-                                <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.16em] text-taupe">{k}</p>
+                                <p className="mb-3 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-taupe">{k}</p>
                                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-3">
                                   {groupedSlots[k].map((s) => (
                                     <button
@@ -391,7 +391,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                                       aria-checked={time === s}
                                       onClick={() => setTime(s)}
                                       className={cn(
-                                        'h-12 rounded-full border text-[15px] tabular-nums transition-[background-color,border-color,color,transform] duration-300',
+                                        'h-12 rounded-full border text-[0.9375rem] tabular-nums transition-[background-color,border-color,color,transform] duration-300',
                                         time === s
                                           ? 'scale-[1.03] border-bronze bg-bronze text-white shadow-[0_10px_24px_-12px_rgb(111_79_54/0.9)]'
                                           : 'border-line bg-cream-50 text-ink hover:border-bronze-300 hover:bg-white',
@@ -425,9 +425,9 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           {step === 3 && (
             <section aria-labelledby="s3">
               <h2 id="s3" className="h-section text-ink">
-                Contanos sobre vos
+                Contame sobre vos
               </h2>
-              <form onSubmit={onDetails} className="card-surface mt-8 grid gap-5 p-[clamp(20px,2.4vw,40px)]" noValidate>
+              <form onSubmit={onDetails} className="card-surface mt-8 grid gap-5 p-[clamp(20px,2.4vw,min(max(40px,2.778vw),80px))]" noValidate>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Nombre y apellido" name="b-name" error={errors.name}>
                     <input
@@ -494,8 +494,8 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                           onChange={() => set('location', v)}
                           className="sr-only"
                         />
-                        <span className="text-[15px] text-ink">{l}</span>
-                        <span className="mt-1 text-[12.5px] leading-snug text-taupe">{d}</span>
+                        <span className="text-[0.9375rem] text-ink">{l}</span>
+                        <span className="mt-1 text-[0.7812rem] leading-snug text-taupe">{d}</span>
                       </label>
                     ))}
                   </div>
@@ -585,7 +585,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                 Revisá y confirmá
               </h2>
               <form
-                className="card-surface relative mt-8 p-[clamp(20px,2.4vw,40px)]"
+                className="card-surface relative mt-8 p-[clamp(20px,2.4vw,min(max(40px,2.778vw),80px))]"
                 onSubmit={(e) => {
                   e.preventDefault()
                   void confirm(String(new FormData(e.currentTarget).get('website') ?? ''))
@@ -609,11 +609,11 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                   ].map(([k, v]) => (
                     <div key={k} className="border-b border-line-soft pb-4">
                       <dt className="text-xs uppercase tracking-[0.16em] text-taupe">{k}</dt>
-                      <dd className="mt-1.5 break-words text-[15.5px] text-ink">{v}</dd>
+                      <dd className="mt-1.5 break-words text-[0.9688rem] text-ink">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-6 text-[14px] leading-relaxed text-taupe">
+                <p className="mt-6 text-[0.875rem] leading-relaxed text-taupe">
                   Precio de referencia: <strong className="font-medium text-ink">desde {formatPrice(service.price)}</strong>. El valor final se confirma según
                   el look y el traslado.
                 </p>
@@ -647,19 +647,19 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                   <Media slot={service.image} sizes="380px" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-white/75">Tu reserva</p>
+                    <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-white/75">Tu reserva</p>
                     <p className="mt-1 font-serif text-2xl">{service.name}</p>
                   </div>
                 </>
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(80%_80%_at_50%_40%,#f6eee7_0%,#efe3da_60%,#e8d9cd_100%)] text-center">
                   <BrandMark px={120} className="size-[92px] shadow-[0_14px_36px_-20px_rgb(111_79_54/0.7)]" />
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-taupe">Tu reserva</p>
+                  <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-taupe">Tu reserva</p>
                   <p className="-mt-1.5 font-serif text-xl text-ink">Elegí un servicio</p>
                 </div>
               )}
             </div>
-            <ul className="divide-y divide-line-soft px-5 text-[14.5px]">
+            <ul className="divide-y divide-line-soft px-5 text-[0.9062rem]">
               <li className="flex items-center gap-3 py-4">
                 <CalIcon size={17} className="text-bronze" />
                 <span className={date ? 'text-ink' : 'text-mist'}>{date ? formatLongDate(date) : 'Fecha a elegir'}</span>
@@ -693,7 +693,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           >
             <WhatsApp size={20} className="text-bronze" />
             <span>
-              ¿Necesitás ayuda? <span className="text-ink underline underline-offset-2">Escribinos por WhatsApp</span>
+              ¿Necesitás ayuda? <span className="text-ink underline underline-offset-2">Escribime por WhatsApp</span>
             </span>
           </a>
         </aside>
@@ -735,9 +735,7 @@ function Success({
         <p className="eyebrow mt-8">{confirmed ? 'Reserva confirmada' : 'Solicitud recibida'}</p>
         <h2 className="h-page mt-4 text-ink">¡Gracias, {b.name.split(' ')[0]}!</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-cocoa">
-          {confirmed
-            ? 'Tu cita está confirmada. Te enviamos los detalles por email.'
-            : 'Recibimos tu reserva y te confirmaremos a la brevedad por email o WhatsApp.'}
+          {confirmed ? 'Tu cita está confirmada. Te enviamos los detalles por email.' : 'Recibí tu reserva y te confirmo a la brevedad por email o WhatsApp.'}
         </p>
 
         <div className="card-surface mx-auto mt-10 max-w-xl overflow-hidden text-left">
@@ -782,7 +780,7 @@ function Success({
             <WhatsApp size={16} /> Avisar por WhatsApp
           </a>
         </div>
-        <p className="mx-auto mt-8 max-w-md text-[13px] text-taupe">
+        <p className="mx-auto mt-8 max-w-md text-[0.8125rem] text-taupe">
           Guardá tu código. Con el link de gestión podés consultar o cancelar tu reserva en cualquier momento.
         </p>
       </div>

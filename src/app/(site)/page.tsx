@@ -14,8 +14,8 @@ export default async function HomePage() {
       <ServicesSection />
       <AboutSection />
       <ResultsSection />
-      <section aria-label="Opiniones y reservas" className="bg-cream pt-[clamp(28px,1.3vw,40px)]">
-        <div className="container-x grid gap-[clamp(16px,2.9vw,44px)] lg:grid-cols-[1.094fr_1fr]">
+      <section aria-label="Opiniones y reservas" className="bg-cream pt-[clamp(28px,1.3vw,min(max(40px,2.778vw),80px))]">
+        <div className="container-x grid gap-[clamp(16px,2.9vw,min(max(44px,3.056vw),88px))] lg:grid-cols-[1.094fr_1fr]">
           <TestimonialsCard items={items} />
           <BookingCta />
         </div>

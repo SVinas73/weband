@@ -26,16 +26,16 @@ export default async function FaqPage() {
       <PageHero
         eyebrow="Preguntas frecuentes"
         title={<Lines lines={['Resolvemos', <span key="e">tus dudas</span>]} />}
-        description="Todo lo que necesitás saber antes de tu cita. Si no encontrás tu respuesta, escribinos."
-        image={media.pageHero.faq}
+        description="Todo lo que necesitás saber antes de tu cita. Si no encontrás tu respuesta, escribime."
+        video={media.faqVideo}
         crumbs={[{ label: 'Preguntas frecuentes' }]}
       />
-      <section className="bg-cream py-[clamp(48px,5vw,96px)]">
+      <section className="bg-cream py-[clamp(48px,5vw,min(max(96px,6.667vw),192px))]">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_320px]">
           <FaqExplorer />
           <aside className="card-surface h-fit p-8 lg:sticky lg:top-[calc(var(--header-h)+24px)]">
-            <h2 className="font-serif text-[26px] leading-tight text-ink">¿Te quedó alguna duda?</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-cocoa">Escribinos y te respondemos a la brevedad.</p>
+            <h2 className="font-serif text-[1.625rem] leading-tight text-ink">¿Te quedó alguna duda?</h2>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-cocoa">Escribime y te respondo a la brevedad.</p>
             <div className="mt-6 grid gap-3">
               <a href={whatsappLink('¡Hola Andrea! Tengo una consulta.')} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
                 <WhatsApp size={17} /> WhatsApp

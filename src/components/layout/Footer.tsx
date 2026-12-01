@@ -17,23 +17,23 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative mt-[clamp(48px,5vw,96px)] overflow-hidden bg-ivory" aria-labelledby="footer-heading">
+    <footer className="relative mt-[clamp(48px,5vw,min(max(96px,6.667vw),192px))] overflow-hidden bg-ivory" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Pie de página
       </h2>
 
       {/* Cinta de servicios */}
-      <div className="border-y border-line-soft py-[clamp(18px,2vw,30px)]" aria-hidden>
+      <div className="border-y border-line-soft py-[clamp(18px,2vw,min(max(30px,2.083vw),60px))]" aria-hidden>
         <div className="marquee flex w-max">
           {[0, 1].map((k) => (
             <ul key={k} className="flex shrink-0 items-center">
               {MARQUEE.map((w) => (
                 <li
                   key={w}
-                  className="flex items-center whitespace-nowrap font-serif text-[clamp(34px,4.6vw,76px)] font-[300] leading-none tracking-[-0.02em] text-ink/85"
+                  className="flex items-center whitespace-nowrap font-serif text-[clamp(34px,4.6vw,min(max(76px,5.278vw),152px))] font-[300] leading-none tracking-[-0.02em] text-ink/85"
                 >
-                  <span className="px-[clamp(18px,2.2vw,40px)]">{w}</span>
-                  <span className="size-[clamp(6px,0.55vw,9px)] rotate-45 bg-bronze-300" />
+                  <span className="px-[clamp(18px,2.2vw,min(max(40px,2.778vw),80px))]">{w}</span>
+                  <span className="size-[clamp(6px,0.55vw,min(max(9px,0.625vw),18px))] rotate-45 bg-bronze-300" />
                 </li>
               ))}
             </ul>
@@ -41,10 +41,10 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-x grid gap-12 py-[clamp(48px,5.5vw,96px)] md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.1fr] lg:gap-[clamp(28px,3vw,56px)]">
-        <div className="flex flex-col items-center text-center md:col-span-2 lg:col-span-1">
+      <div className="container-x grid gap-x-10 gap-y-12 sm:grid-cols-2 py-[clamp(48px,5.5vw,min(max(96px,6.667vw),192px))] lg:grid-cols-[1.25fr_1fr_1fr_1.1fr] lg:gap-[clamp(28px,3vw,min(max(56px,3.889vw),112px))]">
+        <div className="flex flex-col items-center text-center sm:col-span-2 lg:col-span-1">
           <Logo size="footer" layout="stacked" />
-          <p className="mt-6 max-w-[30ch] text-[15px] leading-relaxed text-cocoa">Maquillaje y peinados para los momentos más importantes de tu vida.</p>
+          <p className="mt-6 max-w-[30ch] text-[0.9375rem] leading-relaxed text-cocoa">Maquillaje y peinados para los momentos más importantes de tu vida.</p>
         </div>
 
         <nav aria-label="Pie de página">
@@ -54,7 +54,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="link-underline font-serif text-[clamp(19px,1.45vw,22px)] font-[360] text-ink transition-colors hover:text-bronze-700"
+                  className="link-underline font-serif text-[clamp(19px,1.45vw,min(max(22px,1.528vw),44px))] font-[360] text-ink transition-colors hover:text-bronze-700"
                 >
                   {item.label}
                 </Link>
@@ -65,7 +65,7 @@ export function Footer() {
 
         <div>
           <p className="eyebrow text-taupe">Contacto</p>
-          <ul className="mt-6 space-y-4 text-[15px] text-cocoa">
+          <ul className="mt-6 space-y-4 text-[0.9375rem] text-cocoa">
             <li>
               <a href={whatsappLink('¡Hola Andrea!')} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
                 {site.contact.phoneDisplay}
@@ -85,7 +85,7 @@ export function Footer() {
             </li>
           </ul>
           <p className="eyebrow mt-10 text-taupe">Horarios</p>
-          <dl className="mt-4 space-y-2 text-[14px]">
+          <dl className="mt-4 space-y-2 text-[0.875rem]">
             {site.hoursDisplay.map((h) => (
               <div key={h.days} className="flex justify-between gap-4">
                 <dt className="text-cocoa">{h.days}</dt>
@@ -97,7 +97,7 @@ export function Footer() {
 
         <div>
           <p className="eyebrow text-taupe">Reservá tu cita</p>
-          <p className="mt-6 font-serif text-[clamp(26px,2.2vw,34px)] font-[320] leading-[1.1] tracking-[-0.02em] text-ink">
+          <p className="mt-6 font-serif text-[clamp(26px,2.2vw,min(max(34px,2.361vw),68px))] font-[320] leading-[1.1] tracking-[-0.02em] text-ink">
             Agendá tu próximo look en minutos
           </p>
           <Link href="/reservar" className="btn btn-primary mt-7">
@@ -126,7 +126,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line-soft">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-[12.5px] text-taupe sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-[0.7812rem] text-taupe sm:flex-row">
           <p>
             © {year} {site.name}. Todos los derechos reservados.
           </p>

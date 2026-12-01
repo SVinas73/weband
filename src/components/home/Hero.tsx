@@ -79,7 +79,7 @@ export function Hero() {
       {/* Imagen principal */}
       <div
         data-hero="image"
-        className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]"
+        className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]"
       >
         <Media slot={media.hero} sizes="(min-width: 768px) 58vw, 100vw" priority quality={90} className="will-change-transform" />
         {/* Fundidos hacia el fondo crema */}
@@ -112,11 +112,11 @@ export function Hero() {
 
       {/* Contenido */}
       <div className="container-x relative max-md:-mt-[18%] md:pt-[calc(var(--header-h)+max(24px,3.4vw))] md:pb-[2vw]">
-        <div data-hero="content" className="max-w-[min(640px,48vw)] max-md:max-w-none">
+        <div data-hero="content" className="max-w-[min(min(max(640px,44.444vw),1280px),48vw)] max-md:max-w-none">
           <p data-hero="eyebrow" className="eyebrow invisible">
             Maquillaje y peinados para eventos
           </p>
-          <h1 id="hero-title" data-hero="title" className="h-hero invisible mt-[clamp(16px,2.2vw,34px)] text-ink">
+          <h1 id="hero-title" data-hero="title" className="h-hero invisible mt-[clamp(16px,2.2vw,min(max(34px,2.361vw),68px))] text-ink">
             <span className="line-mask">
               <span>Tu belleza,</span>
             </span>
@@ -124,32 +124,42 @@ export function Hero() {
               <span>nuestro arte</span>
             </span>
           </h1>
-          <p data-hero="lead" className="text-lead invisible mt-[clamp(16px,2.2vw,34px)] max-w-[min(38rem,42vw)] text-cocoa max-md:max-w-none">
+          <p
+            data-hero="lead"
+            className="text-lead invisible mt-[clamp(16px,2.2vw,min(max(34px,2.361vw),68px))] max-w-[min(1210px,42vw)] text-cocoa max-md:max-w-none"
+          >
             Realzá tu belleza en los momentos más importantes <br className="max-lg:hidden" />
             con un servicio profesional, personalizado y de excelencia.
           </p>
 
-          <div data-hero="cta" className="invisible mt-[clamp(20px,2.2vw,34px)] flex flex-wrap items-center gap-[clamp(12px,1.75vw,24px)]">
+          <div
+            data-hero="cta"
+            className="invisible mt-[clamp(20px,2.2vw,min(max(34px,2.361vw),68px))] flex flex-wrap items-center gap-[clamp(12px,1.75vw,min(max(24px,1.667vw),50px))]"
+          >
             <Magnetic>
-              <Link href="/reservar" className="btn btn-primary min-w-[clamp(160px,14.5vw,212px)]">
+              <Link href="/reservar" className="btn btn-primary min-w-[clamp(160px,14.5vw,min(max(212px,14.722vw),424px))]">
                 Reservar mi cita <ArrowRight size={15} className="btn-arrow" />
               </Link>
             </Magnetic>
-            <Link href="/servicios" className="btn btn-outline min-w-[clamp(148px,13.1vw,190px)]">
+            <Link href="/servicios" className="btn btn-outline min-w-[clamp(148px,13.1vw,min(max(190px,13.194vw),380px))]">
               Conocer servicios
             </Link>
           </div>
 
-          <div data-hero="proof" className="invisible mt-[clamp(24px,3vw,46px)] flex items-center gap-4 pb-10 md:pb-0">
-            <div className="flex -space-x-[clamp(7px,0.8vw,11px)]">
+          <div data-hero="proof" className="invisible mt-[clamp(24px,3vw,min(max(46px,3.194vw),92px))] flex items-center gap-4 pb-10 md:pb-0">
+            <div className="flex -space-x-[clamp(7px,0.8vw,min(max(11px,0.764vw),23px))]">
               {media.heroClients.map((c, i) => (
-                <span key={i} data-hero="avatar" className="relative size-[clamp(32px,3.15vw,44px)] overflow-hidden rounded-full ring-2 ring-blush">
+                <span
+                  key={i}
+                  data-hero="avatar"
+                  className="relative size-[clamp(32px,3.15vw,min(max(44px,3.056vw),91px))] overflow-hidden rounded-full ring-2 ring-blush"
+                >
                   {c.src ? <Image src={c.src} alt="" fill sizes="44px" className="object-cover" /> : <span className="absolute inset-0 bg-bronze-300" />}
                 </span>
               ))}
             </div>
             <div>
-              <p className="text-[clamp(12px,0.92vw,14px)] font-medium text-ink">{site.stats.happyClients} clientas felices</p>
+              <p className="text-[clamp(12px,0.92vw,min(max(14px,0.972vw),28px))] font-medium text-ink">{site.stats.happyClients} clientas felices</p>
               <Stars className="mt-1" size={13} />
             </div>
           </div>
@@ -164,11 +174,11 @@ export function Hero() {
         className="group invisible absolute right-[4.5%] top-[64%] hidden flex-col items-center gap-2 text-ink md:flex"
         aria-label="Ver video de presentación"
       >
-        <span className="relative grid size-[clamp(46px,3.75vw,58px)] place-items-center rounded-full border border-ink/70 bg-white/10 backdrop-blur-sm transition-[background-color,border-color,transform] duration-700 ease-[var(--ease-luxe)] group-hover:scale-110 group-hover:border-ink group-hover:bg-white/50">
+        <span className="relative grid size-[clamp(46px,3.75vw,min(max(58px,4.028vw),116px))] place-items-center rounded-full border border-ink/70 bg-white/10 backdrop-blur-sm transition-[background-color,border-color,transform] duration-700 ease-[var(--ease-luxe)] group-hover:scale-110 group-hover:border-ink group-hover:bg-white/50">
           <span className="pulse-ring absolute inset-0 rounded-full border border-white/70" aria-hidden />
           <Play size={16} className="translate-x-[1px]" />
         </span>
-        <span className="text-[clamp(12px,0.93vw,14px)] text-cocoa">Ver video</span>
+        <span className="text-[clamp(12px,0.93vw,min(max(14px,0.972vw),28px))] text-cocoa">Ver video</span>
       </button>
 
       {/* Ver video (móvil) */}
