@@ -32,6 +32,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+// Antes del primer pintado: marca JS y, en la primera visita de la sesión, activa la intro con el logo.
+const INIT_SCRIPT = `(function(){var h=document.documentElement;h.classList.add('js');try{if(location.pathname.indexOf('/admin')!==0&&!sessionStorage.getItem('ag-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('intro');h.dataset.pt='busy';}}catch(e){}})();`
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Leer el nonce fuerza el render dinámico (necesario para la CSP con nonce).
   const nonce = (await headers()).get('x-nonce') ?? undefined
@@ -39,7 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="es" className={`${newsreader.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: INIT_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

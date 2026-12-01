@@ -9,6 +9,7 @@ import { Stars } from '@/components/ui/Stars'
 import { ArrowRight, Play } from '@/components/ui/Icons'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { gsap, useGSAP, prefersReducedMotion } from '@/components/motion/gsap'
+import { whenPageRevealed } from '@/components/motion/pageReveal'
 import { media } from '@/content/media'
 import { site } from '@/content/site'
 
@@ -19,45 +20,49 @@ export function Hero() {
   const [videoOpen, setVideoOpen] = useState(false)
 
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       const q = gsap.utils.selector(root)
       if (prefersReducedMotion()) {
         gsap.set(q('[data-hero]'), { autoAlpha: 1 })
         return
       }
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
-      tl.fromTo(
-        q('[data-hero="image"]'),
-        { clipPath: 'inset(0% 0% 0% 100%)', autoAlpha: 1 },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.9, ease: 'expo.inOut' },
-      )
-        .fromTo(q('[data-hero="image"] img'), { scale: 1.22 }, { scale: 1, duration: 2.6 }, 0.15)
-        .fromTo(q('[data-hero="eyebrow"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.55)
-        .set(q('[data-hero="title"]'), { autoAlpha: 1 }, 0.6)
-        .fromTo(q('[data-hero="title"] .line-mask > span'), { yPercent: 118, rotate: 2.5 }, { yPercent: 0, rotate: 0, duration: 1.6, stagger: 0.13 }, 0.6)
-        .fromTo(q('[data-hero="lead"]'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.3 }, 1.0)
-        .fromTo(q('[data-hero="cta"] > *'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.12)
-        .set(q('[data-hero="cta"]'), { autoAlpha: 1 }, 1.12)
-        .fromTo(q('[data-hero="proof"]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 1.3)
-        .fromTo(q('[data-hero="avatar"]'), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.07, ease: 'back.out(1.8)' }, 1.35)
-        .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
-        .fromTo(q('[data-hero="arc"] circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'power3.inOut' }, 0.9)
+      // La entrada espera a que termine la transición con el logo (si la hay).
+      const play = contextSafe!(() => {
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
+        tl.fromTo(
+          q('[data-hero="image"]'),
+          { clipPath: 'inset(0% 0% 0% 100%)', autoAlpha: 1 },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.9, ease: 'expo.inOut' },
+        )
+          .fromTo(q('[data-hero="image"] img'), { scale: 1.22 }, { scale: 1, duration: 2.6 }, 0.15)
+          .fromTo(q('[data-hero="eyebrow"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.55)
+          .set(q('[data-hero="title"]'), { autoAlpha: 1 }, 0.6)
+          .fromTo(q('[data-hero="title"] .line-mask > span'), { yPercent: 118, rotate: 2.5 }, { yPercent: 0, rotate: 0, duration: 1.6, stagger: 0.13 }, 0.6)
+          .fromTo(q('[data-hero="lead"]'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.3 }, 1.0)
+          .fromTo(q('[data-hero="cta"] > *'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.12)
+          .set(q('[data-hero="cta"]'), { autoAlpha: 1 }, 1.12)
+          .fromTo(q('[data-hero="proof"]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 1.3)
+          .fromTo(q('[data-hero="avatar"]'), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.07, ease: 'back.out(1.8)' }, 1.35)
+          .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
+          .fromTo(q('[data-hero="arc"] circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'power3.inOut' }, 0.9)
 
-      // Respiro muy lento de la foto (después de la entrada)
-      tl.to(q('[data-hero="image"] img'), { scale: 1.045, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>')
+        // Respiro muy lento de la foto (después de la entrada)
+        tl.to(q('[data-hero="image"] img'), { scale: 1.045, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>')
 
-      // Parallax suave al hacer scroll
-      gsap.to(q('[data-hero="image"] img'), {
-        yPercent: 8,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        // Parallax suave al hacer scroll
+        gsap.to(q('[data-hero="image"] img'), {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
+        gsap.to(q('[data-hero="content"]'), {
+          yPercent: -10,
+          autoAlpha: 0.2,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
       })
-      gsap.to(q('[data-hero="content"]'), {
-        yPercent: -10,
-        autoAlpha: 0.2,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
+      return whenPageRevealed(play)
     },
     { scope: root },
   )
