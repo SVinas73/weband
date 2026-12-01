@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
+import { BackToTop } from './BackToTop'
 import { ArrowRight, Calendar, Facebook, Instagram, TikTok, WhatsApp } from '@/components/ui/Icons'
 import { legalNav, mainNav, site, whatsappLink } from '@/content/site'
 
@@ -129,16 +130,19 @@ export function Footer() {
           <p>
             © {year} {site.name}. Todos los derechos reservados.
           </p>
-          <ul className="flex items-center">
-            {legalNav.map((item, i) => (
-              <li key={item.href} className="flex items-center">
-                {i > 0 && <span className="mx-3 h-3 w-px bg-line" aria-hidden />}
-                <Link href={item.href} className="link-underline transition-colors hover:text-ink">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+            <ul className="flex items-center">
+              {legalNav.map((item, i) => (
+                <li key={item.href} className="flex items-center">
+                  {i > 0 && <span className="mx-3 h-3 w-px bg-line" aria-hidden />}
+                  <Link href={item.href} className="link-underline transition-colors hover:text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <BackToTop />
+          </div>
         </div>
       </div>
     </footer>

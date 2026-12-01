@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Media } from '@/components/ui/Media'
+import { BrandMark } from '@/components/ui/Logo'
 import { ArrowLeft, ArrowRight, Calendar as CalIcon, Check, Clock, MapPin, User, WhatsApp, serviceIcons } from '@/components/ui/Icons'
 import { Field, Honeypot } from '@/components/forms/Field'
 import { Calendar, type DayInfo } from './Calendar'
@@ -266,6 +267,9 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           )
         })}
       </ol>
+      <p className="-mt-3 mb-8 text-[13px] text-taupe sm:hidden" aria-live="polite">
+        Paso {step} de 4 · <span className="text-ink">{STEPS[step - 1]}</span>
+      </p>
 
       {notice && (
         <div className="mb-6 rounded-2xl border border-danger/20 bg-danger/[0.06] px-5 py-4 text-[15px] text-danger" role="alert">
@@ -639,17 +643,21 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
           <div className="overflow-hidden rounded-[24px] border border-line-soft bg-cream-50/80 shadow-soft">
             <div className="relative aspect-[16/10]">
               {service ? (
-                <Media slot={service.image} sizes="380px" />
+                <>
+                  <Media slot={service.image} sizes="380px" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-white/75">Tu reserva</p>
+                    <p className="mt-1 font-serif text-2xl">{service.name}</p>
+                  </div>
+                </>
               ) : (
-                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sand to-blush text-center text-sm text-taupe">
-                  Elegí un servicio
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(80%_80%_at_50%_40%,#f6eee7_0%,#efe3da_60%,#e8d9cd_100%)] text-center">
+                  <BrandMark px={120} className="size-[92px] shadow-[0_14px_36px_-20px_rgb(111_79_54/0.7)]" />
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-taupe">Tu reserva</p>
+                  <p className="-mt-1.5 font-serif text-xl text-ink">Elegí un servicio</p>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-white/75">Tu reserva</p>
-                <p className="mt-1 font-serif text-2xl">{service?.name ?? '—'}</p>
-              </div>
             </div>
             <ul className="divide-y divide-line-soft px-5 text-[14.5px]">
               <li className="flex items-center gap-3 py-4">

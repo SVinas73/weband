@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Logo } from '@/components/ui/Logo'
+import { BrandMark, Logo } from '@/components/ui/Logo'
 import { ArrowRight, ChevronDown, Close, Menu, Instagram, Facebook, WhatsApp } from '@/components/ui/Icons'
 import { Media } from '@/components/ui/Media'
 import { mainNav, site, whatsappLink } from '@/content/site'
@@ -253,6 +253,14 @@ export function Header() {
                     <WhatsApp />
                   </a>
                 </div>
+              </div>
+              <div className="flex items-center gap-4 border-t border-line-soft pt-6">
+                <BrandMark px={96} className="size-[72px]" />
+                <p className="text-[13px] leading-relaxed text-taupe">
+                  {site.contact.address}, {site.contact.city}
+                  <br />
+                  {site.hoursDisplay[0].days} · {site.hoursDisplay[0].hours}
+                </p>
               </div>
             </div>
           </div>

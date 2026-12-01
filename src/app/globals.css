@@ -91,6 +91,10 @@
     border-radius: 4px;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   img,
   video,
   canvas {
@@ -136,12 +140,24 @@ html.lenis body {
 }
 
 @utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95em;
   font-family: var(--font-sans);
   font-size: clamp(10.5px, 0.82vw, 12.5px);
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--color-cocoa);
+  /* Línea editorial bronce antes del sobretítulo */
+  &::before {
+    content: '';
+    width: 2.2em;
+    height: 1px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.45;
+  }
 }
 
 @utility h-hero {
@@ -150,6 +166,7 @@ html.lenis body {
   font-size: clamp(50px, 7.3vw, 118px);
   line-height: 0.8;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 @utility h-section {
@@ -158,6 +175,7 @@ html.lenis body {
   font-size: clamp(27px, 2.8vw, 46px);
   line-height: 1.06;
   letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
 @utility h-page {
@@ -166,6 +184,7 @@ html.lenis body {
   font-size: clamp(44px, 5.6vw, 92px);
   line-height: 1;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 @utility text-lead {
@@ -444,16 +463,41 @@ html.lenis body {
   animation-play-state: paused;
 }
 
-/* Cursor personalizado (solo desktop con mouse) */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button,
-html.has-cursor [role='button'],
-html.has-cursor label {
-  cursor: none;
+/* Intro con el logo (primera visita). Si el JS no carga, se oculta sola a los 5 s. */
+html.intro [data-pt-root] {
+  visibility: visible;
+  pointer-events: auto;
+  animation: pt-failsafe 0.01s 5s forwards;
 }
-html.has-cursor input,
-html.has-cursor textarea,
-html.has-cursor select {
-  cursor: auto;
+html.intro [data-pt='panel'] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+@keyframes pt-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Barra de scroll fina (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-bronze-300) var(--color-cream);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-bronze-300);
+    border-radius: 999px;
+    border: 3px solid var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-bronze-400);
+  }
 }

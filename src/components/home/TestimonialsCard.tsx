@@ -64,7 +64,14 @@ export function TestimonialsCard({ items }: { items: Testimonial[] }) {
           nuestras clientas
         </h2>
         <Stars className="mt-[clamp(12px,1.3vw,20px)]" size={15} value={t.rating} />
-        <div ref={quoteRef} className="mt-[clamp(10px,0.9vw,14px)]" aria-live="polite">
+
+        <div ref={quoteRef} className="relative mt-[clamp(10px,0.9vw,14px)]" aria-live="polite">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -left-1 -top-[0.42em] -z-10 select-none font-serif text-[clamp(96px,8vw,140px)] leading-none text-bronze-300/30"
+          >
+            “
+          </span>
           <blockquote className="line-clamp-3 text-[clamp(13px,0.86vw,14px)] leading-[1.6] text-cocoa">“{t.text}”</blockquote>
           <p className="mt-[clamp(10px,1.1vw,16px)] text-[clamp(12.5px,0.84vw,13.5px)] font-medium text-ink">— {t.name}</p>
         </div>
