@@ -121,7 +121,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
           <div className="container-x grid gap-4 sm:grid-cols-3" data-reveal="stagger">
             {s.gallery.map((g, i) => (
               <div key={i} className={`relative overflow-hidden rounded-[18px] ${i === 1 ? 'aspect-[3/4] sm:translate-y-10' : 'aspect-[3/4]'}`}>
-                <Media slot={g} sizes="(min-width: 640px) 30vw, 92vw" />
+                <Media slot={g} sizes="(min-width: 640px) 41vw, 125vw" quality={90} />
               </div>
             ))}
           </div>
@@ -149,7 +149,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal="stagger">
             {related.map((r) => (
               <li key={r.slug}>
-                <ServiceCard service={r} sizes="(min-width: 1024px) 30vw, 46vw" />
+                <ServiceCard service={r} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" />
               </li>
             ))}
           </ul>

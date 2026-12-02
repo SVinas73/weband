@@ -24,7 +24,7 @@ export function BrandMark({ px, className, priority }: { px: number; className?:
       alt=""
       width={px}
       height={px}
-      sizes={`${px}px`}
+      sizes={`(min-width: 1440px) ${(px / 14.4).toFixed(2)}vw, ${px}px`}
       preload={priority}
       quality={90}
       className={cn('shrink-0 select-none rounded-full', className)}

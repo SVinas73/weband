@@ -4,7 +4,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
-import { Media } from '@/components/ui/Media'
+import { ReelStage } from '@/components/video/ReelStage'
 import { Stars } from '@/components/ui/Stars'
 import { ArrowRight, Play } from '@/components/ui/Icons'
 import { Magnetic } from '@/components/motion/Magnetic'
@@ -34,7 +34,6 @@ export function Hero() {
           { clipPath: 'inset(0% 0% 0% 100%)', autoAlpha: 1 },
           { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.9, ease: 'expo.inOut' },
         )
-          .fromTo(q('[data-hero="image"] img'), { scale: 1.22 }, { scale: 1, duration: 2.6 }, 0.15)
           .fromTo(q('[data-hero="eyebrow"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.55)
           .set(q('[data-hero="title"]'), { autoAlpha: 1 }, 0.6)
           .fromTo(q('[data-hero="title"] .line-mask > span'), { yPercent: 118, rotate: 2.5 }, { yPercent: 0, rotate: 0, duration: 1.6, stagger: 0.13 }, 0.6)
@@ -46,15 +45,7 @@ export function Hero() {
           .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
           .fromTo(q('[data-hero="arc"] circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'power3.inOut' }, 0.9)
 
-        // Respiro muy lento de la foto (después de la entrada)
-        tl.to(q('[data-hero="image"] img'), { scale: 1.045, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '>')
-
-        // Parallax suave al hacer scroll
-        gsap.to(q('[data-hero="image"] img'), {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
+        // Parallax suave al hacer scroll (solo desplaza; nunca agranda el video ni las fotos)
         gsap.to(q('[data-hero="content"]'), {
           yPercent: -10,
           autoAlpha: 0.2,
@@ -81,7 +72,8 @@ export function Hero() {
         data-hero="image"
         className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]"
       >
-        <Media slot={media.hero} sizes="(min-width: 768px) 58vw, 100vw" priority quality={90} className="will-change-transform" />
+        {/* Reel: el video y las fotos de servicios, en su calidad original */}
+        <ReelStage mode="hero" />
         {/* Fundidos hacia el fondo crema */}
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.75)_9%,rgb(239_227_218/0)_26%)] max-md:hidden" aria-hidden />
         <div className="absolute inset-x-0 top-0 h-[17%] bg-[linear-gradient(180deg,rgb(239_227_218/0.6),rgb(239_227_218/0.25)_55%,transparent)]" aria-hidden />
@@ -154,7 +146,11 @@ export function Hero() {
                   data-hero="avatar"
                   className="relative size-[clamp(32px,3.15vw,min(max(44px,3.056vw),91px))] overflow-hidden rounded-full ring-2 ring-blush"
                 >
-                  {c.src ? <Image src={c.src} alt="" fill sizes="44px" className="object-cover" /> : <span className="absolute inset-0 bg-bronze-300" />}
+                  {c.src ? (
+                    <Image src={c.src} alt="" fill sizes="(min-width: 1440px) 3.1vw, 48px" className="object-cover" />
+                  ) : (
+                    <span className="absolute inset-0 bg-bronze-300" />
+                  )}
                 </span>
               ))}
             </div>
@@ -174,11 +170,13 @@ export function Hero() {
         className="group invisible absolute right-[4.5%] top-[64%] hidden flex-col items-center gap-2 text-ink md:flex"
         aria-label="Ver video de presentación"
       >
-        <span className="relative grid size-[clamp(46px,3.75vw,min(max(58px,4.028vw),116px))] place-items-center rounded-full border border-ink/70 bg-white/10 backdrop-blur-sm transition-[background-color,border-color,transform] duration-700 ease-[var(--ease-luxe)] group-hover:scale-110 group-hover:border-ink group-hover:bg-white/50">
+        <span className="relative grid size-[clamp(46px,3.75vw,min(max(58px,4.028vw),116px))] place-items-center rounded-full border border-white/70 bg-cream/85 shadow-soft backdrop-blur-md transition-[background-color,border-color,transform] duration-700 ease-[var(--ease-luxe)] group-hover:scale-110 group-hover:bg-white">
           <span className="pulse-ring absolute inset-0 rounded-full border border-white/70" aria-hidden />
           <Play size={16} className="translate-x-[1px]" />
         </span>
-        <span className="text-[clamp(12px,0.93vw,min(max(14px,0.972vw),28px))] text-cocoa">Ver video</span>
+        <span className="rounded-full bg-cream/85 px-3 py-1 shadow-soft backdrop-blur-md text-[clamp(12px,0.93vw,min(max(14px,0.972vw),28px))] text-ink">
+          Ver video
+        </span>
       </button>
 
       {/* Ver video (móvil) */}

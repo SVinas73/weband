@@ -194,7 +194,7 @@ export function PageTransition() {
               alt=""
               width={240}
               height={240}
-              sizes="210px"
+              sizes="(min-width: 1440px) 14.6vw, 210px"
               loading="eager"
               className="size-full rounded-full opacity-0 shadow-[0_18px_50px_-24px_rgb(111_79_54/0.6)]"
             />

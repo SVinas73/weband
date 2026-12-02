@@ -81,7 +81,7 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
           <div className="card-surface overflow-hidden bg-cream-50/80">
             {service && (
               <div className="relative aspect-[16/7]">
-                <Media slot={service.image} sizes="(min-width: 768px) 520px, 100vw" />
+                <Media slot={service.image} sizes="(min-width: 768px) 720px, 100vw" quality={90} />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
                 <p className="absolute bottom-4 left-6 font-serif text-3xl text-white">{b.service_name}</p>
               </div>

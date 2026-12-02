@@ -3,23 +3,24 @@
  *  IMÁGENES Y VIDEOS DEL SITIO
  * ─────────────────────────────────────────────────────────────
  *  Cómo reemplazar una imagen:
- *    1. Copiá tu foto a /public/media/<carpeta>/ (jpg, webp o avif).
- *    2. Si usás el MISMO nombre de archivo, no tenés que tocar nada.
- *       Si usás otro nombre, cambiá `src` acá abajo.
- *    3. Ajustá `position` (object-position CSS) para elegir el encuadre,
- *       ej: 'center 30%' sube el foco hacia la cara.
+ *    1. Copiá tu foto a /public (o /public/media/<carpeta>/).
+ *    2. Cambiá `src` acá abajo (o usá el mismo nombre de archivo).
+ *    3. Poné `width` y `height` con la resolución REAL del archivo (px):
+ *       el sitio nunca muestra una foto más grande que su tamaño original,
+ *       así no pierde definición. Si el espacio es más grande, la foto se
+ *       muestra a su tamaño real con bordes difuminados.
+ *    4. `position` (object-position CSS) elige el encuadre, ej. 'center 30%'.
  *
  *  Si ponés `src: null`, el sitio muestra un placeholder elegante
  *  con el nombre del espacio para que sepas qué va ahí.
- *
- *  Las imágenes incluidas son PROVISORIAS (recortadas del mockup).
- *  Recomendado: fotos de al menos 2000px de ancho para el hero y
- *  1200px para el resto. Next.js las optimiza automáticamente.
  */
 
 export type MediaSlot = {
   src: string | null
   alt: string
+  /** Resolución real del archivo en px (evita mostrarla más grande que el original) */
+  width?: number
+  height?: number
   /** object-position CSS para el encuadre */
   position?: string
   /** Etiqueta que se muestra si falta la imagen */
@@ -27,7 +28,7 @@ export type MediaSlot = {
 }
 
 export type VideoSlot = {
-  /** Archivo local en /public/media/video/ (mp4/webm). Tiene prioridad. */
+  /** Archivo local (mp4/webm). Si se define, "Ver video" lo reproduce en lugar del reel. */
   src: string | null
   /** Alternativa: URL de YouTube o Vimeo (ej. https://www.youtube.com/watch?v=XXXX) */
   embedUrl: string | null
@@ -36,66 +37,78 @@ export type VideoSlot = {
 }
 
 export const media = {
-  hero: {
-    src: '/media/hero/hero.jpg',
-    alt: 'Novia con peinado recogido y maquillaje luminoso',
-    position: '42% 22%',
-    label: 'Hero — foto principal (horizontal, mín. 2000px)',
-  },
   heroClients: [
-    { src: '/media/hero/clienta-1.jpg', alt: 'Clienta feliz', label: 'Avatar clienta 1' },
-    { src: '/media/hero/clienta-2.jpg', alt: 'Clienta feliz', label: 'Avatar clienta 2' },
-    { src: '/media/hero/clienta-3.jpg', alt: 'Clienta feliz', label: 'Avatar clienta 3' },
-    { src: '/media/hero/clienta-4.jpg', alt: 'Clienta feliz', label: 'Avatar clienta 4' },
+    { src: '/media/hero/clienta-1.jpg', alt: 'Clienta feliz', width: 120, height: 120, label: 'Avatar clienta 1' },
+    { src: '/media/hero/clienta-2.jpg', alt: 'Clienta feliz', width: 120, height: 120, label: 'Avatar clienta 2' },
+    { src: '/media/hero/clienta-3.jpg', alt: 'Clienta feliz', width: 120, height: 120, label: 'Avatar clienta 3' },
+    { src: '/media/hero/clienta-4.jpg', alt: 'Clienta feliz', width: 120, height: 120, label: 'Avatar clienta 4' },
   ],
   about: {
     src: '/media/sobre/estudio.jpg',
     alt: 'Maquilladora aplicando maquillaje a una novia en el estudio',
+    width: 1040,
+    height: 516,
     position: '40% 40%',
     label: 'Sobre mí — foto trabajando',
   },
   aboutSecondary: {
     src: '/pein.jpeg',
     alt: 'Detalle de peinado recogido',
+    width: 900,
+    height: 1600,
     position: 'center 30%',
     label: 'Sobre mí — foto secundaria',
   },
   testimonials: {
     src: '/media/opiniones/opiniones.jpg',
     alt: 'Clienta sonriendo con peinado recogido',
+    width: 486,
+    height: 344,
     position: '60% 30%',
     label: 'Opiniones — foto de clienta',
   },
+  /** "Tu próxima versión, empieza acá" (home y franjas de reserva) */
   bookingCta: {
-    src: '/media/reservar/flor.jpg',
-    alt: 'Flor blanca sobre piedras, ambiente spa',
-    position: '70% 40%',
-    label: 'Reservá tu cita — foto decorativa',
+    src: '/agenda.jpg',
+    alt: 'Agenda abierta sobre mármol con una flor blanca',
+    width: 2752,
+    height: 1536,
+    position: '42% 55%',
+    label: 'Reservá tu cita — agenda',
   },
   pageHero: {
-    servicios: { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', position: 'center 30%' },
-    sobre: { src: '/media/sobre/estudio.jpg', alt: 'Andrea García trabajando en el estudio', position: '35% 40%' },
-    resultados: { src: '/maqpro2.jpeg', alt: 'Maquillaje de fiesta con sombras de colores', position: 'center 35%' },
-    opiniones: { src: '/maqnov.jpeg', alt: 'Clienta con maquillaje para novia', position: '58% 45%' },
-    faq: { src: '/media/reservar/flor.jpg', alt: 'Detalle floral', position: 'center' },
-    contacto: { src: '/pein.jpeg', alt: 'Semirecogido con tocado de flores', position: 'center 30%' },
-    reservar: { src: '/maqpro.jpeg', alt: 'Maquillaje profesional', position: 'center 38%' },
+    servicios: { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', width: 1500, height: 2000, position: 'center 30%' },
+    sobre: { src: '/media/sobre/estudio.jpg', alt: 'Andrea García trabajando en el estudio', width: 1040, height: 516, position: '35% 40%' },
+    resultados: { src: '/maqpro2.jpeg', alt: 'Maquillaje de fiesta con sombras de colores', width: 1512, height: 2016, position: 'center 35%' },
+    opiniones: { src: '/maqnov.jpeg', alt: 'Clienta con maquillaje para novia', width: 1080, height: 1074, position: '58% 45%' },
+    contacto: { src: '/contacto.jpg', alt: 'Íconos de WhatsApp, Instagram, email y teléfono', width: 2752, height: 1536, position: 'center' },
+    reservar: { src: '/maqpro.jpeg', alt: 'Maquillaje profesional', width: 1500, height: 2000, position: 'center 38%' },
   } satisfies Record<string, MediaSlot>,
 
   /** Video de fondo del encabezado de "Preguntas frecuentes" */
   faqVideo: {
     src: '/preguntasfrecuentes.mp4',
     poster: '/media/video/preguntasfrecuentes-poster.jpg',
+    width: 1920,
+    height: 1080,
   },
 
-  /** Video del intro del "Ver video" (video de marca hecho con Remotion) */
-  reelIntroVideo: '/videoelegible.mp4',
+  /**
+   * Reel de la portada (hero) y del botón "Ver video":
+   * primero el video, después las fotos de servicios (ver `reelScenes` en services.ts).
+   */
+  reelVideo: {
+    src: '/videoelegible.mp4',
+    poster: '/media/video/videoelegible-poster.jpg',
+    width: 480,
+    height: 848,
+  },
 
-  /** Video del botón "Ver video" del hero */
+  /** Si cargás un video propio completo, "Ver video" lo reproduce en lugar del reel. */
   heroVideo: {
     src: null, // ej: '/media/video/presentacion.mp4'
     embedUrl: null, // ej: 'https://www.youtube.com/watch?v=XXXXXXXX'
-    poster: '/media/hero/hero.jpg',
+    poster: '/media/video/videoelegible-poster.jpg',
     title: 'Conocé a Andrea García',
   } satisfies VideoSlot,
 } satisfies Record<string, unknown>

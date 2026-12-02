@@ -10,22 +10,44 @@ type Props = {
   description?: ReactNode
   image?: MediaSlot
   /** Video de fondo (reemplaza a la imagen) */
-  video?: { src: string; poster?: string }
+  video?: { src: string; poster?: string; width?: number; height?: number }
+  /** La imagen ocupa toda la portada (el texto va sobre su zona clara) */
+  bleed?: boolean
+  /** Imagen lateral completa, sin recortar (ej. composiciones con elementos en todo el ancho) */
+  contain?: boolean
   crumbs?: { label: string; href?: string }[]
   children?: ReactNode
 }
 
 /** Encabezado de páginas internas: mismo lenguaje visual que el hero de la home. */
-export function PageHero({ eyebrow, title, description, image, video, crumbs, children }: Props) {
+export function PageHero({ eyebrow, title, description, image, video, bleed, contain, crumbs, children }: Props) {
   return (
     <section className="grain relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
-      {(image || video) && (
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[46%] overflow-hidden md:block" data-reveal="fade">
-          <div className="absolute inset-[-8%_0]" data-parallax="0.12">
-            {video ? <BgVideo src={video.src} poster={video.poster} /> : image && <Media slot={image} sizes="46vw" preload quality={90} />}
+      {bleed && image && (
+        <div className="absolute inset-0 -z-10 overflow-hidden" data-reveal="fade">
+          <div className="absolute inset-[-6%_0] max-md:opacity-35" data-parallax="0.08">
+            <Media slot={image} sizes="(min-width: 768px) 100vw, 230vw" preload quality={90} />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.7)_14%,rgb(239_227_218/0)_42%)]" aria-hidden />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.82)_28%,rgb(239_227_218/0)_58%)] max-md:bg-blush/40"
+            aria-hidden
+          />
+        </div>
+      )}
+      {!bleed && (image || video) && (
+        <div className={`absolute inset-y-0 right-0 -z-10 hidden overflow-hidden md:block ${contain ? 'w-[56%]' : 'w-[46%]'}`} data-reveal="fade">
+          <div
+            className={contain ? 'feather-edges absolute inset-y-[4%] left-[2%] right-0' : 'absolute inset-[-8%_0]'}
+            data-parallax={contain ? undefined : '0.12'}
+          >
+            {video ? (
+              <BgVideo src={video.src} poster={video.poster} width={video.width} height={video.height} />
+            ) : (
+              image && <Media slot={image} sizes={`(min-width: 768px) ${Math.min(image.width ?? 1600, 2048)}px, 1px`} preload quality={90} contain={contain} />
+            )}
+          </div>
+          {!contain && <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.7)_14%,rgb(239_227_218/0)_42%)]" aria-hidden />}
         </div>
       )}
       <div className="container-x relative py-[clamp(48px,6vw,min(max(96px,6.667vw),192px))]">

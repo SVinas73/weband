@@ -21,7 +21,7 @@ export function CtaBand({
         >
           <div className="absolute inset-y-0 right-0 -z-10 w-[44%] max-md:w-[70%] max-md:opacity-35">
             <div className="absolute inset-[-8%_0]" data-parallax="0.1">
-              <Media slot={media.bookingCta} sizes="44vw" />
+              <Media slot={media.bookingCta} sizes="(min-width: 768px) 56vw, 190vw" quality={90} />
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,#e8e0c8_0%,rgb(232_224_200/0.35)_40%,rgb(232_224_200/0)_70%)]" aria-hidden />
           </div>

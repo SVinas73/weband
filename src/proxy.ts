@@ -33,7 +33,7 @@ export async function proxy(req: NextRequest) {
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' blob: data:`,
     `font-src 'self' data:`,
-    `media-src 'self' blob: data:`,
+    `media-src 'self' blob:`,
     `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
     `frame-src https://www.youtube-nocookie.com https://player.vimeo.com`,
     `worker-src 'self' blob:`,
