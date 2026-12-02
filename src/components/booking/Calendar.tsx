@@ -31,7 +31,7 @@ export function Calendar({ year, month, days, today, selected, canPrev, canNext,
   return (
     <div className="select-none">
       <div className="flex items-center justify-between">
-        <h3 className="font-serif text-[clamp(24px,1.9vw,30px)] font-[340] text-ink" aria-live="polite">
+        <h3 className="font-serif text-[clamp(24px,1.9vw,min(max(30px,2.083vw),60px))] font-[340] text-ink" aria-live="polite">
           {MONTHS[month - 1]} <span className="text-taupe">{year}</span>
         </h3>
         <div className="flex gap-2">
@@ -58,7 +58,7 @@ export function Calendar({ year, month, days, today, selected, canPrev, canNext,
 
       <div className="mt-6 grid grid-cols-7 gap-1.5 text-center" role="grid" aria-label="Calendario de disponibilidad">
         {WEEK.map((w) => (
-          <div key={w} className="pb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-taupe" role="columnheader">
+          <div key={w} className="pb-2 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-taupe" role="columnheader">
             {w}
           </div>
         ))}
@@ -81,7 +81,7 @@ export function Calendar({ year, month, days, today, selected, canPrev, canNext,
               aria-label={`${i + 1} de ${MONTHS[month - 1]}${available ? `, ${info!.count} horarios disponibles` : ', sin disponibilidad'}`}
               onClick={() => onSelect(date)}
               className={cn(
-                'relative grid aspect-square place-items-center rounded-full text-[15px] transition-[background-color,color,transform,box-shadow] duration-300',
+                'relative grid aspect-square place-items-center rounded-full text-[0.9375rem] transition-[background-color,color,transform,box-shadow] duration-300',
                 loading && !days && 'animate-pulse bg-sand/50',
                 available && !isSel && 'bg-cream-50 text-ink hover:scale-105 hover:bg-white hover:shadow-soft',
                 !available && 'cursor-not-allowed text-mist/60 line-through decoration-mist/40',
@@ -94,7 +94,7 @@ export function Calendar({ year, month, days, today, selected, canPrev, canNext,
           )
         })}
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-5 text-[12px] text-taupe">
+      <div className="mt-5 flex flex-wrap items-center gap-5 text-[0.75rem] text-taupe">
         <span className="inline-flex items-center gap-2">
           <span className="size-3 rounded-full border border-line bg-cream-50" /> Disponible
         </span>

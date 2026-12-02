@@ -48,7 +48,7 @@ export function FaqExplorer() {
         {items.length ? (
           <FaqList key={cat + q} items={items} />
         ) : (
-          <p className="py-10 text-center text-cocoa">No encontramos resultados. Probá con otras palabras o escribinos.</p>
+          <p className="py-10 text-center text-cocoa">No hay resultados. Probá con otras palabras o escribime.</p>
         )}
       </div>
     </div>

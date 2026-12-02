@@ -43,10 +43,10 @@ export function MessagesList({ messages }: { messages: Message[] }) {
                 aria-label={m.status === 'new' ? 'Nuevo' : undefined}
               />
               <span className="min-w-0 flex-1">
-                <span className={cn('block truncate text-[15px]', m.status === 'new' ? 'font-medium text-ink' : 'text-cocoa')}>
+                <span className={cn('block truncate text-[0.9375rem]', m.status === 'new' ? 'font-medium text-ink' : 'text-cocoa')}>
                   {m.name} · <span className="text-taupe">{m.subject}</span>
                 </span>
-                <span className="block truncate text-[13px] text-taupe">{m.message}</span>
+                <span className="block truncate text-[0.8125rem] text-taupe">{m.message}</span>
               </span>
               <span className="shrink-0 text-xs text-mist">{new Date(m.created_at).toLocaleDateString('es-UY', { day: 'numeric', month: 'short' })}</span>
             </button>
@@ -56,7 +56,7 @@ export function MessagesList({ messages }: { messages: Message[] }) {
                   {m.email}
                   {m.phone ? ` · ${m.phone}` : ''} · {new Date(m.created_at).toLocaleString('es-UY')}
                 </p>
-                <p className="mt-4 whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{m.message}</p>
+                <p className="mt-4 whitespace-pre-wrap text-[0.9375rem] leading-relaxed text-ink">{m.message}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="btn btn-primary btn-sm">
                     <Mail size={15} /> Responder

@@ -23,7 +23,7 @@ export default function PrivacidadPage() {
       <ul>
         <li>Gestionar tus reservas, confirmarlas y enviarte recordatorios.</li>
         <li>Responder tus consultas.</li>
-        <li>Mejorar nuestros servicios.</li>
+        <li>Mejorar los servicios.</li>
       </ul>
       <p>
         No vendemos ni cedemos tus datos a terceros. Solo los compartimos con proveedores necesarios para operar (por ejemplo, el servicio de envío de emails),

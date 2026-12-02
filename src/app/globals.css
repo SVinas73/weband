@@ -44,8 +44,9 @@
 }
 
 :root {
-  --gutter: clamp(20px, 4.7vw, 88px);
-  --container: 1320px;
+  --gutter: clamp(20px, 4.7vw, min(max(88px, 6.111vw), 176px));
+  /* Ancho máximo del contenido: 1320px a 1440px de pantalla y proporcional hasta 2400px */
+  --container: min(max(1320px, 91.667vw), 2640px);
   /* Altura del header acorde al emblema (54px / 62px / hasta 90px) */
   --header-h: 78px;
   color-scheme: light;
@@ -57,13 +58,15 @@
 }
 @media (min-width: 1280px) {
   :root {
-    --header-h: clamp(98px, 7.6vw, 124px);
+    --header-h: clamp(98px, 7.6vw, min(max(124px, 8.611vw), 248px));
   }
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
 @layer base {
   html {
+    /* Tamaño base: el del navegador hasta 1440px y proporcional después (zoom alejado / pantallas grandes) */
+    font-size: min(max(100%, 1.111vw), 200%);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -144,7 +147,7 @@ html.lenis body {
   align-items: center;
   gap: 0.95em;
   font-family: var(--font-sans);
-  font-size: clamp(10.5px, 0.82vw, 12.5px);
+  font-size: clamp(10.5px, 0.82vw, min(max(12.5px, 0.868vw), 25px));
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -163,7 +166,7 @@ html.lenis body {
 @utility h-hero {
   font-family: var(--font-serif);
   font-weight: 320;
-  font-size: clamp(50px, 7.3vw, 118px);
+  font-size: clamp(50px, 7.3vw, min(max(118px, 8.194vw), 236px));
   line-height: 0.8;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -172,7 +175,7 @@ html.lenis body {
 @utility h-section {
   font-family: var(--font-serif);
   font-weight: 330;
-  font-size: clamp(27px, 2.8vw, 46px);
+  font-size: clamp(27px, 2.8vw, min(max(46px, 3.194vw), 92px));
   line-height: 1.06;
   letter-spacing: -0.022em;
   text-wrap: balance;
@@ -181,19 +184,19 @@ html.lenis body {
 @utility h-page {
   font-family: var(--font-serif);
   font-weight: 320;
-  font-size: clamp(44px, 5.6vw, 92px);
+  font-size: clamp(44px, 5.6vw, min(max(92px, 6.389vw), 184px));
   line-height: 1;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 @utility text-lead {
-  font-size: clamp(15px, 1.42vw, 21px);
+  font-size: clamp(15px, 1.42vw, min(max(21px, 1.458vw), 42px));
   line-height: 1.5;
 }
 
 @utility text-body {
-  font-size: clamp(14.5px, 1.02vw, 16px);
+  font-size: clamp(14.5px, 1.02vw, min(max(16px, 1.111vw), 32px));
   line-height: 1.7;
 }
 
@@ -220,16 +223,16 @@ html.lenis body {
 /* Botones */
 @layer components {
   .btn {
-    --btn-h: clamp(44px, 3.2vw, 50px);
+    --btn-h: clamp(44px, 3.2vw, min(max(50px, 3.472vw), 100px));
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
     height: var(--btn-h);
-    padding-inline: clamp(22px, 2vw, 32px);
+    padding-inline: clamp(22px, 2vw, min(max(32px, 2.222vw), 64px));
     border-radius: 999px;
-    font-size: clamp(13.5px, 0.98vw, 15px);
+    font-size: clamp(13.5px, 0.98vw, min(max(15px, 1.042vw), 30px));
     font-weight: 500;
     letter-spacing: 0.005em;
     white-space: nowrap;
@@ -299,9 +302,9 @@ html.lenis body {
   }
 
   .btn-sm {
-    --btn-h: clamp(38px, 2.75vw, 44px);
-    padding-inline: clamp(18px, 1.6vw, 24px);
-    font-size: clamp(13px, 0.92vw, 14px);
+    --btn-h: clamp(38px, 2.75vw, min(max(44px, 3.056vw), 88px));
+    padding-inline: clamp(18px, 1.6vw, min(max(24px, 1.667vw), 48px));
+    font-size: clamp(13px, 0.92vw, min(max(14px, 0.972vw), 28px));
   }
 
   .header-clear .nav-capsule {

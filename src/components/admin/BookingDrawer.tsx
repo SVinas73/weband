@@ -102,7 +102,7 @@ export function BookingDrawer({ booking, onClose }: { booking: Booking; onClose:
           <dl className="divide-y divide-line-soft px-6">
             <div className="py-3">
               <dt className="text-xs uppercase tracking-[0.14em] text-taupe">Contacto</dt>
-              <dd className="mt-1 text-[15px] text-ink">
+              <dd className="mt-1 text-[0.9375rem] text-ink">
                 {booking.phone}
                 {!booking.email.endsWith('.local') && <span className="block text-cocoa">{booking.email}</span>}
               </dd>
@@ -112,7 +112,7 @@ export function BookingDrawer({ booking, onClose }: { booking: Booking; onClose:
               .map(([k, v]) => (
                 <div key={k} className="py-3">
                   <dt className="text-xs uppercase tracking-[0.14em] text-taupe">{k}</dt>
-                  <dd className="mt-1 whitespace-pre-wrap text-[15px] text-ink">{v}</dd>
+                  <dd className="mt-1 whitespace-pre-wrap text-[0.9375rem] text-ink">{v}</dd>
                 </div>
               ))}
           </dl>

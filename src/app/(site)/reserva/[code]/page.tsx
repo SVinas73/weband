@@ -39,10 +39,10 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
         <div className="max-w-md">
           <p className="eyebrow">Mi reserva</p>
           <h1 className="h-section mt-4 text-ink">No encontramos esta reserva</h1>
-          <p className="mt-4 text-cocoa">Revisá que el enlace esté completo (lo encontrás en el email de confirmación) o escribinos y te ayudamos.</p>
+          <p className="mt-4 text-cocoa">Revisá que el enlace esté completo (lo encontrás en el email de confirmación) o escribime y te ayudo.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href={whatsappLink('¡Hola! Necesito ayuda con mi reserva.')} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-              <WhatsApp size={16} /> Escribinos
+              <WhatsApp size={16} /> Escribime
             </a>
             <Link href="/reservar" className="btn btn-outline btn-sm">
               Nueva reserva
@@ -69,7 +69,7 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
   })
 
   return (
-    <section className="grain relative bg-blush pb-24 pt-[calc(var(--header-h)+clamp(32px,4vw,64px))]">
+    <section className="grain relative bg-blush pb-24 pt-[calc(var(--header-h)+clamp(32px,4vw,min(max(64px,4.444vw),128px)))]">
       <div className="container-x max-w-4xl">
         <p className="eyebrow">Mi reserva</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
@@ -86,7 +86,7 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
                 <p className="absolute bottom-4 left-6 font-serif text-3xl text-white">{b.service_name}</p>
               </div>
             )}
-            <ul className="divide-y divide-line-soft px-6 text-[15.5px]">
+            <ul className="divide-y divide-line-soft px-6 text-[0.9688rem]">
               <li className="flex items-center gap-3 py-4">
                 <span className="w-28 text-xs uppercase tracking-[0.16em] text-taupe">Código</span>
                 <span className="font-serif text-xl tracking-wide text-ink">{b.code}</span>
@@ -125,8 +125,8 @@ export default async function ReservaPage({ params, searchParams }: PageProps<'/
               <p className="text-sm leading-relaxed text-cocoa">
                 {active
                   ? cancellable
-                    ? `Podés cancelar online hasta ${settings.cancelWindowHours} h antes. Para cambiar de horario, escribinos.`
-                    : `Faltan menos de ${settings.cancelWindowHours} h para tu cita: escribinos para cualquier cambio.`
+                    ? `Podés cancelar online hasta ${settings.cancelWindowHours} h antes. Para cambiar de horario, escribime.`
+                    : `Faltan menos de ${settings.cancelWindowHours} h para tu cita: escribime para cualquier cambio.`
                   : 'Esta reserva ya no está activa.'}
               </p>
               <a

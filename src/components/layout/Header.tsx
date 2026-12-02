@@ -97,9 +97,9 @@ export function Header() {
 
           <nav
             aria-label="Principal"
-            className="nav-capsule hidden justify-self-center rounded-full px-[clamp(18px,1.8vw,30px)] py-2.5 transition-[background-color,box-shadow,backdrop-filter] duration-700 xl:block"
+            className="nav-capsule hidden justify-self-center rounded-full px-[clamp(18px,1.8vw,min(max(30px,2.083vw),60px))] py-2.5 transition-[background-color,box-shadow,backdrop-filter] duration-700 xl:block"
           >
-            <ul className="flex items-center gap-[clamp(14px,1.9vw,34px)]">
+            <ul className="flex items-center gap-[clamp(14px,1.9vw,min(max(34px,2.361vw),68px))]">
               {mainNav.map((item) =>
                 'hasMenu' in item && item.hasMenu ? (
                   <li key={item.href} className="relative" onMouseEnter={openServices} onMouseLeave={scheduleClose}>
@@ -107,7 +107,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={isActive(item.href) ? 'page' : undefined}
-                        className="nav-link link-underline whitespace-nowrap py-1 text-[clamp(12.5px,0.96vw,15px)] text-cocoa transition-colors hover:text-ink"
+                        className="nav-link link-underline whitespace-nowrap py-1 text-[clamp(12.5px,0.96vw,min(max(15px,1.042vw),30px))] text-cocoa transition-colors hover:text-ink"
                       >
                         {item.label}
                       </Link>
@@ -127,7 +127,7 @@ export function Header() {
                     <div
                       id={dropdownId}
                       className={cn(
-                        'absolute left-1/2 top-full z-10 w-[min(760px,80vw)] -translate-x-1/2 pt-5 transition-all duration-500 ease-[var(--ease-luxe)]',
+                        'absolute left-1/2 top-full z-10 w-[min(min(max(760px,52.778vw),1520px),80vw)] -translate-x-1/2 pt-5 transition-all duration-500 ease-[var(--ease-luxe)]',
                         servicesOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
                       )}
                       onKeyDown={(e) => e.key === 'Escape' && setServicesOpen(false)}
@@ -148,15 +148,19 @@ export function Header() {
                                     imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover/item:scale-[1.06]"
                                   />
                                 </div>
-                                <p className="mt-3 px-1 font-serif text-[17px] leading-tight text-ink">{s.name}</p>
-                                <p className="mt-1 px-1 pb-1 text-[12px] leading-snug text-taupe">{s.tagline}</p>
+                                <p className="mt-3 px-1 font-serif text-[1.0625rem] leading-tight text-ink">{s.name}</p>
+                                <p className="mt-1 px-1 pb-1 text-[0.75rem] leading-snug text-taupe">{s.tagline}</p>
                               </Link>
                             </li>
                           ))}
                         </ul>
                         <div className="mt-3 flex items-center justify-between rounded-2xl bg-blush/60 px-5 py-3.5">
-                          <p className="text-[13px] text-cocoa">¿Buscás algo más? Tenemos opciones para cada ocasión.</p>
-                          <Link href="/servicios" className="inline-flex items-center gap-2 text-[13px] font-medium text-ink" tabIndex={servicesOpen ? 0 : -1}>
+                          <p className="text-[0.8125rem] text-cocoa">¿Buscás algo más? Tenemos opciones para cada ocasión.</p>
+                          <Link
+                            href="/servicios"
+                            className="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-ink"
+                            tabIndex={servicesOpen ? 0 : -1}
+                          >
                             Ver todos los servicios <ArrowRight size={14} />
                           </Link>
                         </div>
@@ -168,7 +172,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? 'page' : undefined}
-                      className="nav-link link-underline whitespace-nowrap py-1 text-[clamp(12.5px,0.96vw,15px)] text-cocoa transition-colors hover:text-ink"
+                      className="nav-link link-underline whitespace-nowrap py-1 text-[clamp(12.5px,0.96vw,min(max(15px,1.042vw),30px))] text-cocoa transition-colors hover:text-ink"
                     >
                       {item.label}
                     </Link>
@@ -227,9 +231,9 @@ export function Header() {
                   href={item.href}
                   data-menu-item
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="flex items-baseline gap-4 py-2 font-serif text-[clamp(34px,9vw,48px)] font-light leading-[1.05] tracking-[-0.02em] text-ink aria-[current=page]:text-bronze-700"
+                  className="flex items-baseline gap-4 py-2 font-serif text-[clamp(34px,9vw,min(max(48px,3.333vw),259px))] font-light leading-[1.05] tracking-[-0.02em] text-ink aria-[current=page]:text-bronze-700"
                 >
-                  <span className="font-sans text-[11px] tracking-[0.2em] text-mist">0{i + 1}</span>
+                  <span className="font-sans text-[0.6875rem] tracking-[0.2em] text-mist">0{i + 1}</span>
                   {item.label}
                 </Link>
               </li>
@@ -256,7 +260,7 @@ export function Header() {
               </div>
               <div className="flex items-center gap-4 border-t border-line-soft pt-6">
                 <BrandMark px={96} className="size-[72px]" />
-                <p className="text-[13px] leading-relaxed text-taupe">
+                <p className="text-[0.8125rem] leading-relaxed text-taupe">
                   {site.contact.address}, {site.contact.city}
                   <br />
                   {site.hoursDisplay[0].days} · {site.hoursDisplay[0].hours}

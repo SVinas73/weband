@@ -24,7 +24,7 @@ export default async function LoginPage() {
           <div className="flex justify-center">
             <Logo size="hero" layout="stacked" />
           </div>
-          <h1 className="mt-10 text-center font-serif text-[34px] font-[320] leading-tight tracking-[-0.02em] text-ink">Panel de gestión</h1>
+          <h1 className="mt-10 text-center font-serif text-[2.125rem] font-[320] leading-tight tracking-[-0.02em] text-ink">Panel de gestión</h1>
           <p className="mt-2 text-center text-cocoa">Agenda, reservas, disponibilidad y mensajes.</p>
           <div className="mt-8">
             {!configured && !devAdminEnabled() ? (

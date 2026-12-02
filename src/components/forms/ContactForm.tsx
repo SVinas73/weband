@@ -34,7 +34,7 @@ export function ContactForm() {
           <Check size={22} />
         </span>
         <h3 className="mt-6 font-serif text-3xl text-ink">¡Mensaje enviado!</h3>
-        <p className="mx-auto mt-3 max-w-sm text-cocoa">Gracias por escribirnos. Te respondemos dentro de las próximas 24 horas hábiles.</p>
+        <p className="mx-auto mt-3 max-w-sm text-cocoa">Gracias por escribirme. Te respondo dentro de las próximas 24 horas hábiles.</p>
         <button type="button" onClick={reset} className="btn btn-outline btn-sm mt-8">
           Enviar otro mensaje
         </button>
@@ -43,7 +43,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card-surface relative grid gap-5 p-[clamp(24px,2.6vw,44px)]" noValidate>
+    <form onSubmit={onSubmit} className="card-surface relative grid gap-5 p-[clamp(24px,2.6vw,min(max(44px,3.056vw),88px))]" noValidate>
       <Honeypot />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nombre" name="c-name" error={errors.name}>
@@ -73,7 +73,7 @@ export function ContactForm() {
           required
           minLength={10}
           maxLength={2000}
-          placeholder="Contanos sobre tu evento, fecha, cantidad de personas…"
+          placeholder="Contame sobre tu evento, fecha, cantidad de personas…"
           aria-invalid={!!errors.message}
         />
       </Field>

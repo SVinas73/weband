@@ -1,33 +1,28 @@
 'use client'
 
-import { AbsoluteFill, Img, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion'
-import { featuredServices } from '@/content/services'
+import { AbsoluteFill, Img, Sequence, Video, interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion'
+import { getService, photos } from '@/content/services'
 import { media } from '@/content/media'
 import { brand } from '@/content/site'
 
 /**
- * Video de marca generado con Remotion a partir de las imágenes del sitio.
- * Se muestra en "Ver video" mientras no cargues tu propio video
- * (ver `media.heroVideo` en src/content/media.ts).
+ * Video de marca generado con Remotion ("Ver video" del hero):
+ *  1. Intro con el video /videoelegible.mp4 y "Tu belleza, nuestro arte".
+ *  2. Servicios con las fotos /maqpro.jpeg, /maqnov.jpeg y /pein.jpeg.
+ *  3. Cierre con el logotipo.
  */
-export const REEL = { fps: 30, width: 1920, height: 1080, durationInFrames: 480 }
+export const REEL = { fps: 30, width: 1920, height: 1080, durationInFrames: 450 }
+
+const SCENES = [
+  { slug: 'maquillaje-profesional', photo: photos.maqpro },
+  { slug: 'maquillaje-de-novia', photo: photos.maqnov },
+  { slug: 'peinados-elegantes', photo: photos.pein },
+]
 
 const C = { cream: '#f8f0ea', blush: '#efe3da', ink: '#2a1e17', bronze: '#a07855' }
 const serif = 'var(--font-newsreader), Georgia, serif'
 const sans = 'var(--font-dm-sans), system-ui, sans-serif'
 const ease = Easing.bezier(0.22, 1, 0.36, 1)
-
-function KenBurns({ src, from = 1.14, to = 1, position = 'center' }: { src: string | null; from?: number; to?: number; position?: string }) {
-  const frame = useCurrentFrame()
-  const { durationInFrames } = useVideoConfig()
-  const s = interpolate(frame, [0, durationInFrames], [from, to], { extrapolateRight: 'clamp' })
-  if (!src) return <AbsoluteFill style={{ background: `linear-gradient(135deg, ${C.blush}, #d9c2ad)` }} />
-  return (
-    <AbsoluteFill style={{ overflow: 'hidden' }}>
-      <Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: position, transform: `scale(${s})` }} />
-    </AbsoluteFill>
-  )
-}
 
 function RiseText({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
   const frame = useCurrentFrame()
@@ -41,22 +36,47 @@ function RiseText({ children, delay = 0, style }: { children: React.ReactNode; d
 
 function Intro() {
   const frame = useCurrentFrame()
-  const fadeOut = interpolate(frame, [130, 150], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+  const fadeOut = interpolate(frame, [132, 150], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+  const frameIn = interpolate(frame, [0, 40], [0, 1], { extrapolateRight: 'clamp', easing: ease })
   return (
-    <AbsoluteFill style={{ background: C.blush, opacity: fadeOut }}>
-      <AbsoluteFill style={{ left: '38%' }}>
-        <KenBurns src={media.hero.src} position={media.hero.position} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: `linear-gradient(90deg, ${C.blush} 36%, rgba(239,227,218,0.6) 48%, rgba(239,227,218,0) 64%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(90% 90% at 30% 45%, #f6eee7 0%, ${C.blush} 55%, #e8d9cd 100%)`, opacity: fadeOut }}>
+      {/* Video en marco de arco */}
+      <div
+        style={{
+          position: 'absolute',
+          right: 170,
+          top: 90,
+          width: 560,
+          height: 900,
+          borderRadius: '280px 280px 28px 28px',
+          overflow: 'hidden',
+          boxShadow: '0 40px 90px -40px rgba(74,58,48,0.55)',
+          clipPath: `inset(${(1 - frameIn) * 100}% 0 0 0 round 280px 280px 28px 28px)`,
+        }}
+      >
+        <Video src={media.reelIntroVideo} muted style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.08 - frameIn * 0.08})` }} />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          right: 140,
+          top: 60,
+          width: 620,
+          height: 960,
+          borderRadius: '310px 310px 40px 40px',
+          border: '1.5px solid rgba(160,120,85,0.45)',
+          opacity: frameIn,
+        }}
+      />
       <AbsoluteFill style={{ justifyContent: 'center', paddingLeft: 140 }}>
         <RiseText delay={8} style={{ fontFamily: sans, fontSize: 22, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#4a3a30' }}>
           Maquillaje y peinados para eventos
         </RiseText>
         <div style={{ height: 28 }} />
-        <RiseText delay={16} style={{ fontFamily: serif, fontWeight: 320, fontSize: 168, lineHeight: 0.95, color: C.ink, letterSpacing: '-0.03em' }}>
+        <RiseText delay={16} style={{ fontFamily: serif, fontWeight: 320, fontSize: 160, lineHeight: 0.95, color: C.ink, letterSpacing: '-0.03em' }}>
           Tu belleza,
         </RiseText>
-        <RiseText delay={24} style={{ fontFamily: serif, fontWeight: 320, fontSize: 168, lineHeight: 0.95, color: C.ink, letterSpacing: '-0.03em' }}>
+        <RiseText delay={24} style={{ fontFamily: serif, fontWeight: 320, fontSize: 160, lineHeight: 0.95, color: C.ink, letterSpacing: '-0.03em' }}>
           nuestro arte
         </RiseText>
       </AbsoluteFill>
@@ -65,23 +85,46 @@ function Intro() {
 }
 
 function ServiceScene({ index }: { index: number }) {
-  const s = featuredServices[index]
+  const scene = SCENES[index]
+  const s = getService(scene.slug)
   const frame = useCurrentFrame()
-  const { fps } = useVideoConfig()
+  const { fps, durationInFrames } = useVideoConfig()
   const enter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 22 })
+  const zoom = interpolate(frame, [0, durationInFrames], [1.12, 1.02], { extrapolateRight: 'clamp' })
+  const right = index % 2 === 0
   return (
-    <AbsoluteFill style={{ opacity: enter }}>
-      <KenBurns src={s.image.src} from={1.18} to={1.04} position={s.image.position} />
-      <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(30,20,14,0.78) 0%, rgba(30,20,14,0.15) 45%, rgba(30,20,14,0) 70%)' }} />
-      <AbsoluteFill style={{ justifyContent: 'flex-end', padding: '0 140px 120px' }}>
-        <RiseText delay={4} style={{ fontFamily: sans, fontSize: 22, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>
+    <AbsoluteFill style={{ opacity: enter, background: C.cream }}>
+      {/* Fondo: la misma foto muy desenfocada para dar calidez */}
+      <AbsoluteFill style={{ overflow: 'hidden', opacity: 0.35 }}>
+        <Img src={scene.photo.src} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(60px) saturate(0.8)', transform: 'scale(1.3)' }} />
+      </AbsoluteFill>
+      <div
+        style={{
+          position: 'absolute',
+          top: 90,
+          [right ? 'right' : 'left']: 170,
+          width: 640,
+          height: 900,
+          borderRadius: 28,
+          overflow: 'hidden',
+          boxShadow: '0 40px 90px -40px rgba(74,58,48,0.6)',
+        }}
+      >
+        <Img
+          src={scene.photo.src}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: scene.photo.position, transform: `scale(${zoom})` }}
+        />
+      </div>
+      <AbsoluteFill style={{ justifyContent: 'center', paddingLeft: right ? 140 : 980, paddingRight: right ? 900 : 140 }}>
+        <RiseText delay={4} style={{ fontFamily: sans, fontSize: 22, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#7b6a5d' }}>
           {String(index + 1).padStart(2, '0')} — Servicios
         </RiseText>
-        <RiseText delay={9} style={{ fontFamily: serif, fontWeight: 320, fontSize: 132, color: '#fff', letterSpacing: '-0.025em', lineHeight: 1 }}>
-          {s.name}
+        <div style={{ height: 22 }} />
+        <RiseText delay={9} style={{ fontFamily: serif, fontWeight: 320, fontSize: 104, color: C.ink, letterSpacing: '-0.025em', lineHeight: 1 }}>
+          {s?.name}
         </RiseText>
-        <RiseText delay={15} style={{ fontFamily: sans, fontSize: 34, color: 'rgba(255,255,255,0.85)', marginTop: 10 }}>
-          {s.tagline}
+        <RiseText delay={15} style={{ fontFamily: sans, fontSize: 34, color: '#4a3a30', marginTop: 18 }}>
+          {s?.tagline}
         </RiseText>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -129,12 +172,12 @@ export function BrandReel() {
       <Sequence durationInFrames={150}>
         <Intro />
       </Sequence>
-      {featuredServices.slice(0, 4).map((s, i) => (
-        <Sequence key={s.slug} from={140 + i * 48} durationInFrames={60}>
+      {SCENES.map((scene, i) => (
+        <Sequence key={scene.slug} from={140 + i * 60} durationInFrames={70}>
           <ServiceScene index={i} />
         </Sequence>
       ))}
-      <Sequence from={330}>
+      <Sequence from={320}>
         <EndCard />
       </Sequence>
     </AbsoluteFill>

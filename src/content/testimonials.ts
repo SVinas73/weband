@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
     name: 'Lucía Fernández',
     text: 'Una experiencia increíble. Me sentí súper cómoda y el resultado fue perfecto. ¡Totalmente recomendable!',
     rating: 5,
-    service: 'Maquillaje de Novia',
+    service: 'Maquillaje para Novias',
   },
   {
     name: 'Camila Rodríguez',
@@ -28,11 +28,11 @@ export const testimonials: Testimonial[] = [
     name: 'Valentina Méndez',
     text: 'Desde la prueba hasta el día de la boda, todo fue calidez y profesionalismo. Me vi en las fotos y me reconocí, pero en mi mejor versión.',
     rating: 5,
-    service: 'Maquillaje de Novia',
+    service: 'Maquillaje para Novias',
   },
   {
     name: 'Sofía Martínez',
-    text: 'Fuimos con mi mamá y mis hermanas para el casamiento de mi prima. Coordinaron todo a la perfección y llegamos a tiempo, divinas.',
+    text: 'Fuimos con mi mamá y mis hermanas para el casamiento de mi prima. Andrea organizó todo a la perfección y llegamos a tiempo, divinas.',
     rating: 5,
     service: 'Eventos Especiales',
   },
@@ -44,7 +44,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Martina Silva',
-    text: 'Reservar fue facilísimo desde la web y me confirmaron enseguida. El estudio es hermoso y la atención, impecable.',
+    text: 'Reservar fue facilísimo desde la web y Andrea me confirmó enseguida. El estudio es hermoso y la atención, impecable.',
     rating: 5,
     service: 'Maquillaje Social',
   },

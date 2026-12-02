@@ -67,7 +67,7 @@ export function GalleryGrid() {
               <span className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/0 to-ink/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-left text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
                 <span>
-                  <span className="block text-[11px] uppercase tracking-[0.2em] text-white/75">{item.category}</span>
+                  <span className="block text-[0.6875rem] uppercase tracking-[0.2em] text-white/75">{item.category}</span>
                   <span className="mt-1 block font-serif text-xl">{item.title}</span>
                 </span>
                 <span className="grid size-10 place-items-center rounded-full bg-cream text-ink">

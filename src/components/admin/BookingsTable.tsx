@@ -116,8 +116,8 @@ export function BookingsTable({ bookings }: { bookings: Booking[] }) {
         </button>
       </form>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-left text-[14px]">
-          <thead className="text-[11px] uppercase tracking-[0.14em] text-taupe">
+        <table className="w-full min-w-[820px] text-left text-[0.875rem]">
+          <thead className="text-[0.6875rem] uppercase tracking-[0.14em] text-taupe">
             <tr className="border-b border-line-soft">
               <th className="px-5 py-3 font-medium">Fecha</th>
               <th className="px-3 py-3 font-medium">Clienta</th>
@@ -132,7 +132,7 @@ export function BookingsTable({ bookings }: { bookings: Booking[] }) {
               <tr key={b.id} onClick={() => setSelected(b)} className="cursor-pointer transition hover:bg-white/70">
                 <td className="px-5 py-3.5">
                   <span className="block text-ink">{formatShortDate(b.date)}</span>
-                  <span className="block text-[12.5px] tabular-nums text-taupe">
+                  <span className="block text-[0.7812rem] tabular-nums text-taupe">
                     {toHHMM(b.start_min)} – {toHHMM(b.end_min)}
                   </span>
                 </td>
@@ -140,11 +140,11 @@ export function BookingsTable({ bookings }: { bookings: Booking[] }) {
                   <button type="button" className="text-left text-ink hover:underline" onClick={() => setSelected(b)}>
                     {b.name}
                   </button>
-                  <span className="block text-[12.5px] text-taupe">{b.phone}</span>
+                  <span className="block text-[0.7812rem] text-taupe">{b.phone}</span>
                 </td>
                 <td className="px-3 py-3.5 text-cocoa">{b.service_name}</td>
                 <td className="px-3 py-3.5 text-cocoa">{b.location === 'domicilio' ? 'Domicilio' : 'Estudio'}</td>
-                <td className="px-3 py-3.5 font-mono text-[12.5px] text-cocoa">{b.code}</td>
+                <td className="px-3 py-3.5 font-mono text-[0.7812rem] text-cocoa">{b.code}</td>
                 <td className="px-5 py-3.5">
                   <StatusBadge status={b.status} />
                 </td>

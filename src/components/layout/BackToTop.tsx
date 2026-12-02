@@ -7,7 +7,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={() => scrollToTarget(0)}
-      className="group inline-flex items-center gap-2 text-[12.5px] text-taupe transition-colors hover:text-ink"
+      className="group inline-flex items-center gap-2 text-[0.7812rem] text-taupe transition-colors hover:text-ink"
     >
       Volver arriba
       <span className="grid size-8 place-items-center rounded-full border border-line transition-[transform,background-color,border-color] duration-500 group-hover:-translate-y-0.5 group-hover:border-bronze group-hover:bg-bronze group-hover:text-white">

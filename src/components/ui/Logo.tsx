@@ -36,14 +36,18 @@ export function BrandMark({ px, className, priority }: { px: number; className?:
 // Tamaño del emblema y del texto para cada ubicación.
 const SIZES: Record<Size, { px: number; mark: string; text: string }> = {
   header: {
-    px: 96,
-    mark: 'size-[54px] sm:size-[62px] xl:size-[clamp(66px,5.6vw,90px)]',
-    text: 'text-[clamp(12.5px,3.5vw,14px)] sm:text-[15px] xl:text-[clamp(15px,1.22vw,19px)]',
+    px: 160,
+    mark: 'size-[54px] sm:size-[62px] xl:size-[clamp(66px,5.6vw,min(max(90px,6.25vw),180px))]',
+    text: 'text-[clamp(12.5px,3.5vw,min(max(14px,0.972vw),101px))] sm:text-[0.9375rem] xl:text-[clamp(15px,1.22vw,min(max(19px,1.319vw),38px))]',
   },
-  menu: { px: 64, mark: 'size-[56px]', text: 'text-[clamp(12.5px,3.5vw,14px)]' },
-  sidebar: { px: 160, mark: 'size-[120px]', text: 'text-[14px]' },
-  footer: { px: 240, mark: 'size-[150px] md:size-[clamp(170px,13vw,210px)]', text: 'text-[16px] md:text-[clamp(16px,1.3vw,20px)]' },
-  hero: { px: 360, mark: 'size-[220px] md:size-[300px]', text: 'text-[18px] md:text-[22px]' },
+  menu: { px: 64, mark: 'size-[56px]', text: 'text-[clamp(12.5px,3.5vw,min(max(14px,0.972vw),101px))]' },
+  sidebar: { px: 160, mark: 'size-[120px]', text: 'text-[0.875rem]' },
+  footer: {
+    px: 360,
+    mark: 'size-[150px] md:size-[clamp(170px,13vw,min(max(210px,14.583vw),420px))]',
+    text: 'text-[1rem] md:text-[clamp(16px,1.3vw,min(max(20px,1.389vw),40px))]',
+  },
+  hero: { px: 360, mark: 'size-[220px] md:size-[300px]', text: 'text-[1.125rem] md:text-[1.375rem]' },
 }
 
 /**

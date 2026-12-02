@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Media } from '@/components/ui/Media'
+import { BgVideo } from '@/components/ui/BgVideo'
 import type { MediaSlot } from '@/content/media'
 import type { ReactNode } from 'react'
 
@@ -8,28 +9,30 @@ type Props = {
   title: ReactNode
   description?: ReactNode
   image?: MediaSlot
+  /** Video de fondo (reemplaza a la imagen) */
+  video?: { src: string; poster?: string }
   crumbs?: { label: string; href?: string }[]
   children?: ReactNode
 }
 
 /** Encabezado de páginas internas: mismo lenguaje visual que el hero de la home. */
-export function PageHero({ eyebrow, title, description, image, crumbs, children }: Props) {
+export function PageHero({ eyebrow, title, description, image, video, crumbs, children }: Props) {
   return (
     <section className="grain relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
-      {image && (
+      {(image || video) && (
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[46%] overflow-hidden md:block" data-reveal="fade">
           <div className="absolute inset-[-8%_0]" data-parallax="0.12">
-            <Media slot={image} sizes="46vw" preload />
+            {video ? <BgVideo src={video.src} poster={video.poster} /> : image && <Media slot={image} sizes="46vw" preload quality={90} />}
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.7)_14%,rgb(239_227_218/0)_42%)]" aria-hidden />
         </div>
       )}
-      <div className="container-x relative py-[clamp(48px,6vw,96px)]">
-        <div className="max-w-[min(680px,52vw)] max-md:max-w-none">
+      <div className="container-x relative py-[clamp(48px,6vw,min(max(96px,6.667vw),192px))]">
+        <div className="max-w-[min(min(max(680px,47.222vw),1360px),52vw)] max-md:max-w-none">
           {crumbs && (
             <nav aria-label="Ruta" className="mb-6" data-reveal="fade">
-              <ol className="flex flex-wrap items-center gap-2 text-[12px] text-taupe">
+              <ol className="flex flex-wrap items-center gap-2 text-[0.75rem] text-taupe">
                 <li>
                   <Link href="/" className="link-underline hover:text-ink">
                     Inicio
@@ -55,16 +58,16 @@ export function PageHero({ eyebrow, title, description, image, crumbs, children 
           <p className="eyebrow" data-reveal="fade">
             {eyebrow}
           </p>
-          <h1 className="h-page mt-[clamp(12px,1.4vw,20px)] text-ink" data-reveal="lines">
+          <h1 className="h-page mt-[clamp(12px,1.4vw,min(max(20px,1.389vw),41px))] text-ink" data-reveal="lines">
             {title}
           </h1>
           {description && (
-            <p className="text-lead mt-[clamp(16px,1.8vw,28px)] max-w-[44ch] text-cocoa" data-reveal="up" data-delay="0.15">
+            <p className="text-lead mt-[clamp(16px,1.8vw,min(max(28px,1.944vw),56px))] max-w-[44ch] text-cocoa" data-reveal="up" data-delay="0.15">
               {description}
             </p>
           )}
           {children && (
-            <div className="mt-[clamp(20px,2.2vw,32px)]" data-reveal="up" data-delay="0.25">
+            <div className="mt-[clamp(20px,2.2vw,min(max(32px,2.222vw),64px))]" data-reveal="up" data-delay="0.25">
               {children}
             </div>
           )}

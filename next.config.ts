@@ -29,8 +29,12 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: '/media/**', search: '' },
       { pathname: '/brand/**', search: '' },
+      { pathname: '/*.{jpg,jpeg,png,webp,avif}', search: '' },
     ],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  async redirects() {
+    return [{ source: '/sobre-nosotros', destination: '/sobre-mi', permanent: true }]
   },
   async headers() {
     return [

@@ -77,7 +77,7 @@ export function BlocksManager({ blocks, today }: { blocks: BlockRow[]; today: st
         {blocks.map((b) => (
           <li key={b.id} className="flex items-center justify-between gap-4 py-3">
             <div>
-              <p className="text-[15px] text-ink">{formatLongDate(b.date)}</p>
+              <p className="text-[0.9375rem] text-ink">{formatLongDate(b.date)}</p>
               <p className="text-sm text-taupe">
                 {b.start_min == null ? 'Todo el día' : `${toHHMM(b.start_min)} – ${toHHMM(b.end_min!)}`}
                 {b.reason ? ` · ${b.reason}` : ''}

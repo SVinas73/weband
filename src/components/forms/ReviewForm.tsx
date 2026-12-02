@@ -42,7 +42,7 @@ export function ReviewForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card-surface relative grid gap-5 p-[clamp(24px,2.6vw,44px)]" noValidate>
+    <form onSubmit={onSubmit} className="card-surface relative grid gap-5 p-[clamp(24px,2.6vw,min(max(44px,3.056vw),88px))]" noValidate>
       <Honeypot />
       <div>
         <span className="field-label" id="rating-label">
@@ -93,7 +93,7 @@ export function ReviewForm() {
           minLength={20}
           maxLength={800}
           aria-invalid={!!errors.text}
-          placeholder="Contanos cómo fue tu experiencia…"
+          placeholder="Contame cómo fue tu experiencia…"
         />
       </Field>
       {message && status === 'error' && (

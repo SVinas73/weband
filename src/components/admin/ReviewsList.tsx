@@ -28,16 +28,16 @@ export function ReviewsList({ reviews }: { reviews: Review[] }) {
         <li key={r.id} className="card-surface flex flex-col bg-cream-50/70 p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[15px] font-medium text-ink">{r.name}</p>
+              <p className="text-[0.9375rem] font-medium text-ink">{r.name}</p>
               <p className="text-xs text-taupe">
                 {r.service ?? 'Sin servicio'} · {new Date(r.created_at).toLocaleDateString('es-UY')}
                 {r.email ? ` · ${r.email}` : ''}
               </p>
             </div>
-            <span className={cn('rounded-full px-2.5 py-1 text-[12px] font-medium', tone[r.status])}>{label[r.status]}</span>
+            <span className={cn('rounded-full px-2.5 py-1 text-[0.75rem] font-medium', tone[r.status])}>{label[r.status]}</span>
           </div>
           <Stars value={r.rating} className="mt-4" size={14} />
-          <p className="mt-3 flex-1 text-[15px] leading-relaxed text-cocoa">“{r.text}”</p>
+          <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-cocoa">“{r.text}”</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {r.status !== 'approved' && (
               <button type="button" onClick={() => setStatus(r.id, 'approved')} className="btn btn-primary btn-sm">

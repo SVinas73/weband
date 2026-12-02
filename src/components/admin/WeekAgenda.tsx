@@ -64,7 +64,7 @@ export function WeekAgenda({ weekStart, today, bookings, blocks, settings }: Pro
           </Link>
           <p className="ml-3 font-serif text-xl capitalize text-ink">{range}</p>
         </div>
-        <div className="flex flex-wrap gap-3 text-[12px] text-taupe">
+        <div className="flex flex-wrap gap-3 text-[0.75rem] text-taupe">
           {(['pending', 'confirmed', 'completed', 'cancelled'] as const).map((s) => (
             <span key={s} className="inline-flex items-center gap-1.5">
               <span className={cn('size-2.5 rounded-full border', statusTone[s].block)} />
@@ -79,7 +79,7 @@ export function WeekAgenda({ weekStart, today, bookings, blocks, settings }: Pro
           <div className="border-b border-line-soft" />
           {days.map((d) => (
             <div key={d} className={cn('border-b border-l border-line-soft px-2 py-3 text-center', d === today && 'bg-blush/50')}>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-taupe">{DAY[weekday(d)]}</p>
+              <p className="text-[0.6875rem] uppercase tracking-[0.16em] text-taupe">{DAY[weekday(d)]}</p>
               <p
                 className={cn('mx-auto mt-1 grid size-8 place-items-center rounded-full font-serif text-lg', d === today ? 'bg-bronze text-white' : 'text-ink')}
               >
@@ -90,7 +90,7 @@ export function WeekAgenda({ weekStart, today, bookings, blocks, settings }: Pro
 
           <div className="relative" style={{ height }}>
             {hours.map((h) => (
-              <span key={h} className="absolute right-2 -translate-y-1/2 text-[11px] tabular-nums text-mist" style={{ top: (h - startH) * 60 * PX }}>
+              <span key={h} className="absolute right-2 -translate-y-1/2 text-[0.6875rem] tabular-nums text-mist" style={{ top: (h - startH) * 60 * PX }}>
                 {h}:00
               </span>
             ))}
@@ -117,13 +117,13 @@ export function WeekAgenda({ weekStart, today, bookings, blocks, settings }: Pro
                 ))}
                 {dayBlocks.map((b) =>
                   b.start_min == null ? (
-                    <div key={b.id} className="absolute inset-x-1 top-2 rounded-lg bg-ink/80 px-2 py-1.5 text-[11px] text-cream">
+                    <div key={b.id} className="absolute inset-x-1 top-2 rounded-lg bg-ink/80 px-2 py-1.5 text-[0.6875rem] text-cream">
                       Bloqueado{b.reason ? ` · ${b.reason}` : ''}
                     </div>
                   ) : (
                     <div
                       key={b.id}
-                      className="absolute inset-x-1 overflow-hidden rounded-lg bg-[repeating-linear-gradient(135deg,rgb(42_30_23/0.12)_0_6px,rgb(42_30_23/0.04)_6px_12px)] px-2 py-1 text-[11px] text-cocoa"
+                      className="absolute inset-x-1 overflow-hidden rounded-lg bg-[repeating-linear-gradient(135deg,rgb(42_30_23/0.12)_0_6px,rgb(42_30_23/0.04)_6px_12px)] px-2 py-1 text-[0.6875rem] text-cocoa"
                       style={{ top: (b.start_min - startH * 60) * PX, height: (b.end_min! - b.start_min) * PX }}
                     >
                       Bloqueo{b.reason ? ` · ${b.reason}` : ''}
@@ -136,7 +136,7 @@ export function WeekAgenda({ weekStart, today, bookings, blocks, settings }: Pro
                     type="button"
                     onClick={() => setSelected(b)}
                     className={cn(
-                      'absolute inset-x-1 overflow-hidden rounded-lg border px-2 py-1.5 text-left text-[11.5px] leading-tight shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition hover:z-10 hover:shadow-soft',
+                      'absolute inset-x-1 overflow-hidden rounded-lg border px-2 py-1.5 text-left text-[0.7188rem] leading-tight shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition hover:z-10 hover:shadow-soft',
                       statusTone[b.status].block,
                     )}
                     style={{ top: (b.start_min - startH * 60) * PX + 1, height: Math.max((b.end_min - b.start_min) * PX - 2, 22) }}

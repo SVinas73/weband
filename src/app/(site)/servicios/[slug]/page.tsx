@@ -50,13 +50,13 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
         </div>
       </PageHero>
 
-      <section className="bg-cream py-[clamp(56px,6vw,110px)]">
-        <div className="container-x grid gap-[clamp(32px,5vw,96px)] lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="bg-cream py-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]">
+        <div className="container-x grid gap-[clamp(32px,5vw,min(max(96px,6.667vw),192px))] lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="eyebrow" data-reveal="fade">
               El servicio
             </p>
-            <div className="mt-5 space-y-5 text-[clamp(16px,1.15vw,18px)] leading-[1.75] text-cocoa" data-reveal="up">
+            <div className="mt-5 space-y-5 text-[clamp(16px,1.15vw,min(max(18px,1.25vw),36px))] leading-[1.75] text-cocoa" data-reveal="up">
               {s.description.map((p) => (
                 <p key={p.slice(0, 20)}>{p}</p>
               ))}
@@ -75,14 +75,18 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
             )}
           </div>
 
-          <aside className="card-surface h-fit p-[clamp(24px,2.4vw,40px)] lg:sticky lg:top-[calc(var(--header-h)+24px)]" data-reveal="up" data-delay="0.1">
+          <aside
+            className="card-surface h-fit p-[clamp(24px,2.4vw,min(max(40px,2.778vw),80px))] lg:sticky lg:top-[calc(var(--header-h)+24px)]"
+            data-reveal="up"
+            data-delay="0.1"
+          >
             <div className="flex items-center gap-3 text-bronze">
               <Sparkle size={22} />
-              <h2 className="font-serif text-[26px] text-ink">Qué incluye</h2>
+              <h2 className="font-serif text-[1.625rem] text-ink">Qué incluye</h2>
             </div>
             <ul className="mt-6 space-y-4">
               {s.includes.map((x) => (
-                <li key={x} className="flex gap-3 text-[15px] text-cocoa">
+                <li key={x} className="flex gap-3 text-[0.9375rem] text-cocoa">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-blush text-bronze-700">
                     <Check size={12} />
                   </span>
@@ -113,7 +117,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
       </section>
 
       {s.gallery.length > 0 && (
-        <section className="bg-cream pb-[clamp(56px,6vw,110px)]" aria-label="Galería del servicio">
+        <section className="bg-cream pb-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]" aria-label="Galería del servicio">
           <div className="container-x grid gap-4 sm:grid-cols-3" data-reveal="stagger">
             {s.gallery.map((g, i) => (
               <div key={i} className={`relative overflow-hidden rounded-[18px] ${i === 1 ? 'aspect-[3/4] sm:translate-y-10' : 'aspect-[3/4]'}`}>
@@ -124,7 +128,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
         </section>
       )}
 
-      <section className="bg-ivory py-[clamp(56px,6vw,110px)]">
+      <section className="bg-ivory py-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="eyebrow">Preguntas frecuentes</p>
@@ -137,7 +141,7 @@ export default async function ServicioPage({ params }: PageProps<'/servicios/[sl
         </div>
       </section>
 
-      <section className="bg-cream py-[clamp(56px,6vw,110px)]" aria-labelledby="related-title">
+      <section className="bg-cream py-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]" aria-labelledby="related-title">
         <div className="container-x">
           <h2 id="related-title" className="h-section text-ink" data-reveal="lines">
             <Lines lines={[<>También te puede interesar</>]} />

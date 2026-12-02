@@ -21,7 +21,7 @@ export function Field({
         {label} {optional && <span className="normal-case tracking-normal text-mist">(opcional)</span>}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-[13px] text-taupe">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-[0.8125rem] text-taupe">{hint}</p>}
       {error && (
         <p id={`${name}-error`} className="field-error" role="alert">
           {error}

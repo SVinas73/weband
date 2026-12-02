@@ -10,13 +10,13 @@ import { formatDuration, formatPrice } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Servicios',
-  description: 'Maquillaje profesional, peinados elegantes, novias y eventos especiales. Conocé todos nuestros servicios, duración y precios.',
+  description: 'Maquillaje profesional, peinados elegantes, novias y eventos especiales. Conocé todos los servicios, duración y precios.',
 }
 
 const steps = [
   { n: '01', title: 'Reservá online', text: 'Elegí el servicio, el día y el horario que mejor te quede. Recibís tu código al instante.' },
-  { n: '02', title: 'Asesoría previa', text: 'Te contactamos para conocer tu evento, tu vestuario y tus referencias.' },
-  { n: '03', title: 'Tu momento', text: 'Llegás, te relajás y nosotras nos ocupamos de cada detalle con productos de alta gama.' },
+  { n: '02', title: 'Asesoría previa', text: 'Te contacto para conocer tu evento, tu vestuario y tus referencias.' },
+  { n: '03', title: 'Tu momento', text: 'Llegás, te relajás y yo me ocupo de cada detalle con productos de alta gama.' },
   { n: '04', title: 'Brillá', text: 'Te vas lista, con un look que dura toda la noche y un kit de retoque.' },
 ]
 
@@ -24,9 +24,9 @@ export default function ServiciosPage() {
   return (
     <>
       <PageHero
-        eyebrow="Nuestros servicios"
+        eyebrow="Servicios"
         title={<Lines lines={['Belleza para', <span key="e">cada ocasión</span>]} />}
-        description="Diseñamos cada look a medida: tu piel, tu estilo y el momento que vas a vivir. Elegí el servicio ideal y reservá en minutos."
+        description="Diseño cada look a medida: tu piel, tu estilo y el momento que vas a vivir. Elegí el servicio ideal y reservá en minutos."
         image={media.pageHero.servicios}
         crumbs={[{ label: 'Servicios' }]}
       >
@@ -35,9 +35,9 @@ export default function ServiciosPage() {
         </Link>
       </PageHero>
 
-      <section className="bg-cream py-[clamp(56px,6vw,110px)]" aria-label="Listado de servicios">
+      <section className="bg-cream py-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]" aria-label="Listado de servicios">
         <div className="container-x">
-          <ul className="grid gap-[clamp(20px,2.2vw,36px)] md:grid-cols-2 xl:grid-cols-3" data-reveal="stagger">
+          <ul className="grid gap-[clamp(20px,2.2vw,min(max(36px,2.5vw),72px))] md:grid-cols-2 xl:grid-cols-3" data-reveal="stagger">
             {services.map((s) => {
               const Icon = serviceIcons[s.icon]
               return (
@@ -49,14 +49,14 @@ export default function ServiciosPage() {
                         sizes="(min-width: 1280px) 30vw, (min-width: 768px) 46vw, 92vw"
                         imgClassName="transition-transform duration-[1.6s] ease-[var(--ease-luxe)] group-hover:scale-[1.06]"
                       />
-                      <span className="absolute left-4 top-4 rounded-full bg-cream-50/90 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-cocoa backdrop-blur">
+                      <span className="absolute left-4 top-4 rounded-full bg-cream-50/90 px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-cocoa backdrop-blur">
                         {s.category}
                       </span>
                     </Link>
-                    <div className="flex flex-1 flex-col p-[clamp(20px,1.8vw,30px)]">
+                    <div className="flex flex-1 flex-col p-[clamp(20px,1.8vw,min(max(30px,2.083vw),60px))]">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <h2 className="font-serif text-[clamp(24px,1.9vw,30px)] font-[340] leading-tight tracking-[-0.015em] text-ink">
+                          <h2 className="font-serif text-[clamp(24px,1.9vw,min(max(30px,2.083vw),60px))] font-[340] leading-tight tracking-[-0.015em] text-ink">
                             <Link href={`/servicios/${s.slug}`} className="after:absolute after:inset-0 group-hover:text-bronze-700">
                               {s.name}
                             </Link>
@@ -67,7 +67,7 @@ export default function ServiciosPage() {
                           <Icon size={20} />
                         </span>
                       </div>
-                      <p className="mt-4 flex-1 text-[15px] leading-relaxed text-cocoa">{s.summary}</p>
+                      <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-cocoa">{s.summary}</p>
                       <div className="mt-6 flex items-center justify-between border-t border-line-soft pt-5">
                         <div className="flex items-center gap-5 text-sm text-cocoa">
                           <span className="inline-flex items-center gap-2">
@@ -91,22 +91,22 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-[clamp(56px,6vw,110px)]" aria-labelledby="process-title">
+      <section className="bg-ivory py-[clamp(56px,6vw,min(max(110px,7.639vw),220px))]" aria-labelledby="process-title">
         <div className="container-x">
           <div className="max-w-2xl">
             <p className="eyebrow" data-reveal="fade">
-              Cómo trabajamos
+              Cómo trabajo
             </p>
             <h2 id="process-title" className="h-section mt-3 text-ink" data-reveal="lines">
               <Lines lines={['Una experiencia', <span key="e">pensada en vos</span>]} />
             </h2>
           </div>
-          <ol className="mt-[clamp(32px,4vw,64px)] grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
+          <ol className="mt-[clamp(32px,4vw,min(max(64px,4.444vw),128px))] grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
             {steps.map((st) => (
               <li key={st.n} className="relative border-t border-line pt-6">
-                <span className="font-serif text-[clamp(40px,3.4vw,56px)] font-[300] leading-none text-bronze-300">{st.n}</span>
+                <span className="font-serif text-[clamp(40px,3.4vw,min(max(56px,3.889vw),112px))] font-[300] leading-none text-bronze-300">{st.n}</span>
                 <h3 className="mt-4 font-serif text-2xl text-ink">{st.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-cocoa">{st.text}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-cocoa">{st.text}</p>
               </li>
             ))}
           </ol>
