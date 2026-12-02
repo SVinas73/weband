@@ -67,10 +67,12 @@ Todo el contenido editable está en **`src/content/`**:
 ### Videos
 
 - **Portada y "Ver video":** el reel de marca se arma con los archivos originales, sin re-codificar: primero `/public/videoelegible.mp4` y después las fotos de servicios `maqpro`, `maqnov` y `pein` (`reelScenes` en `src/content/services.ts`). En la portada se reproduce solo, en loop y sin sonido. "Ver video" lo abre en grande, ocupando todo el cuadro, con textos, controles y sonido. El componente es `src/components/video/ReelStage.tsx`.
-- En la portada, el video y cada foto llenan todo el espacio desde el borde derecho hasta el texto, y ahí se funden de forma natural con el fondo crema (sin marcos ni capas oscuras). El encuadre de cada foto se elige con su `position` en `services.ts`.
-- El video `videoelegible.mp4` mide 480×848 px: para llenar ese espacio el navegador lo amplía (~1,7× en una notebook). Para que se vea 100 % nítido, exportalo en 1080×1920 y reemplazá el archivo con el mismo nombre (actualizá `width`/`height` en `media.reelVideo`).
+- **La portada prioriza el video:** el cuadro tiene la forma exacta de `videoelegible.mp4` (480×848 px) y la portada toma la altura justa para mostrarlo entero, a su tamaño real como máximo. Así el video nunca se agranda y se ve con su calidad intacta. Las fotos de servicios se encuadran dentro del mismo cuadro, siempre achicadas (nunca agrandadas); el encuadre de cada una se elige con `heroPosition` en `reelScenes` (`services.ts`).
+- En pantallas anchas, al lado del video hay un índice del reel (Presentación, Maquillaje Profesional, Maquillaje para Novias, Peinados Elegantes) con el progreso de cada escena; se puede tocar para saltar de escena.
+- Si en el futuro subís el video en mayor resolución (por ejemplo 1080×1920), actualizá `width`/`height` en `media.reelVideo` y `aspect-ratio`/`848px` en `.hero-frame` (`globals.css`) para que el cuadro crezca con él.
 - Si preferís un video propio completo para "Ver video", cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo).
 - **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` de fondo (`media.faqVideo`).
+- **Encabezados de páginas internas en celular:** la foto o el video lateral se muestra arriba del título con su proporción real (el video de Preguntas frecuentes y la foto de Contacto se ven completos).
 
 ### Calidad de imagen
 

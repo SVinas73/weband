@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { Media } from '@/components/ui/Media'
 import { BgVideo } from '@/components/ui/BgVideo'
 import type { MediaSlot } from '@/content/media'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 
 type Props = {
   eyebrow: string
@@ -21,6 +22,10 @@ type Props = {
 
 /** Encabezado de páginas internas: mismo lenguaje visual que el hero de la home. */
 export function PageHero({ eyebrow, title, description, image, video, bleed, contain, crumbs, children }: Props) {
+  const side = !bleed && (image || video)
+  // En celular la foto/video va arriba del título con su forma real (o 4:3 si es vertical y se recorta)
+  const mobileRatio =
+    video?.width && video.height ? `${video.width} / ${video.height}` : contain && image?.width && image.height ? `${image.width} / ${image.height}` : '4 / 3'
   return (
     <section className="grain relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
@@ -35,22 +40,33 @@ export function PageHero({ eyebrow, title, description, image, video, bleed, con
           />
         </div>
       )}
-      {!bleed && (image || video) && (
-        <div className={`absolute inset-y-0 right-0 -z-10 hidden overflow-hidden md:block ${contain ? 'w-[56%]' : 'w-[46%]'}`} data-reveal="fade">
+      {side && (
+        <div
+          className={cn('page-hero-media relative -z-10 overflow-hidden md:absolute md:inset-y-0 md:right-0', contain ? 'md:w-[56%]' : 'md:w-[46%]')}
+          style={{ '--m-ar': mobileRatio } as CSSProperties}
+          data-reveal="fade"
+        >
           <div
-            className={contain ? 'feather-edges absolute inset-y-[4%] left-[2%] right-0' : 'absolute inset-[-8%_0]'}
+            className={contain ? 'feather-edges absolute inset-0 md:inset-y-[4%] md:left-[2%] md:right-0' : 'absolute inset-0 md:inset-[-8%_0]'}
             data-parallax={contain ? undefined : '0.12'}
           >
             {video ? (
               <BgVideo src={video.src} poster={video.poster} width={video.width} height={video.height} />
             ) : (
-              image && <Media slot={image} sizes={`(min-width: 768px) ${Math.min(image.width ?? 1600, 2048)}px, 1px`} preload quality={90} contain={contain} />
+              image && (
+                <Media slot={image} sizes={`(min-width: 768px) ${Math.min(image.width ?? 1600, 2048)}px, 100vw`} preload quality={90} contain={contain} />
+              )
             )}
           </div>
-          {!contain && <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.7)_14%,rgb(239_227_218/0)_42%)]" aria-hidden />}
+          {!contain && (
+            <div
+              className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.7)_14%,rgb(239_227_218/0)_42%)] max-md:hidden"
+              aria-hidden
+            />
+          )}
         </div>
       )}
-      <div className="container-x relative py-[clamp(48px,6vw,min(max(96px,6.667vw),192px))]">
+      <div className={cn('container-x relative py-[clamp(48px,6vw,min(max(96px,6.667vw),192px))]', side && 'max-md:pt-3')}>
         <div className="max-w-[min(min(max(680px,47.222vw),1360px),52vw)] max-md:max-w-none">
           {crumbs && (
             <nav aria-label="Ruta" className="mb-6" data-reveal="fade">

@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { useRef, useState } from 'react'
-import { ReelStage } from '@/components/video/ReelStage'
+import { useCallback, useRef, useState } from 'react'
+import { ReelStage, type ReelApi } from '@/components/video/ReelStage'
 import { Stars } from '@/components/ui/Stars'
 import { ArrowRight, Play } from '@/components/ui/Icons'
 import { Magnetic } from '@/components/motion/Magnetic'
@@ -12,12 +12,25 @@ import { gsap, useGSAP, prefersReducedMotion } from '@/components/motion/gsap'
 import { whenPageRevealed } from '@/components/motion/pageReveal'
 import { media } from '@/content/media'
 import { site } from '@/content/site'
+import { getService, reelScenes } from '@/content/services'
+import { cn } from '@/lib/cn'
+
+/** Índice del reel: el video y después cada servicio */
+const CHAPTERS = ['Presentación', ...reelScenes.map((s) => getService(s.slug)?.name ?? '')]
 
 const VideoModal = dynamic(() => import('@/components/video/VideoModal'), { ssr: false })
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
   const [videoOpen, setVideoOpen] = useState(false)
+  const [scene, setScene] = useState(0)
+  const reel = useRef<ReelApi>(null)
+  const bars = useRef<(HTMLSpanElement | null)[]>([])
+  const onProgress = useCallback((index: number, p: number) => {
+    bars.current.forEach((b, i) => {
+      if (b) b.style.transform = `scaleX(${i < index ? 1 : i === index ? p : 0})`
+    })
+  }, [])
 
   useGSAP(
     (_ctx, contextSafe) => {
@@ -43,6 +56,8 @@ export function Hero() {
           .fromTo(q('[data-hero="proof"]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 1.3)
           .fromTo(q('[data-hero="avatar"]'), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.07, ease: 'back.out(1.8)' }, 1.35)
           .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
+          .fromTo(q('[data-hero="index"] > li'), { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 1.2, stagger: 0.08 }, 1.25)
+          .set(q('[data-hero="index"]'), { autoAlpha: 1 }, 1.25)
 
         // Parallax suave al hacer scroll (solo desplaza; nunca agranda el video ni las fotos)
         gsap.to(q('[data-hero="content"]'), {
@@ -61,23 +76,54 @@ export function Hero() {
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="grain relative isolate overflow-hidden bg-blush max-md:pt-[var(--header-h)] md:min-h-[max(620px,45.4vw)]"
+      className="hero grain relative isolate overflow-hidden bg-blush max-md:pt-[var(--header-h)] md:flex md:min-h-[var(--hero-h)] md:flex-col md:justify-center"
     >
       {/* Fondo cálido */}
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
 
-      {/* Imagen principal */}
-      <div
-        data-hero="image"
-        className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[62%]"
-      >
-        {/* Reel: el video y las fotos de servicios, en su calidad original */}
-        <ReelStage mode="hero" />
-        {/* Sin capas encima: cada foto y el video llevan su propio fundido hacia el fondo */}
+      {/* Reel principal: el cuadro tiene la forma y el tamaño del video, así se ve con su calidad intacta */}
+      <div className="md:absolute md:inset-y-0 md:right-0 md:flex md:items-center">
+        {/* Índice del reel (pantallas anchas): muestra qué se ve y permite saltar de escena */}
+        <ol
+          data-hero="index"
+          aria-label="Escenas del video de portada"
+          className="invisible relative z-10 mr-[max(1.4vw,calc(16px+(100vw-1440px)*0.2))] hidden w-[clamp(200px,15.5vw,440px)] flex-col gap-[clamp(14px,1.35vw,38px)] xl:flex"
+        >
+          {CHAPTERS.map((name, i) => (
+            <li key={name}>
+              <button
+                type="button"
+                onClick={() => reel.current?.go(i)}
+                aria-current={scene === i ? 'step' : undefined}
+                className={cn(
+                  'group block w-full text-left transition-colors duration-700 ease-[var(--ease-luxe)]',
+                  scene === i ? 'text-ink' : 'text-taupe hover:text-cocoa',
+                )}
+              >
+                <span className="flex items-baseline gap-[0.9em] text-[clamp(14px,1.04vw,30px)] leading-tight">
+                  <span className="text-[0.72em] tracking-[0.2em] tabular-nums">0{i + 1}</span>
+                  {name}
+                </span>
+                <span className="mt-[0.7em] block h-[2px] overflow-hidden rounded-full bg-ink/10" aria-hidden>
+                  <span
+                    ref={(el) => {
+                      bars.current[i] = el
+                    }}
+                    className="block h-full origin-left scale-x-0 bg-bronze"
+                  />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div data-hero="image" className="hero-frame invisible -z-10">
+          <ReelStage mode="hero" api={reel} onSceneChange={setScene} onProgress={onProgress} />
+        </div>
       </div>
 
       {/* Contenido */}
-      <div className="container-x relative max-md:-mt-[18%] md:pt-[calc(var(--header-h)+max(24px,3.4vw))] md:pb-[2vw]">
+      <div className="container-x relative max-md:-mt-[22%] md:pb-[2.4vw] md:pt-[calc(var(--header-h)+max(16px,1.6vw))]">
         <div data-hero="content" className="max-w-[min(min(max(640px,44.444vw),1280px),48vw)] max-md:max-w-none">
           <p data-hero="eyebrow" className="eyebrow invisible">
             Maquillaje y peinados para eventos
