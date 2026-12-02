@@ -98,11 +98,16 @@ export const media = {
    * primero el video, después las fotos de servicios (ver `reelScenes` en services.ts).
    *
    * Es la versión HD de /videoelegible.mp4 (480×848): se agrandó cuadro por
-   * cuadro con súper-resolución (Real-ESRGAN) a 1200×2120, con el mismo audio,
-   * para que se vea nítido aunque ocupe toda la portada. El original sigue en /public.
+   * cuadro con súper-resolución (Real-ESRGAN) a 1200×2120 (900×1590 para
+   * celular y 1920×3392 para pantallas Retina o muy grandes), con el mismo audio, para que se vea nítido aunque ocupe toda la
+   * portada. El original sigue en /public.
    */
   reelVideo: {
     src: '/media/hd/videoelegible-hd.mp4',
+    /** Versión para celular (900×1590): misma nitidez en pantalla, archivo más liviano */
+    srcMobile: '/media/hd/videoelegible-hd-mobile.mp4',
+    /** Versión para pantallas Retina o muy grandes (1920×3392) */
+    srcUHD: '/media/hd/videoelegible-uhd.mp4',
     poster: '/media/hd/videoelegible-hd-poster.jpg',
     width: 1200,
     height: 2120,

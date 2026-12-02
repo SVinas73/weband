@@ -161,13 +161,21 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
           ref={video}
           className="absolute inset-0 size-full object-cover"
           style={hero ? { objectPosition: v.heroPosition } : undefined}
-          src={v.src}
           poster={v.poster}
           muted
           playsInline
           preload="auto"
           disablePictureInPicture
-        />
+        >
+          {/* Cada pantalla carga su versión: celular (900 px), PC (1200 px) o PC Retina / muy grande (1920 px) */}
+          <source src={v.srcMobile} type="video/mp4" media="(max-width: 767px)" />
+          <source
+            src={v.srcUHD}
+            type="video/mp4"
+            media="(min-width: 1000px) and (min-resolution: 2dppx), (min-width: 1300px) and (min-resolution: 1.5dppx), (min-width: 1940px)"
+          />
+          <source src={v.src} type="video/mp4" />
+        </video>
       </div>
 
       {/* ── Escenas 2–4: fotos de servicios ──────────────── */}

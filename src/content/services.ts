@@ -188,10 +188,11 @@ export function getService(slug: string) {
 export const serviceSlugs = services.map((s) => s.slug) as [string, ...string[]]
 
 /**
- * Versiones HD (súper-resolución 2×, Real-ESRGAN) de las fotos más chicas,
- * para el reel de la portada y "Ver video", donde se muestran grandes.
+ * Versiones HD (súper-resolución 2×, Real-ESRGAN) de las fotos del reel de
+ * la portada y "Ver video", donde se muestran grandes (también en pantallas Retina).
  */
 export const photosHD = {
+  maqpro: { ...photos.maqpro, src: '/media/hd/maqpro-hd.jpg', width: 3000, height: 4000 },
   maqnov: { ...photos.maqnov, src: '/media/hd/maqnov-hd.jpg', width: 2160, height: 2148 },
   pein: { ...photos.pein, src: '/media/hd/pein-hd.jpg', width: 1800, height: 3200 },
 } satisfies Record<string, Photo>
@@ -202,7 +203,7 @@ export const photosHD = {
  * es el encuadre dentro del cuadro vertical del modal "Ver video".
  */
 export const reelScenes = [
-  { slug: 'maquillaje-profesional', photo: photos.maqpro, portraitPosition: '64% 40%' },
+  { slug: 'maquillaje-profesional', photo: photosHD.maqpro, portraitPosition: '64% 40%' },
   { slug: 'maquillaje-de-novia', photo: photosHD.maqnov, portraitPosition: '62% 50%' },
   { slug: 'peinados-elegantes', photo: photosHD.pein, portraitPosition: 'center' },
 ]

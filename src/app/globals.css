@@ -558,6 +558,11 @@ html.intro [data-pt='panel'] {
     -webkit-mask-image: none;
     mask-image: none;
   }
+  /* En celular la foto/video ya llena su espacio: sin copia desenfocada detrás
+     (así nunca se ve nada borroso mientras carga). */
+  .media-fit-backdrop {
+    display: none;
+  }
 }
 
 /* Bordes difuminados en los cuatro lados (imágenes "contain" sobre el fondo; solo escritorio) */
