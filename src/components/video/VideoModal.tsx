@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Close } from '@/components/ui/Icons'
 import { Portal } from '@/components/ui/Portal'
 import { media } from '@/content/media'
@@ -24,8 +24,9 @@ function toEmbed(url: string): string | null {
 }
 
 /**
- * "Ver video": el reel ocupa todo el cuadro (horizontal en pantallas anchas,
- * vertical en celulares), con el video y las fotos en su calidad original.
+ * "Ver video": el cuadro tiene la forma del video (vertical) y ocupa todo el
+ * alto disponible, en PC y en celular. El video se ve tal cual: sin fondos
+ * desenfocados, sin filtros y sin capas encima.
  */
 export default function VideoModal({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -53,7 +54,7 @@ export default function VideoModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label={video.title}
-        className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/85 p-3 backdrop-blur-md [animation:fade-in_.5s_ease] sm:p-6"
+        className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/92 p-3 [animation:fade-in_.5s_ease] sm:p-6"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <button
@@ -65,7 +66,14 @@ export default function VideoModal({ onClose }: { onClose: () => void }) {
         >
           <Close />
         </button>
-        <div className="relative overflow-hidden rounded-[18px] bg-ink shadow-2xl portrait:aspect-[9/16] portrait:h-[min(86dvh,calc(94vw*16/9))] landscape:aspect-video landscape:w-[min(94vw,calc((100dvh-48px)*16/9))]">
+        <div
+          className={
+            video.src || embed
+              ? 'relative overflow-hidden rounded-[18px] bg-ink shadow-2xl portrait:aspect-[9/16] portrait:h-[min(86dvh,calc(94vw*16/9))] landscape:aspect-video landscape:w-[min(94vw,calc((100dvh-48px)*16/9))]'
+              : 'relative aspect-[var(--reel-ar)] h-[min(92dvh,calc(94vw/var(--reel-ar)))] overflow-hidden rounded-[18px] bg-ink shadow-2xl'
+          }
+          style={{ '--reel-ar': (media.reelVideo.width / media.reelVideo.height).toFixed(4) } as CSSProperties}
+        >
           {video.src ? (
             <video src={video.src} poster={video.poster ?? undefined} controls autoPlay playsInline className="absolute inset-0 size-full object-contain" />
           ) : embed ? (

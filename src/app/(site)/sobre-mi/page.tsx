@@ -74,7 +74,7 @@ export default function SobreMiPage() {
               data-reveal="scale"
               data-delay="0.3"
             >
-              <Media slot={media.aboutSecondary} sizes="(min-width: 640px) 24vw, 60vw" quality={90} />
+              <Media slot={media.aboutSecondary} sizes="(min-width: 1024px) 20vw, 42vw" quality={90} />
             </div>
           </div>
           <div>

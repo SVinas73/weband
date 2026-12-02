@@ -30,6 +30,8 @@ export type Service = {
   gallery: MediaSlot[]
 }
 
+type Photo = { src: string; width: number; height: number; alt: string; position: string }
+
 // Fotos en alta definición subidas a /public
 export const photos = {
   maqpro: { src: '/maqpro.jpeg', width: 1500, height: 2000, alt: 'Maquillaje profesional en tonos tierra y dorados', position: 'center 38%' },
@@ -37,7 +39,7 @@ export const photos = {
   maqnov: { src: '/maqnov.jpeg', width: 1080, height: 1074, alt: 'Maquillaje para novia con labios rojos', position: '58% 45%' },
   pein: { src: '/pein.jpeg', width: 900, height: 1600, alt: 'Semirecogido con ondas y tocado de flores', position: 'center 30%' },
   pein2: { src: '/pein2.jpeg', width: 1500, height: 2000, alt: 'Ondas suaves en cabello largo', position: 'center 35%' },
-} satisfies Record<string, MediaSlot>
+} satisfies Record<string, Photo & MediaSlot>
 
 export const services: Service[] = [
   {
@@ -186,12 +188,22 @@ export function getService(slug: string) {
 export const serviceSlugs = services.map((s) => s.slug) as [string, ...string[]]
 
 /**
+ * Versiones HD (súper-resolución 2×, Real-ESRGAN) de las fotos del reel de
+ * la portada y "Ver video", donde se muestran grandes (también en pantallas Retina).
+ */
+export const photosHD = {
+  maqpro: { ...photos.maqpro, src: '/media/hd/maqpro-hd.jpg', width: 3000, height: 4000 },
+  maqnov: { ...photos.maqnov, src: '/media/hd/maqnov-hd.jpg', width: 2160, height: 2148 },
+  pein: { ...photos.pein, src: '/media/hd/pein-hd.jpg', width: 1800, height: 3200 },
+} satisfies Record<string, Photo>
+
+/**
  * Escenas de servicios del reel (portada y "Ver video"), en este orden.
- * `heroPosition`: encuadre de la foto dentro del cuadro vertical de la portada
- * (que tiene la forma del video), para que se vea la cara o el peinado.
+ * El encuadre en la portada es el `position` de cada foto; `portraitPosition`
+ * es el encuadre dentro del cuadro vertical del modal "Ver video".
  */
 export const reelScenes = [
-  { slug: 'maquillaje-profesional', photo: photos.maqpro, heroPosition: '64% 40%' },
-  { slug: 'maquillaje-de-novia', photo: photos.maqnov, heroPosition: '62% 50%' },
-  { slug: 'peinados-elegantes', photo: photos.pein, heroPosition: 'center' },
+  { slug: 'maquillaje-profesional', photo: photosHD.maqpro, portraitPosition: '64% 40%' },
+  { slug: 'maquillaje-de-novia', photo: photosHD.maqnov, portraitPosition: '62% 50%' },
+  { slug: 'peinados-elegantes', photo: photosHD.pein, portraitPosition: 'center' },
 ]

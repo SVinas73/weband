@@ -71,7 +71,8 @@ export function RevealManager() {
           }
         })
 
-        if (!reduce) {
+        // Parallax solo en pantallas grandes: en celular las fotos y videos quedan quietos y nítidos.
+        if (!reduce && window.matchMedia('(min-width: 768px)').matches) {
           gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
             const amount = Number(el.dataset.parallax || 0.1)
             gsap.fromTo(
