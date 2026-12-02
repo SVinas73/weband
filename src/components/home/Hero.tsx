@@ -43,7 +43,6 @@ export function Hero() {
           .fromTo(q('[data-hero="proof"]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 1.3)
           .fromTo(q('[data-hero="avatar"]'), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, stagger: 0.07, ease: 'back.out(1.8)' }, 1.35)
           .fromTo(q('[data-hero="video"]'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 1.4)
-          .fromTo(q('[data-hero="arc"] circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'power3.inOut' }, 0.9)
 
         // Parallax suave al hacer scroll (solo desplaza; nunca agranda el video ni las fotos)
         gsap.to(q('[data-hero="content"]'), {
@@ -70,37 +69,12 @@ export function Hero() {
       {/* Imagen principal */}
       <div
         data-hero="image"
-        className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]"
+        className="invisible relative -z-10 aspect-[4/4.4] w-full overflow-hidden sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[62%]"
       >
         {/* Reel: el video y las fotos de servicios, en su calidad original */}
         <ReelStage mode="hero" />
-        {/* Fundidos hacia el fondo crema */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe3da_0%,rgb(239_227_218/0.75)_9%,rgb(239_227_218/0)_26%)] max-md:hidden" aria-hidden />
-        <div className="absolute inset-x-0 top-0 h-[17%] bg-[linear-gradient(180deg,rgb(239_227_218/0.6),rgb(239_227_218/0.25)_55%,transparent)]" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(0deg,#efe3da_0%,rgb(239_227_218/0)_100%)] md:hidden" aria-hidden />
+        {/* Sin capas encima: cada foto y el video llevan su propio fundido hacia el fondo */}
       </div>
-
-      {/* Arco decorativo */}
-      <svg
-        data-hero="arc"
-        className="pointer-events-none absolute -z-[5] hidden md:block"
-        style={{ right: '3.2%', top: '-12%', width: '34%', aspectRatio: '1' }}
-        viewBox="0 0 100 100"
-        aria-hidden
-      >
-        <circle
-          cx="50"
-          cy="50"
-          r="49.6"
-          fill="none"
-          stroke="rgb(255 255 255 / 0.55)"
-          strokeWidth="0.18"
-          pathLength={1}
-          strokeDasharray="0.62 0.38"
-          strokeDashoffset={0}
-          transform="rotate(-62 50 50)"
-        />
-      </svg>
 
       {/* Contenido */}
       <div className="container-x relative max-md:-mt-[18%] md:pt-[calc(var(--header-h)+max(24px,3.4vw))] md:pb-[2vw]">
