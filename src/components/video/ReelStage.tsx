@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react'
 import { Media } from '@/components/ui/Media'
 import { BrandMark } from '@/components/ui/Logo'
 import { ArrowRight, Play } from '@/components/ui/Icons'
@@ -14,23 +14,55 @@ import { cn } from '@/lib/cn'
 
 type Mode = 'hero' | 'full'
 type Scene = { kind: 'video' } | { kind: 'photo'; i: number } | { kind: 'end' }
+/** Control externo del reel (índice de escenas de la portada). */
+export type ReelApi = { go: (i: number) => void }
 
 const PHOTO_MS = { hero: 3800, full: 4200 }
 const END_MS = 4800
 const FADE = 'transition-[opacity,filter] duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)]'
+/** Escena visible: sin ningún filtro, para no tocar la nitidez del video ni de las fotos */
+const ON = 'opacity-100 filter-none'
 
 /**
  * Reel de marca hecho con los archivos reales (sin re-codificar, sin pérdida):
  * 1) /videoelegible.mp4;
  * 2) fotos de servicios (maqpro, maqnov, pein).
- * En la portada cada escena llena todo el cuadro, desde el borde derecho hasta
- * el texto, donde se funde con el fondo crema (sin marcos ni capas oscuras).
+ * En la portada el cuadro tiene la forma del video y nunca es más grande que su
+ * resolución, así se ve con su calidad intacta; las fotos se encuadran dentro
+ * del mismo cuadro (siempre achicadas, nunca agrandadas).
  * En el modal, el video se acompaña con una copia desenfocada que llena el cuadro.
  * 3) en modo "full": cierre con el logotipo.
  * mode="hero": fondo de la portada (sin textos grandes, en loop, se pausa fuera de pantalla).
  * mode="full": modal "Ver video" con textos y controles.
  */
-export function ReelStage({ mode, className }: { mode: Mode; className?: string }) {
+/**
+ * `sizes` de una foto dentro del cuadro de la portada (forma del video, alto
+ * máx. 848 px; 68vw de ancho en celular y 50vw en tablet chica). Una foto más
+ * ancha que el cuadro se recorta a los costados, así que se pide al ancho que
+ * realmente ocupa: alto del cuadro × proporción de la foto.
+ */
+function heroPhotoSizes(photoRatio: number) {
+  const frame = media.reelVideo.width / media.reelVideo.height
+  const k = Math.max(photoRatio, frame) / frame
+  const at = (frameWidth: number) => Math.ceil(frameWidth * k)
+  return `(min-width: 768px) ${at(media.reelVideo.width)}px, (min-width: 640px) ${at(50)}vw, ${at(68)}vw`
+}
+
+export function ReelStage({
+  mode,
+  className,
+  api,
+  onSceneChange,
+  onProgress,
+}: {
+  mode: Mode
+  className?: string
+  api?: Ref<ReelApi>
+  /** Se llama cuando cambia la escena activa */
+  onSceneChange?: (index: number) => void
+  /** Progreso de la escena activa (0–1), en cada cuadro de animación */
+  onProgress?: (index: number, progress: number) => void
+}) {
   const scenes: Scene[] = [
     { kind: 'video' },
     ...reelScenes.map((_, i) => ({ kind: 'photo' as const, i })),
@@ -54,6 +86,12 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
     },
     [scenes.length],
   )
+
+  useImperativeHandle(api, () => ({ go }), [go])
+
+  useEffect(() => {
+    onSceneChange?.(index)
+  }, [index, onSceneChange])
 
   // Arranque: en la portada espera a que termine la transición/entrada; respeta "reducir movimiento".
   useEffect(() => {
@@ -128,11 +166,12 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
       bars.current.forEach((b, i) => {
         if (b) b.style.transform = `scaleX(${i < index ? 1 : i === index ? p : 0})`
       })
+      onProgress?.(index, p)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [index, playing, scene.kind, mode, go])
+  }, [index, playing, scene.kind, mode, go, onProgress])
 
   const fullSizes = '(orientation: portrait) 165vw, 94vw'
   const v = media.reelVideo
@@ -146,7 +185,7 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
       aria-label={mode === 'full' ? 'Video de presentación' : undefined}
     >
       {/* ── Escena 1: video ─────────────────────────────── */}
-      <div className={cn('absolute inset-0', FADE, scene.kind === 'video' ? 'opacity-100 blur-0' : 'opacity-0 blur-[6px]')}>
+      <div className={cn('absolute inset-0', FADE, scene.kind === 'video' ? ON : 'opacity-0 blur-[6px]')}>
         {mode === 'full' && (
           <>
             <Image src={v.poster} alt="" aria-hidden fill sizes="96px" className="media-fit-backdrop" />
@@ -155,14 +194,13 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
           </>
         )}
         <div
-          className={cn(mode === 'hero' ? 'reel-cover' : 'media-fit landscape:justify-end landscape:pr-[9%]')}
+          className={cn(mode === 'hero' ? 'absolute inset-0' : 'media-fit landscape:justify-end landscape:pr-[9%]')}
           style={mode === 'full' ? ({ '--mw': `${v.width}px`, '--mh': `${v.height}px` } as CSSProperties) : undefined}
         >
           <div className={mode === 'hero' ? 'absolute inset-0' : 'media-fit-fg'}>
             <video
               ref={video}
               className="absolute inset-0 size-full object-cover"
-              style={mode === 'hero' ? { objectPosition: 'center 32%' } : undefined}
               src={v.src}
               poster={v.poster}
               muted
@@ -191,24 +229,22 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
         const service = getService(s.slug)
         const on = scene.kind === 'photo' && scene.i === i
         return (
-          <div key={s.slug} className={cn('absolute inset-0', FADE, on ? 'opacity-100 blur-0' : 'opacity-0 blur-[6px]')}>
+          <div key={s.slug} className={cn('absolute inset-0', FADE, on ? ON : 'opacity-0 blur-[6px]')}>
             {mode === 'hero' ? (
-              <div className="reel-cover">
-                <Image
-                  src={s.photo.src}
-                  alt={s.photo.alt}
-                  fill
-                  sizes="(min-width: 768px) 62vw, 100vw"
-                  quality={90}
-                  className="object-cover"
-                  style={{ objectPosition: s.photo.position }}
-                />
-              </div>
+              <Image
+                src={s.photo.src}
+                alt={s.photo.alt}
+                fill
+                sizes={heroPhotoSizes(s.photo.width / s.photo.height)}
+                quality={90}
+                className="object-cover"
+                style={{ objectPosition: s.heroPosition }}
+              />
             ) : (
               <Media slot={s.photo} sizes={fullSizes} quality={90} />
             )}
             {mode === 'hero' ? (
-              <p className="absolute bottom-[7%] right-[4.5%] flex items-center gap-3 rounded-full bg-cream/80 px-4 py-2 text-[0.8125rem] text-ink shadow-soft backdrop-blur-md max-md:bottom-[18%]">
+              <p className="absolute bottom-[7%] right-[6%] flex items-center gap-3 whitespace-nowrap rounded-full bg-cream/80 px-4 py-2 text-[0.8125rem] text-ink shadow-soft backdrop-blur-md max-md:bottom-[30%] max-md:left-1/2 max-md:right-auto max-md:-translate-x-1/2 xl:hidden">
                 <span className="text-[0.6875rem] tracking-[0.2em] text-taupe">0{i + 1}</span>
                 {service?.name}
               </p>
@@ -231,7 +267,7 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
           className={cn(
             'absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[radial-gradient(80%_80%_at_50%_45%,#fbf7f2_0%,#f3e9e1_60%,#ead9cc_100%)] text-center',
             FADE,
-            scene.kind === 'end' ? 'opacity-100 blur-0' : 'pointer-events-none opacity-0 blur-[6px]',
+            scene.kind === 'end' ? ON : 'pointer-events-none opacity-0 blur-[6px]',
           )}
         >
           <BrandMark px={240} className="size-[clamp(120px,16vw,220px)] shadow-[0_24px_60px_-30px_rgb(111_79_54/0.7)]" />

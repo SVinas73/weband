@@ -185,9 +185,13 @@ export function getService(slug: string) {
 
 export const serviceSlugs = services.map((s) => s.slug) as [string, ...string[]]
 
-/** Escenas de servicios del reel (portada y "Ver video"), en este orden. */
+/**
+ * Escenas de servicios del reel (portada y "Ver video"), en este orden.
+ * `heroPosition`: encuadre de la foto dentro del cuadro vertical de la portada
+ * (que tiene la forma del video), para que se vea la cara o el peinado.
+ */
 export const reelScenes = [
-  { slug: 'maquillaje-profesional', photo: photos.maqpro },
-  { slug: 'maquillaje-de-novia', photo: photos.maqnov },
-  { slug: 'peinados-elegantes', photo: photos.pein },
+  { slug: 'maquillaje-profesional', photo: photos.maqpro, heroPosition: '64% 40%' },
+  { slug: 'maquillaje-de-novia', photo: photos.maqnov, heroPosition: '62% 50%' },
+  { slug: 'peinados-elegantes', photo: photos.pein, heroPosition: 'center' },
 ]

@@ -547,7 +547,23 @@ html.intro [data-pt='panel'] {
   mask-composite: intersect;
 }
 
-/* Bordes difuminados en los cuatro lados (imágenes "contain" sobre el fondo) */
+/* Foto/video lateral de las páginas internas: en celular va arriba del título,
+   con su proporción real, y se funde hacia abajo con el texto. */
+@media (max-width: 767px) {
+  .page-hero-media {
+    aspect-ratio: var(--m-ar);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 100%);
+  }
+}
+
+/* Bordes difuminados en los cuatro lados (imágenes "contain" sobre el fondo; solo escritorio) */
+@media (max-width: 767px) {
+  .feather-edges {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
 .feather-edges {
   -webkit-mask-image:
     linear-gradient(to right, transparent 0, #000 16%, #000 88%, transparent 100%),
@@ -560,38 +576,76 @@ html.intro [data-pt='panel'] {
 }
 
 /* ── Reel de la portada ──────────────────────────────────────
-   Video y fotos llenan todo el cuadro, desde el borde derecho hasta el
-   texto, y ahí se funden en forma natural con el crema de la portada
-   (máscara: deja ver el fondo real, sin capas de color encima). */
-.reel-cover {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    rgb(0 0 0 / 0.06) 7%,
-    rgb(0 0 0 / 0.2) 14%,
-    rgb(0 0 0 / 0.45) 21%,
-    rgb(0 0 0 / 0.72) 29%,
-    rgb(0 0 0 / 0.92) 36%,
-    #000 42%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    rgb(0 0 0 / 0.06) 7%,
-    rgb(0 0 0 / 0.2) 14%,
-    rgb(0 0 0 / 0.45) 21%,
-    rgb(0 0 0 / 0.72) 29%,
-    rgb(0 0 0 / 0.92) 36%,
-    #000 42%
-  );
+   El cuadro tiene la forma del video (480×848 px) y nunca es más grande que
+   su tamaño real: así el video se ve con su calidad intacta. La portada toma
+   la altura justa para mostrarlo entero (hasta 848 px). Los bordes se funden
+   con el crema mediante una máscara (deja ver el fondo real, sin capas). */
+.hero {
+  --hero-h: clamp(max(620px, 45.4vw), 100svh, 848px);
 }
-@media (max-width: 767px) {
-  /* En celular se funde arriba (bajo el header) y abajo (con el título) */
-  .reel-cover {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 56%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 56%, transparent 100%);
+.hero-frame {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 480 / 848;
+  width: min(68vw, 480px);
+  margin-inline: auto;
+  /* Celular: centrado, se funde a los costados, arriba y abajo (con el título) */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 64%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 64%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 640px) {
+  .hero-frame {
+    width: min(50vw, 480px);
+  }
+}
+@media (min-width: 768px) {
+  /* Escritorio: a todo el alto de la portada, contra el borde derecho; el
+     borde izquierdo se funde con el fondo con una curva suave. */
+  .hero-frame {
+    width: auto;
+    height: min(var(--hero-h), 848px);
+    max-width: 50vw;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      rgb(0 0 0 / 0.06) 5%,
+      rgb(0 0 0 / 0.22) 10%,
+      rgb(0 0 0 / 0.48) 15%,
+      rgb(0 0 0 / 0.75) 20%,
+      rgb(0 0 0 / 0.93) 24%,
+      #000 28%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      rgb(0 0 0 / 0.06) 5%,
+      rgb(0 0 0 / 0.22) 10%,
+      rgb(0 0 0 / 0.48) 15%,
+      rgb(0 0 0 / 0.75) 20%,
+      rgb(0 0 0 / 0.93) 24%,
+      #000 28%
+    );
+  }
+}
+@media (min-width: 1868px) {
+  /* Pantallas muy anchas: la portada supera los 848 px de alto del video;
+     el cuadro queda centrado y también se funde arriba y abajo. */
+  .hero-frame {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, rgb(0 0 0 / 0.22) 10%, rgb(0 0 0 / 0.75) 20%, #000 28%),
+      linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, rgb(0 0 0 / 0.22) 10%, rgb(0 0 0 / 0.75) 20%, #000 28%),
+      linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
   }
 }
