@@ -558,3 +558,40 @@ html.intro [data-pt='panel'] {
     linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* ── Reel de la portada ──────────────────────────────────────
+   Video y fotos llenan todo el cuadro, desde el borde derecho hasta el
+   texto, y ahí se funden en forma natural con el crema de la portada
+   (máscara: deja ver el fondo real, sin capas de color encima). */
+.reel-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 0.06) 7%,
+    rgb(0 0 0 / 0.2) 14%,
+    rgb(0 0 0 / 0.45) 21%,
+    rgb(0 0 0 / 0.72) 29%,
+    rgb(0 0 0 / 0.92) 36%,
+    #000 42%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 0.06) 7%,
+    rgb(0 0 0 / 0.2) 14%,
+    rgb(0 0 0 / 0.45) 21%,
+    rgb(0 0 0 / 0.72) 29%,
+    rgb(0 0 0 / 0.92) 36%,
+    #000 42%
+  );
+}
+@media (max-width: 767px) {
+  /* En celular se funde arriba (bajo el header) y abajo (con el título) */
+  .reel-cover {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 56%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 56%, transparent 100%);
+  }
+}

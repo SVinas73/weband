@@ -21,9 +21,11 @@ const FADE = 'transition-[opacity,filter] duration-[1100ms] ease-[cubic-bezier(.
 
 /**
  * Reel de marca hecho con los archivos reales (sin re-codificar, sin pérdida):
- * 1) /videoelegible.mp4 nítido (nunca más grande que su resolución) con una
- *    copia en vivo desenfocada que llena el cuadro;
- * 2) fotos de servicios (maqpro, maqnov, pein);
+ * 1) /videoelegible.mp4;
+ * 2) fotos de servicios (maqpro, maqnov, pein).
+ * En la portada cada escena llena todo el cuadro, desde el borde derecho hasta
+ * el texto, donde se funde con el fondo crema (sin marcos ni capas oscuras).
+ * En el modal, el video se acompaña con una copia desenfocada que llena el cuadro.
  * 3) en modo "full": cierre con el logotipo.
  * mode="hero": fondo de la portada (sin textos grandes, en loop, se pausa fuera de pantalla).
  * mode="full": modal "Ver video" con textos y controles.
@@ -138,23 +140,29 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
   return (
     <div
       ref={root}
-      className={cn('absolute inset-0 overflow-hidden bg-blush', className)}
+      className={cn('absolute inset-0 overflow-hidden', mode === 'full' && 'bg-blush', className)}
       aria-hidden={mode === 'hero' ? true : undefined}
       role={mode === 'full' ? 'region' : undefined}
       aria-label={mode === 'full' ? 'Video de presentación' : undefined}
     >
       {/* ── Escena 1: video ─────────────────────────────── */}
       <div className={cn('absolute inset-0', FADE, scene.kind === 'video' ? 'opacity-100 blur-0' : 'opacity-0 blur-[6px]')}>
-        <Image src={v.poster} alt="" aria-hidden fill sizes="96px" className="media-fit-backdrop" />
-        <canvas ref={canvas} width={48} height={85} className="media-fit-backdrop" />
+        {mode === 'full' && (
+          <>
+            <Image src={v.poster} alt="" aria-hidden fill sizes="96px" className="media-fit-backdrop" />
+            <canvas ref={canvas} width={48} height={85} className="media-fit-backdrop" />
+            <div className="absolute inset-0 bg-cream/40" aria-hidden />
+          </>
+        )}
         <div
-          className={cn('media-fit', mode === 'full' && 'landscape:justify-end landscape:pr-[9%]')}
-          style={{ '--mw': `${v.width}px`, '--mh': `${v.height}px` } as CSSProperties}
+          className={cn(mode === 'hero' ? 'reel-cover' : 'media-fit landscape:justify-end landscape:pr-[9%]')}
+          style={mode === 'full' ? ({ '--mw': `${v.width}px`, '--mh': `${v.height}px` } as CSSProperties) : undefined}
         >
-          <div className="media-fit-fg">
+          <div className={mode === 'hero' ? 'absolute inset-0' : 'media-fit-fg'}>
             <video
               ref={video}
               className="absolute inset-0 size-full object-cover"
+              style={mode === 'hero' ? { objectPosition: 'center 32%' } : undefined}
               src={v.src}
               poster={v.poster}
               muted
@@ -184,7 +192,21 @@ export function ReelStage({ mode, className }: { mode: Mode; className?: string 
         const on = scene.kind === 'photo' && scene.i === i
         return (
           <div key={s.slug} className={cn('absolute inset-0', FADE, on ? 'opacity-100 blur-0' : 'opacity-0 blur-[6px]')}>
-            <Media slot={s.photo} sizes={mode === 'hero' ? '(min-width: 768px) 60vw, 115vw' : fullSizes} quality={90} />
+            {mode === 'hero' ? (
+              <div className="reel-cover">
+                <Image
+                  src={s.photo.src}
+                  alt={s.photo.alt}
+                  fill
+                  sizes="(min-width: 768px) 62vw, 100vw"
+                  quality={90}
+                  className="object-cover"
+                  style={{ objectPosition: s.photo.position }}
+                />
+              </div>
+            ) : (
+              <Media slot={s.photo} sizes={fullSizes} quality={90} />
+            )}
             {mode === 'hero' ? (
               <p className="absolute bottom-[7%] right-[4.5%] flex items-center gap-3 rounded-full bg-cream/80 px-4 py-2 text-[0.8125rem] text-ink shadow-soft backdrop-blur-md max-md:bottom-[18%]">
                 <span className="text-[0.6875rem] tracking-[0.2em] text-taupe">0{i + 1}</span>

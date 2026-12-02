@@ -67,7 +67,8 @@ Todo el contenido editable está en **`src/content/`**:
 ### Videos
 
 - **Portada y "Ver video":** el reel de marca se arma con los archivos originales, sin re-codificar: primero `/public/videoelegible.mp4` y después las fotos de servicios `maqpro`, `maqnov` y `pein` (`reelScenes` en `src/content/services.ts`). En la portada se reproduce solo, en loop y sin sonido. "Ver video" lo abre en grande, ocupando todo el cuadro, con textos, controles y sonido. El componente es `src/components/video/ReelStage.tsx`.
-- Como el video mide 480×848 px, se muestra nítido sin agrandarlo y el resto del cuadro se llena con el mismo video desenfocado en vivo.
+- En la portada, el video y cada foto llenan todo el espacio desde el borde derecho hasta el texto, y ahí se funden de forma natural con el fondo crema (sin marcos ni capas oscuras). El encuadre de cada foto se elige con su `position` en `services.ts`.
+- El video `videoelegible.mp4` mide 480×848 px: para llenar ese espacio el navegador lo amplía (~1,7× en una notebook). Para que se vea 100 % nítido, exportalo en 1080×1920 y reemplazá el archivo con el mismo nombre (actualizá `width`/`height` en `media.reelVideo`).
 - Si preferís un video propio completo para "Ver video", cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo).
 - **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` de fondo (`media.faqVideo`).
 
