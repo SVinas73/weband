@@ -27,7 +27,7 @@ export function PageHero({ eyebrow, title, description, image, video, bleed, con
   const mobileRatio =
     video?.width && video.height ? `${video.width} / ${video.height}` : contain && image?.width && image.height ? `${image.width} / ${image.height}` : '4 / 3'
   return (
-    <section className="grain relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
+    <section className="relative isolate overflow-hidden bg-blush pt-[var(--header-h)]">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_20%_40%,#f3e9e1_0%,#efe3da_45%,#e8d9cd_100%)]" aria-hidden />
       {bleed && image && (
         <div className="absolute inset-0 -z-10 overflow-hidden" data-reveal="fade">

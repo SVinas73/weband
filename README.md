@@ -66,13 +66,12 @@ Todo el contenido editable está en **`src/content/`**:
 
 ### Videos
 
-- **Portada y "Ver video":** el reel de marca se arma con los archivos originales, sin re-codificar: primero `/public/videoelegible.mp4` y después las fotos de servicios `maqpro`, `maqnov` y `pein` (`reelScenes` en `src/content/services.ts`). En la portada se reproduce solo, en loop y sin sonido. "Ver video" lo abre en grande, ocupando todo el cuadro, con textos, controles y sonido. El componente es `src/components/video/ReelStage.tsx`.
-- **La portada prioriza el video:** el cuadro tiene la forma exacta de `videoelegible.mp4` (480×848 px) y la portada toma la altura justa para mostrarlo entero, a su tamaño real como máximo. Así el video nunca se agranda y se ve con su calidad intacta. Las fotos de servicios se encuadran dentro del mismo cuadro, siempre achicadas (nunca agrandadas); el encuadre de cada una se elige con `heroPosition` en `reelScenes` (`services.ts`).
-- En pantallas anchas, al lado del video hay un índice del reel (Presentación, Maquillaje Profesional, Maquillaje para Novias, Peinados Elegantes) con el progreso de cada escena; se puede tocar para saltar de escena.
-- Si en el futuro subís el video en mayor resolución (por ejemplo 1080×1920), actualizá `width`/`height` en `media.reelVideo` y `aspect-ratio`/`848px` en `.hero-frame` (`globals.css`) para que el cuadro crezca con él.
+- **Portada y "Ver video":** el reel de marca: primero el video y después las fotos de servicios `maqpro`, `maqnov` y `pein` (`reelScenes` en `src/content/services.ts`). En la portada se reproduce solo, en loop y sin sonido, y llena todo el espacio desde el borde derecho hasta el texto, donde se funde de forma natural con el fondo. "Ver video" lo abre en un cuadro con la forma del video, a todo el alto de la pantalla, con controles y sonido. El componente es `src/components/video/ReelStage.tsx`.
+- **Versión HD del video:** `videoelegible.mp4` mide 480×848 px, así que para que se vea nítido ocupando toda la portada se generó `public/media/hd/videoelegible-hd.mp4` (1200×2120, mismo audio) agrandando cada cuadro con súper-resolución (Real-ESRGAN). Lo mismo con `maqnov` y `pein` (`public/media/hd/*-hd.jpg`, objeto `photosHD`). Los originales siguen en `/public` sin tocar. Si subís un video propio en alta resolución, cambiá `src`, `poster`, `width` y `height` en `media.reelVideo`.
+- El video y las fotos se muestran tal cual: sin desenfoques, sin filtros y sin capas encima del video (los cambios de escena son solo fundidos de opacidad).
 - Si preferís un video propio completo para "Ver video", cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo).
 - **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` de fondo (`media.faqVideo`).
-- **Encabezados de páginas internas en celular:** la foto o el video lateral se muestra arriba del título con su proporción real (el video de Preguntas frecuentes y la foto de Contacto se ven completos).
+- **Celular:** la foto o el video de cada encabezado se muestra arriba del título, a todo el ancho y con su proporción real, sin máscaras, filtros ni movimientos encima (se ve nítido, tal cual). En la PC conserva su diseño lateral.
 
 ### Calidad de imagen
 

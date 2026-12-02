@@ -96,12 +96,18 @@ export const media = {
   /**
    * Reel de la portada (hero) y del botón "Ver video":
    * primero el video, después las fotos de servicios (ver `reelScenes` en services.ts).
+   *
+   * Es la versión HD de /videoelegible.mp4 (480×848): se agrandó cuadro por
+   * cuadro con súper-resolución (Real-ESRGAN) a 1200×2120, con el mismo audio,
+   * para que se vea nítido aunque ocupe toda la portada. El original sigue en /public.
    */
   reelVideo: {
-    src: '/videoelegible.mp4',
-    poster: '/media/video/videoelegible-poster.jpg',
-    width: 480,
-    height: 848,
+    src: '/media/hd/videoelegible-hd.mp4',
+    poster: '/media/hd/videoelegible-hd-poster.jpg',
+    width: 1200,
+    height: 2120,
+    /** Encuadre del video dentro de la portada (object-position) */
+    heroPosition: 'center 36%',
   },
 
   /** Si cargás un video propio completo, "Ver video" lo reproduce en lugar del reel. */

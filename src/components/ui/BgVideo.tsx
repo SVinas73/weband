@@ -32,7 +32,7 @@ export function BgVideo({ src, poster, width, height, className }: Props) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="auto"
       aria-hidden
       tabIndex={-1}
       disablePictureInPicture
