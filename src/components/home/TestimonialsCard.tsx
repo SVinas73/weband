@@ -49,7 +49,7 @@ export function TestimonialsCard({ items }: { items: Testimonial[] }) {
       data-reveal="up"
     >
       <div className="absolute inset-y-0 right-0 -z-10 w-[62%] max-sm:w-full max-sm:opacity-30">
-        <Media slot={media.testimonials} sizes="(min-width: 1024px) 30vw, 60vw" />
+        <Media slot={media.testimonials} sizes="486px" quality={90} />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#faf5ef_0%,rgb(250_245_239/0.55)_22%,rgb(250_245_239/0)_48%)]" aria-hidden />
       </div>
 

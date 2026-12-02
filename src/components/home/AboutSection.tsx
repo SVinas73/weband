@@ -18,7 +18,7 @@ export function AboutSection() {
         data-reveal="fade"
       >
         <div className="absolute inset-[-8%_0]" data-parallax="0.12">
-          <Media slot={media.about} sizes="(min-width: 1024px) 52vw, 100vw" />
+          <Media slot={media.about} sizes="1040px" quality={90} />
         </div>
         <div
           className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(250_245_239/0)_55%,rgb(250_245_239/0.7)_80%,#faf5ef_100%)] lg:block"

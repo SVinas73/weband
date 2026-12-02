@@ -67,14 +67,14 @@ export default function SobreMiPage() {
         <div className="container-x grid items-center gap-[clamp(32px,6vw,min(max(110px,7.639vw),220px))] lg:grid-cols-2">
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]" data-reveal="clip">
-              <Media slot={media.about} sizes="(min-width: 1024px) 45vw, 92vw" />
+              <Media slot={media.about} sizes="1040px" quality={90} />
             </div>
             <div
               className="absolute -bottom-8 -right-4 hidden aspect-square w-[42%] overflow-hidden rounded-[20px] border-[6px] border-cream shadow-lift sm:block"
               data-reveal="scale"
               data-delay="0.3"
             >
-              <Media slot={media.aboutSecondary} sizes="20vw" quality={90} />
+              <Media slot={media.aboutSecondary} sizes="(min-width: 640px) 24vw, 60vw" quality={90} />
             </div>
           </div>
           <div>

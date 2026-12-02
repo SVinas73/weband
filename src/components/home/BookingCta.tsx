@@ -14,7 +14,7 @@ export function BookingCta() {
     >
       <div className="absolute inset-y-0 right-0 -z-10 w-[46%] max-sm:w-[60%] max-sm:opacity-40">
         <div className="absolute inset-[-6%_0]" data-parallax="0.1">
-          <Media slot={media.bookingCta} sizes="(min-width: 1024px) 22vw, 50vw" />
+          <Media slot={media.bookingCta} sizes="(min-width: 1024px) 40vw, 140vw" quality={90} />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#e8e0c8_0%,rgb(232_224_200/0.4)_35%,rgb(232_224_200/0)_65%)]" aria-hidden />
       </div>

@@ -144,7 +144,7 @@ export function Header() {
                                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
                                   <Media
                                     slot={s.image}
-                                    sizes="180px"
+                                    sizes="(min-width: 1440px) 16vw, 230px"
                                     imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover/item:scale-[1.06]"
                                   />
                                 </div>

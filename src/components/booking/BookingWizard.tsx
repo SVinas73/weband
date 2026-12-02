@@ -302,7 +302,11 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
                         )}
                       >
                         <span className="relative w-[34%] shrink-0 overflow-hidden rounded-[14px]">
-                          <Media slot={s.image} sizes="160px" imgClassName="transition-transform duration-[1.2s] group-hover:scale-105" />
+                          <Media
+                            slot={s.image}
+                            sizes="(min-width: 1440px) 12vw, 180px"
+                            imgClassName="transition-transform duration-[1.2s] group-hover:scale-105"
+                          />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col py-2 pr-2">
                           <span className="flex items-start justify-between gap-2">
@@ -644,7 +648,7 @@ export function BookingWizard({ initialService }: { initialService?: string }) {
             <div className="relative aspect-[16/10]">
               {service ? (
                 <>
-                  <Media slot={service.image} sizes="380px" />
+                  <Media slot={service.image} sizes="(min-width: 1440px) 27vw, 400px" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                     <p className="text-[0.6875rem] uppercase tracking-[0.2em] text-white/75">Tu reserva</p>

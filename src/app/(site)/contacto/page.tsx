@@ -24,6 +24,7 @@ export default function ContactoPage() {
         title={<Lines lines={['Hablemos de', <span key="e">tu próximo evento</span>]} />}
         description="Escribime con tu consulta, la fecha de tu evento o lo que necesites. Te respondo dentro de las 24 horas hábiles."
         image={media.pageHero.contacto}
+        contain
         crumbs={[{ label: 'Contacto' }]}
       />
       <section className="bg-cream py-[clamp(48px,5vw,min(max(96px,6.667vw),192px))]">

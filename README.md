@@ -2,7 +2,7 @@
 
 Sitio web completo con **agenda de reservas online** y **panel de administración**, construido a partir del mockup de diseño.
 
-- **Frontend:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · GSAP + Lenis (animaciones, transiciones de página con el logo y scroll suave) · Remotion (video de marca)
+- **Frontend:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · GSAP + Lenis (animaciones, transiciones de página con el logo y scroll suave)
 - **Backend:** Route Handlers de Next.js · libSQL/SQLite (archivo local o [Turso](https://turso.tech) en producción) · Zod · JWT (jose)
 - **Tipografías:** Newsreader (títulos, siempre en estilo regular) y DM Sans (textos), auto-alojadas
 
@@ -66,8 +66,14 @@ Todo el contenido editable está en **`src/content/`**:
 
 ### Videos
 
-- **"Ver video" del hero:** video de marca hecho con Remotion (`src/components/video/BrandReel.tsx`): empieza con `/public/videoelegible.mp4` y sigue con los servicios usando `maqpro`, `maqnov` y `pein`. Si preferís un video propio completo, cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo). Remotion requiere [licencia de empresa](https://www.remotion.dev/license) para compañías de más de 3 personas.
-- **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` como fondo (`media.faqVideo`), con una imagen de respaldo.
+- **Portada y "Ver video":** el reel de marca se arma con los archivos originales, sin re-codificar: primero `/public/videoelegible.mp4` y después las fotos de servicios `maqpro`, `maqnov` y `pein` (`reelScenes` en `src/content/services.ts`). En la portada se reproduce solo, en loop y sin sonido. "Ver video" lo abre en grande, ocupando todo el cuadro, con textos, controles y sonido. El componente es `src/components/video/ReelStage.tsx`.
+- Como el video mide 480×848 px, se muestra nítido sin agrandarlo y el resto del cuadro se llena con el mismo video desenfocado en vivo.
+- Si preferís un video propio completo para "Ver video", cargalo en `media.heroVideo` (`src` local o `embedUrl` de YouTube/Vimeo).
+- **Preguntas frecuentes:** el encabezado usa `/public/preguntasfrecuentes.mp4` de fondo (`media.faqVideo`).
+
+### Calidad de imagen
+
+Ninguna foto ni video se muestra más grande que su resolución original. Cada imagen declara su `width`/`height` reales en `src/content/` y, si el espacio es más grande, se muestra a su tamaño real con bordes difuminados sobre una copia desenfocada. Al cambiar una foto, actualizá esos dos números.
 
 ### Zoom y pantallas grandes
 

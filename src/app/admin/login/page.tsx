@@ -16,7 +16,7 @@ export default async function LoginPage() {
   return (
     <main className="grid min-h-dvh bg-cream lg:grid-cols-2">
       <div className="relative hidden overflow-hidden lg:block">
-        <Media slot={media.hero} sizes="50vw" preload />
+        <Media slot={media.bookingCta} sizes="(min-width: 1024px) 90vw, 1px" preload />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-cream/30" />
       </div>
       <div className="flex items-center justify-center px-6 py-14">

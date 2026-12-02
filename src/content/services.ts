@@ -32,11 +32,11 @@ export type Service = {
 
 // Fotos en alta definición subidas a /public
 export const photos = {
-  maqpro: { src: '/maqpro.jpeg', alt: 'Maquillaje profesional en tonos tierra y dorados', position: 'center 38%' },
-  maqpro2: { src: '/maqpro2.jpeg', alt: 'Maquillaje de fiesta con sombras de colores', position: 'center 36%' },
-  maqnov: { src: '/maqnov.jpeg', alt: 'Maquillaje para novia con labios rojos', position: '58% 45%' },
-  pein: { src: '/pein.jpeg', alt: 'Semirecogido con ondas y tocado de flores', position: 'center 30%' },
-  pein2: { src: '/pein2.jpeg', alt: 'Ondas suaves en cabello largo', position: 'center 35%' },
+  maqpro: { src: '/maqpro.jpeg', width: 1500, height: 2000, alt: 'Maquillaje profesional en tonos tierra y dorados', position: 'center 38%' },
+  maqpro2: { src: '/maqpro2.jpeg', width: 1512, height: 2016, alt: 'Maquillaje de fiesta con sombras de colores', position: 'center 36%' },
+  maqnov: { src: '/maqnov.jpeg', width: 1080, height: 1074, alt: 'Maquillaje para novia con labios rojos', position: '58% 45%' },
+  pein: { src: '/pein.jpeg', width: 900, height: 1600, alt: 'Semirecogido con ondas y tocado de flores', position: 'center 30%' },
+  pein2: { src: '/pein2.jpeg', width: 1500, height: 2000, alt: 'Ondas suaves en cabello largo', position: 'center 35%' },
 } satisfies Record<string, MediaSlot>
 
 export const services: Service[] = [
@@ -184,3 +184,10 @@ export function getService(slug: string) {
 }
 
 export const serviceSlugs = services.map((s) => s.slug) as [string, ...string[]]
+
+/** Escenas de servicios del reel (portada y "Ver video"), en este orden. */
+export const reelScenes = [
+  { slug: 'maquillaje-profesional', photo: photos.maqpro },
+  { slug: 'maquillaje-de-novia', photo: photos.maqnov },
+  { slug: 'peinados-elegantes', photo: photos.pein },
+]
